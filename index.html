@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Matthiola JFC — Coach Portal</title>
+  <!-- PWA-style meta tags for mobile home screen feel -->
+  <meta name="theme-color" content="#0F172A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Matthiola JFC">
+  <link rel="icon" type="image/png" href="badge.png">
+  <link rel="apple-touch-icon" href="badge.png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            orangeBrand: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            },
+            slateDark: {
+              800: '#1E293B',
+              900: '#0F172A',
+              950: '#020617',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth tap feedback & native app feel */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    input, textarea {
+      user-select: text;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #0F172A;
+    }
+
+    /* PIN Error Shake Animation */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      15%, 45%, 75% { transform: translateX(-8px); }
+      30%, 60%, 90% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* View fade-in transition */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
+
+    /* PIN dot pop */
+    @keyframes dotPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .dot-filled {
+      animation: dotPop 0.16s ease-out;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-start sm:items-center justify-center sm:p-4 bg-slate-900">
+
+  <!-- =====================================================================
+       MOBILE APP SHELL (Centered native-app frame on desktop, full on mobile)
+       ===================================================================== -->
+  <div id="appShell" class="w-full max-w-md min-h-screen sm:min-h-[820px] sm:max-h-[90vh] sm:rounded-[2rem] bg-slate-50 shadow-2xl overflow-hidden flex flex-col relative">
+
+    <!-- ===================================================================
+         SCREEN 1: PIN PAD LOGIN
+         =================================================================== -->
+    <section id="loginScreen" class="flex-1 flex flex-col justify-between bg-slate-900 text-white px-6 py-8 relative overflow-hidden">
+      <!-- Decorative Orange Glow -->
+      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-orange-500/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-orange-600/15 blur-3xl pointer-events-none"></div>
+
+      <!-- Header / Club Badge -->
+      <div class="text-center pt-4 z-10">
+        <div class="mx-auto w-24 h-24 flex items-center justify-center mb-4">
+          <img src="badge.png" alt="Matthiola JFC Badge" class="w-full h-full object-contain drop-shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/96x96/F97316/FFFFFF?text=MJFC';">
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white">Matthiola JFC</h1>
+        <p class="text-orange-400 font-semibold text-sm tracking-wide uppercase mt-0.5">Coach Portal &bull; The Oranges</p>
+      </div>
+
+      <!-- PIN Display & Error Message -->
+      <div class="z-10 my-6 flex flex-col items-center">
+        <p class="text-slate-300 text-sm mb-4">Enter your 6-digit Coach PIN</p>
+        <div id="pinDotsContainer" class="flex items-center justify-center gap-3.5">
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
+        </div>
+        <p id="loginError" class="text-rose-400 text-xs font-medium mt-4 h-4 text-center"></p>
+      </div>
+
+      <!-- Numeric Keypad -->
+      <div class="z-10 w-full max-w-[300px] mx-auto">
+        <div class="grid grid-cols-3 gap-3.5">
+          <button type="button" data-key="1" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">1</button>
+          <button type="button" data-key="2" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">2</button>
+          <button type="button" data-key="3" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">3</button>
+
+          <button type="button" data-key="4" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">4</button>
+          <button type="button" data-key="5" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">5</button>
+          <button type="button" data-key="6" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">6</button>
+
+          <button type="button" data-key="7" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">7</button>
+          <button type="button" data-key="8" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">8</button>
+          <button type="button" data-key="9" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">9</button>
+
+          <button type="button" id="pinClearBtn" class="h-16 rounded-2xl bg-slate-800/40 hover:bg-slate-800 active:scale-95 text-xs font-bold uppercase tracking-wider text-slate-300 border border-slate-700/50 transition">Clear</button>
+          <button type="button" data-key="0" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">0</button>
+          <button type="button" id="pinBackBtn" class="h-16 rounded-2xl bg-slate-800/40 hover:bg-slate-800 active:scale-95 flex items-center justify-center text-slate-300 border border-slate-700/50 transition" aria-label="Backspace">
+            <i data-lucide="delete" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <!-- Collapsible Demo PINs Pill -->
+        <div class="mt-6 text-center">
+          <button type="button" id="toggleDemoBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-300 hover:text-white transition">
+            <i data-lucide="key-round" class="w-3.5 h-3.5 text-orange-400"></i>
+            <span>Demo PINs</span>
+            <i data-lucide="chevron-down" id="demoChevron" class="w-3.5 h-3.5 transition-transform"></i>
+          </button>
+          <div id="demoPinsBox" class="hidden mt-3 p-3 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-left text-xs space-y-1.5">
+            <div class="flex items-center justify-between text-slate-200">
+              <span><strong class="text-orange-400 font-mono">123456</strong> &mdash; Ian Hudson (Admin)</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Active</span>
+            </div>
+            <div class="flex items-center justify-between text-slate-200">
+              <span><strong class="text-orange-400 font-mono">222222</strong> &mdash; Coach Alex</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Active</span>
+            </div>
+            <div class="flex items-center justify-between text-slate-400">
+              <span><strong class="text-orange-400/70 font-mono">999999</strong> &mdash; Coach Sam</span>
+              <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-semibold">Disabled</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 2: AUTHENTICATED APP SHELL
+         =================================================================== -->
+    <section id="appScreen" class="hidden flex-1 flex flex-col bg-slate-50 overflow-hidden">
+
+      <!-- Top Navigation Bar -->
+      <header class="bg-slate-900 text-white px-5 pt-5 pb-4 flex items-center justify-between shrink-0 shadow-md z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 flex items-center justify-center shrink-0">
+            <img src="badge.png" alt="Matthiola JFC Badge" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='https://placehold.co/40x40/F97316/FFFFFF?text=MJFC';">
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 id="headerCoachName" class="font-bold text-sm truncate">Coach Name</h2>
+              <span id="headerRoleBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white shrink-0">Admin</span>
+            </div>
+            <p class="text-xs text-slate-400 truncate">Matthiola JFC &bull; Coach Hub</p>
+          </div>
+        </div>
+
+        <button type="button" id="logoutBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition active:scale-95 shrink-0">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Logout</span>
+        </button>
+      </header>
+
+      <!-- Dynamic Scrollable Content Area -->
+      <main id="mainContent" class="flex-1 overflow-y-auto p-5">
+
+        <!-- VIEW: HOME DASHBOARD TILE GRID -->
+        <div id="viewDashboard" class="animate-fade-up space-y-5">
+          <!-- Welcome Banner -->
+          <div class="bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl p-4 text-black border border-orange-400/50 shadow-sm shadow-orange-500/20">
+            <div>
+              <p class="text-black/80 text-xs font-semibold uppercase tracking-wider">Welcome back</p>
+              <h3 id="welcomeHeading" class="text-lg font-extrabold text-black mt-0.5">Up The Oranges!</h3>
+            </div>
+          </div>
+
+          <!-- 2-Column Tile Grid -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <!-- Tile 1: Match Sheets -->
+            <button type="button" data-open-view="viewMatchSheets" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition">
+                <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Match Sheets</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Team lineups &amp; scores</p>
+              </div>
+            </button>
+
+            <!-- Tile 2: Expenses -->
+            <button type="button" data-open-view="viewExpenses" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition">
+                <i data-lucide="receipt" class="w-6 h-6"></i>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Expenses</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Ref fees &amp; claims</p>
+              </div>
+            </button>
+
+            <!-- Tile 3: News Board -->
+            <button type="button" data-open-view="viewNews" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition">
+                  <i data-lucide="megaphone" class="w-6 h-6"></i>
+                </div>
+                <span id="newsCountBadge" class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold">3 Posts</span>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">News Board</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Club announcements</p>
+              </div>
+            </button>
+
+            <!-- Tile 4: Documents & Code of Conduct -->
+            <button type="button" data-open-view="viewDocs" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-500 group-hover:text-white transition">
+                <i data-lucide="file-text" class="w-6 h-6"></i>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Documents</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Policies &amp; conduct</p>
+              </div>
+            </button>
+
+            <!-- Tile 5: Social Media -->
+            <button type="button" data-open-view="viewSocial" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:bg-pink-500 group-hover:text-white transition">
+                <i data-lucide="share-2" class="w-6 h-6"></i>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Social &amp; Store</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Web, socials &amp; kit</p>
+              </div>
+            </button>
+
+            <!-- Tile 6: Manage Coaches (ADMIN ONLY) -->
+            <button type="button" id="adminTileBtn" data-open-view="viewAdmin" class="hidden tile-btn group bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 shadow-sm hover:bg-slate-800 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center">
+                  <i data-lucide="users-round" class="w-6 h-6"></i>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-bold">Admin</span>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-white text-sm">Manage Coaches</h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">PINs, access &amp; URLs</p>
+              </div>
+            </button>
+          </div>
+
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.0</p>
+        </div>
+
+        <!-- VIEW: MATCH SHEETS -->
+        <div id="viewMatchSheets" class="hidden animate-fade-up flex flex-col h-full -m-5">
+          <div class="flex items-center justify-between gap-3 px-4 py-3 bg-white border-b border-slate-200 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+              <button type="button" data-back-home class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+              <div class="min-w-0">
+                <h3 class="font-extrabold text-slate-900 text-sm leading-tight truncate">Match Sheets</h3>
+                <p class="text-[11px] text-slate-500 truncate">Digital team sheets &amp; matchday submissions</p>
+              </div>
+            </div>
+            <a id="matchSheetsExternalLink" href="https://ianh-debug.github.io/matthiola-match-sheet/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-orange-50 text-orange-600 text-[11px] font-bold hover:bg-orange-100 transition shrink-0">
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+              <span>Pop out</span>
+            </a>
+          </div>
+
+          <div id="matchSheetsCard" class="flex-1 w-full bg-white overflow-hidden">
+            <!-- PASTE MATCH SHEET HTML HERE (or populated dynamically by JS) -->
+          </div>
+        </div>
+
+        <!-- VIEW: EXPENSES -->
+        <div id="viewExpenses" class="hidden animate-fade-up flex flex-col h-full -m-5">
+          <div class="flex items-center justify-between gap-3 px-4 py-3 bg-white border-b border-slate-200 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+              <button type="button" data-back-home class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+              <div class="min-w-0">
+                <h3 class="font-extrabold text-slate-900 text-sm leading-tight truncate">Expenses</h3>
+                <p class="text-[11px] text-slate-500 truncate">Referee fees, pitch hire &amp; equipment claims</p>
+              </div>
+            </div>
+            <a id="expensesExternalLink" href="https://ianh-debug.github.io/matthiola-expenses/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold hover:bg-emerald-100 transition shrink-0">
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+              <span>Pop out</span>
+            </a>
+          </div>
+
+          <div id="expensesCard" class="flex-1 w-full bg-white overflow-hidden">
+            <!-- PASTE EXPENSES HTML HERE (or populated dynamically by JS) -->
+          </div>
+        </div>
+
+        <!-- VIEW: EXPENSES -->
+        <div id="viewExpenses" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Expenses</h3>
+              <p class="text-xs text-slate-500">Referee fees, pitch hire &amp; equipment claims</p>
+            </div>
+          </div>
+
+          <div id="expensesCard" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <!-- Populated dynamically by JS based on configured URL -->
+          </div>
+        </div>
+
+        <!-- VIEW: NEWS BOARD -->
+        <div id="viewNews" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">News Board</h3>
+              <p class="text-xs text-slate-500">Latest club updates &amp; pinned notices</p>
+            </div>
+          </div>
+
+          <div id="newsBoardList" class="space-y-3">
+            <!-- Populated dynamically from newsItems in JS -->
+          </div>
+        </div>
+
+        <!-- VIEW: DOCUMENTS & CODE OF CONDUCT -->
+        <div id="viewDocs" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Documents</h3>
+              <p class="text-xs text-slate-500">Code of conduct &amp; club guidance</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-slate-900 text-sm truncate">Coaches Code of Conduct</h4>
+                  <p class="text-[11px] text-slate-500">PDF &bull; Updated 2026</p>
+                </div>
+              </div>
+              <button type="button" data-doc-toast="Coaches Code of Conduct" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-500 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-slate-900 text-sm truncate">FA First Aid Guidance</h4>
+                  <p class="text-[11px] text-slate-500">PDF &bull; Pitchside Checklist</p>
+                </div>
+              </div>
+              <button type="button" data-doc-toast="FA First Aid Guidance" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-500 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-slate-900 text-sm truncate">Safeguarding Policy</h4>
+                  <p class="text-[11px] text-slate-500">PDF &bull; Child Welfare</p>
+                </div>
+              </div>
+              <button type="button" data-doc-toast="Safeguarding Policy" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-500 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-slate-900 text-sm truncate">Parents &amp; Spectators Respect</h4>
+                  <p class="text-[11px] text-slate-500">PDF &bull; Respect Barrier</p>
+                </div>
+              </div>
+              <button type="button" data-doc-toast="Parents & Spectators Respect" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-500 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW: SOCIAL MEDIA & STORE -->
+        <div id="viewSocial" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Social &amp; Store</h3>
+              <p class="text-xs text-slate-500">Official Matthiola JFC links</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <a href="https://matthiolajfc.co.uk" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between hover:border-orange-400 transition">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center">
+                  <i data-lucide="globe" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">Club Website</h4>
+                  <p class="text-xs text-slate-500">matthiolajfc.co.uk</p>
+                </div>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
+            </a>
+
+            <a href="https://www.facebook.com/FCMatthiola" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between hover:border-blue-400 transition">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+                  <i data-lucide="facebook" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">Facebook</h4>
+                  <p class="text-xs text-slate-500">Match reports &amp; fixtures</p>
+                </div>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
+            </a>
+
+            <a href="https://matthiola.sumupstore.com/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between hover:border-slate-400 transition">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                  <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">SumUp Club Store</h4>
+                  <p class="text-xs text-slate-500">Official kit &amp; merchandise</p>
+                </div>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- VIEW: ADMIN - MANAGE COACHES & APP URLS -->
+        <div id="viewAdmin" class="hidden animate-fade-up space-y-5">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Coaches</h3>
+              <p class="text-xs text-slate-500">Control PINs, access &amp; linked pages</p>
+            </div>
+          </div>
+
+          <!-- Add New Coach Form -->
+          <form id="addCoachForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4 text-orange-500"></i>
+              Add New Coach
+            </h4>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="newCoachName" type="text" placeholder="Coach Name" required class="col-span-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <input id="newCoachPin" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN" required class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-center focus:outline-none focus:ring-2 focus:ring-orange-500">
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">
+              Add Coach
+            </button>
+          </form>
+
+          <!-- Coach List -->
+          <div class="space-y-2.5">
+            <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider px-1">Registered Coaches</h4>
+            <div id="coachListContainer" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- GitHub Pages Integration URLs -->
+          <form id="appUrlsForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+              <i data-lucide="link" class="w-4 h-4 text-orange-500"></i>
+              Linked App Pages (URLs)
+            </h4>
+            <p class="text-[11px] text-slate-500 leading-snug">Paste your existing GitHub Pages URLs below to launch or embed them directly inside the tiles.</p>
+            <div class="space-y-2.5">
+              <div>
+                <label for="inputMatchSheetUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">Match Sheets URL</label>
+                <input id="inputMatchSheetUrl" type="url" placeholder="https://username.github.io/match-sheets/" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+              </div>
+              <div>
+                <label for="inputExpensesUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">Expenses URL</label>
+                <input id="inputExpensesUrl" type="url" placeholder="https://username.github.io/expenses/" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold active:scale-[0.98] transition">
+              Save URLs
+            </button>
+          </form>
+
+          <!-- Manage News Board (Admin) -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+              <i data-lucide="megaphone" class="w-4 h-4 text-orange-500"></i>
+              Manage News
+            </h4>
+            <p class="text-[11px] text-slate-500 leading-snug">Post new announcements or remove old ones from the News Board.</p>
+
+            <form id="addNewsForm" class="space-y-2.5">
+              <input id="newNewsTitle" type="text" placeholder="Announcement Title" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <div class="grid grid-cols-2 gap-2">
+                <select id="newNewsTag" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+                  <option value="Pinned">Pinned</option>
+                  <option value="Reminder">Reminder</option>
+                  <option value="Safeguarding">Safeguarding</option>
+                  <option value="Update">Update</option>
+                </select>
+                <input id="newNewsDate" type="text" placeholder="e.g. Today" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+              </div>
+              <textarea id="newNewsBody" rows="2" placeholder="Write announcement details..." required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">
+                Post Announcement
+              </button>
+            </form>
+
+            <div id="adminNewsList" class="space-y-2 pt-2 border-t border-slate-100">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around shrink-0 z-20">
+        <button type="button" data-open-view="viewDashboard" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-orange-600 transition">
+          <i data-lucide="home" class="w-5 h-5"></i>
+          <span class="text-[10px] font-bold">Home</span>
+        </button>
+        <button type="button" data-open-view="viewMatchSheets" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+          <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+          <span class="text-[10px] font-semibold">Match Sheets</span>
+        </button>
+        <button type="button" data-open-view="viewExpenses" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+          <i data-lucide="receipt" class="w-5 h-5"></i>
+          <span class="text-[10px] font-semibold">Expenses</span>
+        </button>
+        <button type="button" data-open-view="viewAdmin" id="bottomNavSettings" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+          <span class="text-[10px] font-semibold">Settings</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Toast Notification Banner (No alert() ever!) -->
+    <div id="toastBanner" class="pointer-events-none opacity-0 translate-y-3 transition-all duration-200 fixed sm:absolute bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-400"></i>
+      <span id="toastText">Saved</span>
+    </div>
+
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT
+       ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * CENTRAL CONFIG & DEFAULT DATA
+     * =====================================================================
+     * FUTURE GOOGLE SHEETS / APPS SCRIPT SYNC:
+     * To manage coaches centrally from a Google Sheet instead of localStorage:
+     * 1. Publish a Google Apps Script web app returning JSON array of coaches:
+     *    [{ "id": "1", "name": "Ian Hudson", "pin": "1234", "role": "Admin", "active": true }, ...]
+     * 2. Replace `loadCoaches()` below with:
+     *    const res = await fetch('YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL');
+     *    coaches = await res.json();
+     */
+    const APP_CONFIG = {
+      matchSheetsUrl: "https://ianh-debug.github.io/matthiola-match-sheet/", // Paste your Match Sheets GitHub Pages URL here
+      expensesUrl: "https://ianh-debug.github.io/matthiola-expenses/",    // Paste your Expenses GitHub Pages URL here
+    };
+
+    const STORAGE_KEYS = {
+      COACHES: "matthiola_coaches_v2",
+      URLS: "matthiola_urls_v2",
+      NEWS: "matthiola_news_v2",
+      SESSION: "matthiola_session_v1"
+    };
+
+    const DEFAULT_COACHES = [
+      { id: "c1", name: "Ian Hudson", pin: "123456", role: "Admin", active: true },
+      { id: "c2", name: "Coach Alex", pin: "222222", role: "Coach", active: true },
+      { id: "c3", name: "Coach Sam",  pin: "999999", role: "Coach", active: false }
+    ];
+
+    const DEFAULT_NEWS = [
+      {
+        id: "n1",
+        tag: "Pinned",
+        date: "This Week",
+        title: "Matchday sheets",
+        body: "please ensure your post match team sheets are submitted after each game!"
+      }
+    ];
+
+    // State
+    let coaches = [];
+    let newsItems = [];
+    let appUrls = { ...APP_CONFIG };
+    let currentCoach = null;
+    let enteredPin = "";
+
+    // DOM Elements
+    const loginScreen = document.getElementById("loginScreen");
+    const appScreen = document.getElementById("appScreen");
+    const pinDots = document.querySelectorAll(".pin-dot");
+    const pinDotsContainer = document.getElementById("pinDotsContainer");
+    const loginError = document.getElementById("loginError");
+
+    const views = [
+      "viewDashboard",
+      "viewMatchSheets",
+      "viewExpenses",
+      "viewNews",
+      "viewDocs",
+      "viewSocial",
+      "viewAdmin"
+    ];
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2400);
+    }
+
+    // Load / Save Data Helpers
+    function loadState() {
+      try {
+        const savedCoaches = localStorage.getItem(STORAGE_KEYS.COACHES);
+        coaches = savedCoaches ? JSON.parse(savedCoaches) : [...DEFAULT_COACHES];
+
+        const savedNews = localStorage.getItem(STORAGE_KEYS.NEWS);
+        newsItems = savedNews ? JSON.parse(savedNews) : [...DEFAULT_NEWS];
+
+        const savedUrls = localStorage.getItem(STORAGE_KEYS.URLS);
+        appUrls = savedUrls ? { ...APP_CONFIG, ...JSON.parse(savedUrls) } : { ...APP_CONFIG };
+
+        const savedSession = sessionStorage.getItem(STORAGE_KEYS.SESSION);
+        if (savedSession) {
+          const parsed = JSON.parse(savedSession);
+          const valid = coaches.find(c => c.id === parsed.id && c.active);
+          if (valid) {
+            currentCoach = valid;
+            enterApp();
+          }
+        }
+      } catch (err) {
+        coaches = [...DEFAULT_COACHES];
+        newsItems = [...DEFAULT_NEWS];
+      }
+    }
+
+    function saveNews() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.NEWS, JSON.stringify(newsItems));
+      } catch (err) {
+        showToast("Could not save news items");
+      }
+    }
+
+    function saveCoaches() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.COACHES, JSON.stringify(coaches));
+      } catch (err) {
+        showToast("Could not save to browser storage");
+      }
+    }
+
+    function saveUrls() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.URLS, JSON.stringify(appUrls));
+      } catch (err) {
+        showToast("Could not save URLs");
+      }
+    }
+
+    // PIN Pad Logic
+    function updatePinDots() {
+      pinDots.forEach((dot, idx) => {
+        if (idx < enteredPin.length) {
+          dot.classList.add("bg-orange-500", "border-orange-500", "dot-filled");
+          dot.classList.remove("border-slate-500");
+        } else {
+          dot.classList.remove("bg-orange-500", "border-orange-500", "dot-filled");
+          dot.classList.add("border-slate-500");
+        }
+      });
+    }
+
+    function triggerPinError(message) {
+      loginError.textContent = message;
+      pinDotsContainer.classList.remove("animate-shake");
+      void pinDotsContainer.offsetWidth; // trigger reflow
+      pinDotsContainer.classList.add("animate-shake");
+      setTimeout(() => {
+        enteredPin = "";
+        updatePinDots();
+      }, 450);
+    }
+
+    function handlePinDigit(digit) {
+      if (enteredPin.length >= 6) return;
+      loginError.textContent = "";
+      enteredPin += digit;
+      updatePinDots();
+
+      if (enteredPin.length === 6) {
+        setTimeout(() => verifyPin(enteredPin), 120);
+      }
+    }
+
+    function verifyPin(pin) {
+      const matched = coaches.find(c => c.pin === pin);
+      if (!matched) {
+        triggerPinError("Invalid PIN. Please try again.");
+        return;
+      }
+      if (!matched.active) {
+        triggerPinError("Account disabled. Contact club admin.");
+        return;
+      }
+      currentCoach = matched;
+      sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(matched));
+      enteredPin = "";
+      updatePinDots();
+      enterApp();
+    }
+
+    // Enter / Exit App
+    function enterApp() {
+      loginScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+
+      document.getElementById("headerCoachName").textContent = currentCoach.name;
+      const roleBadge = document.getElementById("headerRoleBadge");
+      roleBadge.textContent = currentCoach.role;
+      roleBadge.className = currentCoach.role === "Admin"
+        ? "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white shrink-0"
+        : "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 shrink-0";
+
+      const firstName = currentCoach.name.split(" ")[0];
+      document.getElementById("welcomeHeading").textContent = `Hi ${firstName} — Up The Oranges!`;
+
+      const adminTile = document.getElementById("adminTileBtn");
+      const bottomNavSettings = document.getElementById("bottomNavSettings");
+      if (currentCoach.role === "Admin") {
+        adminTile.classList.remove("hidden");
+        if (bottomNavSettings) bottomNavSettings.classList.remove("hidden");
+      } else {
+        adminTile.classList.add("hidden");
+        if (bottomNavSettings) bottomNavSettings.classList.add("hidden");
+      }
+
+      renderExternalPageCards();
+      renderNewsBoard();
+      showView("viewDashboard");
+    }
+
+    function logout() {
+      currentCoach = null;
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      appScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      loginError.textContent = "";
+      enteredPin = "";
+      updatePinDots();
+    }
+
+    // Navigation between views
+    function showView(viewId) {
+      views.forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      document.getElementById("mainContent").scrollTop = 0;
+
+      // Update active state on bottom navigation bar
+      document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+        const isActive = btn.dataset.openView === viewId;
+        btn.classList.toggle("text-orange-600", isActive);
+        btn.classList.toggle("text-slate-400", !isActive);
+      });
+
+      if (viewId === "viewAdmin") {
+        renderCoachList();
+        renderAdminNewsList();
+        document.getElementById("inputMatchSheetUrl").value = appUrls.matchSheetsUrl || "";
+        document.getElementById("inputExpensesUrl").value = appUrls.expensesUrl || "";
+      }
+      if (viewId === "viewNews") {
+        renderNewsBoard();
+      }
+      if (viewId === "viewMatchSheets" || viewId === "viewExpenses") {
+        renderExternalPageCards();
+      }
+    }
+
+    // Render News Board (Public Coach View + Badge Count)
+    function renderNewsBoard() {
+      const badge = document.getElementById("newsCountBadge");
+      if (badge) {
+        badge.textContent = newsItems.length === 1 ? "1 Post" : `${newsItems.length} Posts`;
+      }
+
+      const list = document.getElementById("newsBoardList");
+      if (!list) return;
+
+      if (newsItems.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 text-center">
+            <p class="text-sm font-bold text-slate-800">No announcements yet</p>
+            <p class="text-xs text-slate-500 mt-1">Admins can post updates inside Manage Coaches &rarr; Manage News.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = newsItems.map(item => {
+        const isPinned = item.tag === "Pinned";
+        const tagClasses = isPinned
+          ? "bg-orange-100 text-orange-700"
+          : item.tag === "Reminder"
+            ? "bg-blue-100 text-blue-700"
+            : item.tag === "Safeguarding"
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-slate-100 text-slate-700";
+
+        return `
+          <article class="bg-white rounded-2xl p-4 ${isPinned ? "border-l-4 border-l-orange-500" : ""} border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${tagClasses} text-[10px] font-bold uppercase">
+                ${isPinned ? '<i data-lucide="pin" class="w-3 h-3"></i>' : ''} ${item.tag}
+              </span>
+              <span class="text-[11px] text-slate-400">${item.date}</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">${item.title}</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.body}</p>
+          </article>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    // Render Manage News list inside Admin Panel
+    function renderAdminNewsList() {
+      const container = document.getElementById("adminNewsList");
+      if (!container) return;
+
+      if (newsItems.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">No news items posted.</p>`;
+        return;
+      }
+
+      container.innerHTML = newsItems.map(item => `
+        <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase text-orange-600">${item.tag}</span>
+              <span class="text-[10px] text-slate-400">&bull; ${item.date}</span>
+            </div>
+            <p class="text-xs font-bold text-slate-900 truncate">${item.title}</p>
+          </div>
+          <button type="button" onclick="deleteNewsItem('${item.id}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition shrink-0" title="Delete announcement">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    // Render Match Sheets & Expenses launcher/embed cards
+    function renderExternalPageCards() {
+      const configs = [
+        {
+          containerId: "matchSheetsCard",
+          linkId: "matchSheetsExternalLink",
+          title: "Match Sheets",
+          url: (appUrls.matchSheetsUrl || "").trim(),
+          icon: "clipboard-list",
+          accentBg: "bg-orange-100",
+          accentText: "text-orange-600",
+          emptyHint: "Paste your existing Match Sheets GitHub Pages URL inside Manage Coaches → Linked App Pages."
+        },
+        {
+          containerId: "expensesCard",
+          linkId: "expensesExternalLink",
+          title: "Expenses",
+          url: (appUrls.expensesUrl || "").trim(),
+          icon: "receipt",
+          accentBg: "bg-emerald-100",
+          accentText: "text-emerald-600",
+          emptyHint: "Paste your existing Expenses GitHub Pages URL inside Manage Coaches → Linked App Pages."
+        }
+      ];
+
+      configs.forEach(cfg => {
+        const el = document.getElementById(cfg.containerId);
+        const popOut = document.getElementById(cfg.linkId);
+        if (!el) return;
+
+        if (popOut) {
+          popOut.href = cfg.url || "#";
+          popOut.classList.toggle("hidden", !cfg.url);
+        }
+
+        if (!cfg.url) {
+          el.innerHTML = `
+            <div class="text-center py-12 px-6 space-y-3">
+              <div class="w-12 h-12 mx-auto rounded-2xl ${cfg.accentBg} ${cfg.accentText} flex items-center justify-center">
+                <i data-lucide="${cfg.icon}" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">${cfg.title} Not Linked Yet</h4>
+                <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto leading-relaxed">${cfg.emptyHint}</p>
+              </div>
+              ${currentCoach && currentCoach.role === "Admin" ? `
+                <button type="button" onclick="showView('viewAdmin')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition active:scale-95">
+                  <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                  Configure URL in Settings
+                </button>
+              ` : ""}
+            </div>
+          `;
+        } else {
+          el.innerHTML = `
+            <iframe src="${cfg.url}" class="w-full h-full min-h-[600px] border-0 block" title="${cfg.title}"></iframe>
+          `;
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    // Render Coach Directory inside Admin Panel
+    function renderCoachList() {
+      const container = document.getElementById("coachListContainer");
+      if (!container) return;
+
+      container.innerHTML = coaches.map(c => {
+        const isCurrentUser = currentCoach && currentCoach.id === c.id;
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h5 class="font-bold text-slate-900 text-sm truncate">${c.name}</h5>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${c.role === "Admin" ? "bg-orange-100 text-orange-700" : "bg-slate-100 text-slate-600"}">${c.role}</span>
+              </div>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-[11px] text-slate-500 font-mono">PIN: ${c.pin}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${c.active ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${c.active ? "Active" : "Disabled"}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="promptEditPin('${c.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition" title="Edit PIN">
+                PIN
+              </button>
+              <button type="button" onclick="toggleCoachActive('${c.id}')" ${isCurrentUser ? "disabled" : ""} class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${c.active ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-slate-200 text-slate-700 hover:bg-slate-300"} ${isCurrentUser ? "opacity-50 cursor-not-allowed" : ""}">
+                ${c.active ? "On" : "Off"}
+              </button>
+              ${!isCurrentUser ? `
+                <button type="button" onclick="deleteCoach('${c.id}')" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50 transition" title="Delete coach">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    window.toggleCoachActive = function(id) {
+      const target = coaches.find(c => c.id === id);
+      if (!target) return;
+      target.active = !target.active;
+      saveCoaches();
+      renderCoachList();
+      showToast(`${target.name} is now ${target.active ? "Active" : "Disabled"}`);
+    };
+
+    window.deleteCoach = function(id) {
+      if (currentCoach && currentCoach.id === id) return;
+      const target = coaches.find(c => c.id === id);
+      coaches = coaches.filter(c => c.id !== id);
+      saveCoaches();
+      renderCoachList();
+      if (target) showToast(`${target.name} removed`);
+    };
+
+    window.deleteNewsItem = function(id) {
+      newsItems = newsItems.filter(item => item.id !== id);
+      saveNews();
+      renderNewsBoard();
+      renderAdminNewsList();
+      showToast("Announcement deleted");
+    };
+
+    window.promptEditPin = function(id) {
+      const target = coaches.find(c => c.id === id);
+      if (!target) return;
+      const randomPin = String(Math.floor(100000 + Math.random() * 900000));
+      const newPin = window.prompt(`Enter a new 6-digit PIN for ${target.name}:`, target.pin || randomPin);
+      if (newPin === null) return;
+      if (!/^\d{6}$/.test(newPin.trim())) {
+        showToast("PIN must be exactly 6 digits");
+        return;
+      }
+      if (coaches.some(c => c.pin === newPin.trim() && c.id !== id)) {
+        showToast("That PIN is already used by another coach");
+        return;
+      }
+      target.pin = newPin.trim();
+      saveCoaches();
+      renderCoachList();
+      showToast(`Updated PIN for ${target.name}`);
+    };
+
+    // Event Listeners
+    document.querySelectorAll(".pin-key").forEach(btn => {
+      btn.addEventListener("click", () => handlePinDigit(btn.dataset.key));
+    });
+
+    document.getElementById("pinClearBtn").addEventListener("click", () => {
+      enteredPin = "";
+      loginError.textContent = "";
+      updatePinDots();
+    });
+
+    document.getElementById("pinBackBtn").addEventListener("click", () => {
+      enteredPin = enteredPin.slice(0, -1);
+      loginError.textContent = "";
+      updatePinDots();
+    });
+
+    // Keyboard support for desktop testing
+    document.addEventListener("keydown", (e) => {
+      if (!loginScreen.classList.contains("hidden")) {
+        if (/^\d$/.test(e.key)) handlePinDigit(e.key);
+        if (e.key === "Backspace") {
+          enteredPin = enteredPin.slice(0, -1);
+          updatePinDots();
+        }
+        if (e.key === "Escape") {
+          enteredPin = "";
+          updatePinDots();
+        }
+      }
+    });
+
+    // Demo PINs collapsible pill
+    document.getElementById("toggleDemoBtn").addEventListener("click", () => {
+      const box = document.getElementById("demoPinsBox");
+      const chevron = document.getElementById("demoChevron");
+      box.classList.toggle("hidden");
+      chevron.classList.toggle("rotate-180");
+    });
+
+    // Tile Navigation
+    document.querySelectorAll("[data-open-view]").forEach(btn => {
+      btn.addEventListener("click", () => showView(btn.dataset.openView));
+    });
+
+    document.querySelectorAll("[data-back-home]").forEach(btn => {
+      btn.addEventListener("click", () => showView("viewDashboard"));
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+
+    // Document preview toast
+    document.querySelectorAll("[data-doc-toast]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        showToast(`Link PDF for "${btn.dataset.docToast}"`);
+      });
+    });
+
+    // Add Coach Form
+    document.getElementById("addCoachForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("newCoachName");
+      const pinInput = document.getElementById("newCoachPin");
+      const name = nameInput.value.trim();
+      const pin = pinInput.value.trim();
+
+      if (!name || !/^\d{6}$/.test(pin)) {
+        showToast("Enter a name and 6-digit PIN");
+        return;
+      }
+      if (coaches.some(c => c.pin === pin)) {
+        showToast("That PIN is already assigned");
+        return;
+      }
+
+      coaches.push({
+        id: "c_" + Date.now(),
+        name,
+        pin,
+        role: "Coach",
+        active: true
+      });
+      saveCoaches();
+      renderCoachList();
+      nameInput.value = "";
+      pinInput.value = "";
+      showToast(`${name} added (PIN: ${pin})`);
+    });
+
+    // Save Linked URLs Form
+    document.getElementById("appUrlsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      appUrls.matchSheetsUrl = document.getElementById("inputMatchSheetUrl").value.trim();
+      appUrls.expensesUrl = document.getElementById("inputExpensesUrl").value.trim();
+      saveUrls();
+      renderExternalPageCards();
+      showToast("App URLs saved!");
+    });
+
+    // Add News Form (Admin)
+    document.getElementById("addNewsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const titleInput = document.getElementById("newNewsTitle");
+      const tagInput = document.getElementById("newNewsTag");
+      const dateInput = document.getElementById("newNewsDate");
+      const bodyInput = document.getElementById("newNewsBody");
+
+      const title = titleInput.value.trim();
+      const body = bodyInput.value.trim();
+      if (!title || !body) {
+        showToast("Enter a title and message");
+        return;
+      }
+
+      newsItems.unshift({
+        id: "n_" + Date.now(),
+        tag: tagInput.value,
+        date: dateInput.value.trim() || "Just now",
+        title,
+        body
+      });
+      saveNews();
+      renderNewsBoard();
+      renderAdminNewsList();
+
+      titleInput.value = "";
+      dateInput.value = "";
+      bodyInput.value = "";
+      showToast("Announcement posted!");
+    });
+
+    // Initialize App
+    loadState();
+    renderNewsBoard();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
