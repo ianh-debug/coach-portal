@@ -258,7 +258,7 @@
                 <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition">
                   <i data-lucide="megaphone" class="w-6 h-6"></i>
                 </div>
-                <span id="newsCountBadge" class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold">3 Posts</span>
+                <span id="newsCountBadge" class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold">1 Post</span>
               </div>
               <div class="mt-3">
                 <h4 class="font-bold text-slate-900 text-sm">News Board</h4>
@@ -325,7 +325,7 @@
           </div>
 
           <div id="matchSheetsCard" class="flex-1 w-full bg-white overflow-hidden">
-            <!-- PASTE MATCH SHEET HTML HERE (or populated dynamically by JS) -->
+            <!-- Populated dynamically by JS -->
           </div>
         </div>
 
@@ -348,24 +348,7 @@
           </div>
 
           <div id="expensesCard" class="flex-1 w-full bg-white overflow-hidden">
-            <!-- PASTE EXPENSES HTML HERE (or populated dynamically by JS) -->
-          </div>
-        </div>
-
-        <!-- VIEW: EXPENSES -->
-        <div id="viewExpenses" class="hidden animate-fade-up space-y-4">
-          <div class="flex items-center gap-3">
-            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
-              <i data-lucide="arrow-left" class="w-5 h-5"></i>
-            </button>
-            <div>
-              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Expenses</h3>
-              <p class="text-xs text-slate-500">Referee fees, pitch hire &amp; equipment claims</p>
-            </div>
-          </div>
-
-          <div id="expensesCard" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
-            <!-- Populated dynamically by JS based on configured URL -->
+            <!-- Populated dynamically by JS -->
           </div>
         </div>
 
@@ -630,21 +613,9 @@
        APPLICATION SCRIPT
        ===================================================================== -->
   <script>
-    /**
-     * =====================================================================
-     * CENTRAL CONFIG & DEFAULT DATA
-     * =====================================================================
-     * FUTURE GOOGLE SHEETS / APPS SCRIPT SYNC:
-     * To manage coaches centrally from a Google Sheet instead of localStorage:
-     * 1. Publish a Google Apps Script web app returning JSON array of coaches:
-     *    [{ "id": "1", "name": "Ian Hudson", "pin": "1234", "role": "Admin", "active": true }, ...]
-     * 2. Replace `loadCoaches()` below with:
-     *    const res = await fetch('YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL');
-     *    coaches = await res.json();
-     */
     const APP_CONFIG = {
-      matchSheetsUrl: "https://ianh-debug.github.io/matthiola-match-sheet/", // Paste your Match Sheets GitHub Pages URL here
-      expensesUrl: "https://ianh-debug.github.io/matthiola-expenses/",    // Paste your Expenses GitHub Pages URL here
+      matchSheetsUrl: "https://ianh-debug.github.io/matthiola-match-sheet/",
+      expensesUrl: "https://ianh-debug.github.io/matthiola-expenses/",
     };
 
     const STORAGE_KEYS = {
@@ -670,14 +641,12 @@
       }
     ];
 
-    // State
     let coaches = [];
     let newsItems = [];
     let appUrls = { ...APP_CONFIG };
     let currentCoach = null;
     let enteredPin = "";
 
-    // DOM Elements
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
     const pinDots = document.querySelectorAll(".pin-dot");
@@ -694,7 +663,6 @@
       "viewAdmin"
     ];
 
-    // Toast Helper
     let toastTimeout;
     function showToast(message) {
       const toast = document.getElementById("toastBanner");
@@ -706,7 +674,6 @@
       }, 2400);
     }
 
-    // Load / Save Data Helpers
     function loadState() {
       try {
         const savedCoaches = localStorage.getItem(STORAGE_KEYS.COACHES);
@@ -757,7 +724,6 @@
       }
     }
 
-    // PIN Pad Logic
     function updatePinDots() {
       pinDots.forEach((dot, idx) => {
         if (idx < enteredPin.length) {
@@ -773,7 +739,7 @@
     function triggerPinError(message) {
       loginError.textContent = message;
       pinDotsContainer.classList.remove("animate-shake");
-      void pinDotsContainer.offsetWidth; // trigger reflow
+      void pinDotsContainer.offsetWidth;
       pinDotsContainer.classList.add("animate-shake");
       setTimeout(() => {
         enteredPin = "";
@@ -809,7 +775,6 @@
       enterApp();
     }
 
-    // Enter / Exit App
     function enterApp() {
       loginScreen.classList.add("hidden");
       appScreen.classList.remove("hidden");
@@ -849,7 +814,6 @@
       updatePinDots();
     }
 
-    // Navigation between views
     function showView(viewId) {
       views.forEach(id => {
         document.getElementById(id).classList.add("hidden");
@@ -857,7 +821,6 @@
       document.getElementById(viewId).classList.remove("hidden");
       document.getElementById("mainContent").scrollTop = 0;
 
-      // Update active state on bottom navigation bar
       document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
         const isActive = btn.dataset.openView === viewId;
         btn.classList.toggle("text-orange-600", isActive);
@@ -878,7 +841,6 @@
       }
     }
 
-    // Render News Board (Public Coach View + Badge Count)
     function renderNewsBoard() {
       const badge = document.getElementById("newsCountBadge");
       if (badge) {
@@ -924,7 +886,6 @@
       lucide.createIcons();
     }
 
-    // Render Manage News list inside Admin Panel
     function renderAdminNewsList() {
       const container = document.getElementById("adminNewsList");
       if (!container) return;
@@ -951,7 +912,6 @@
       lucide.createIcons();
     }
 
-    // Render Match Sheets & Expenses launcher/embed cards
     function renderExternalPageCards() {
       const configs = [
         {
@@ -1014,7 +974,6 @@
       lucide.createIcons();
     }
 
-    // Render Coach Directory inside Admin Panel
     function renderCoachList() {
       const container = document.getElementById("coachListContainer");
       if (!container) return;
@@ -1099,7 +1058,6 @@
       showToast(`Updated PIN for ${target.name}`);
     };
 
-    // Event Listeners
     document.querySelectorAll(".pin-key").forEach(btn => {
       btn.addEventListener("click", () => handlePinDigit(btn.dataset.key));
     });
@@ -1116,7 +1074,6 @@
       updatePinDots();
     });
 
-    // Keyboard support for desktop testing
     document.addEventListener("keydown", (e) => {
       if (!loginScreen.classList.contains("hidden")) {
         if (/^\d$/.test(e.key)) handlePinDigit(e.key);
@@ -1131,7 +1088,6 @@
       }
     });
 
-    // Demo PINs collapsible pill
     document.getElementById("toggleDemoBtn").addEventListener("click", () => {
       const box = document.getElementById("demoPinsBox");
       const chevron = document.getElementById("demoChevron");
@@ -1139,7 +1095,6 @@
       chevron.classList.toggle("rotate-180");
     });
 
-    // Tile Navigation
     document.querySelectorAll("[data-open-view]").forEach(btn => {
       btn.addEventListener("click", () => showView(btn.dataset.openView));
     });
@@ -1150,14 +1105,12 @@
 
     document.getElementById("logoutBtn").addEventListener("click", logout);
 
-    // Document preview toast
     document.querySelectorAll("[data-doc-toast]").forEach(btn => {
       btn.addEventListener("click", () => {
         showToast(`Link PDF for "${btn.dataset.docToast}"`);
       });
     });
 
-    // Add Coach Form
     document.getElementById("addCoachForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const nameInput = document.getElementById("newCoachName");
@@ -1188,7 +1141,6 @@
       showToast(`${name} added (PIN: ${pin})`);
     });
 
-    // Save Linked URLs Form
     document.getElementById("appUrlsForm").addEventListener("submit", (e) => {
       e.preventDefault();
       appUrls.matchSheetsUrl = document.getElementById("inputMatchSheetUrl").value.trim();
@@ -1198,7 +1150,6 @@
       showToast("App URLs saved!");
     });
 
-    // Add News Form (Admin)
     document.getElementById("addNewsForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const titleInput = document.getElementById("newNewsTitle");
@@ -1230,10 +1181,15 @@
       showToast("Announcement posted!");
     });
 
-    // Initialize App
     loadState();
     renderNewsBoard();
     lucide.createIcons();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
