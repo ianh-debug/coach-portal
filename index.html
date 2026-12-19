@@ -4,18 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Matthiola JFC — Coach Portal</title>
-  <meta name="theme-color" content="#0F172A">
+  <!-- PWA-style meta tags for mobile home screen feel -->
+  <meta name="theme-color" content="#000000">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Matthiola JFC">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="badge.png">
-  <link rel="apple-touch-icon" href="badge.png">
+  <link rel="apple-touch-icon" href="badge-black.png">
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -45,6 +49,7 @@
   </script>
 
   <style>
+    /* Smooth tap feedback & native app feel */
     * {
       -webkit-tap-highlight-color: transparent;
       user-select: none;
@@ -57,6 +62,7 @@
       background-color: #0F172A;
     }
 
+    /* PIN Error Shake Animation */
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       15%, 45%, 75% { transform: translateX(-8px); }
@@ -66,6 +72,7 @@
       animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
     }
 
+    /* View fade-in transition */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -74,15 +81,7 @@
       animation: fadeUp 0.25s ease-out forwards;
     }
 
-    @keyframes dotPop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.28); }
-      100% { transform: scale(1); }
-    }
-    .dot-filled {
-      animation: dotPop 0.16s ease-out;
-    }
-
+    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 5px;
     }
@@ -97,13 +96,20 @@
 </head>
 <body class="min-h-screen w-full bg-slate-900">
 
+  <!-- =====================================================================
+       MOBILE APP SHELL (Full-width native app layout)
+       ===================================================================== -->
   <div id="appShell" class="w-full min-h-screen bg-slate-50 overflow-hidden flex flex-col relative">
 
-    <!-- SCREEN 1: PIN PAD LOGIN -->
+    <!-- ===================================================================
+         SCREEN 1: PIN PAD LOGIN
+         =================================================================== -->
     <section id="loginScreen" class="flex-1 flex flex-col justify-between bg-slate-900 text-white px-6 py-8 relative overflow-hidden">
-      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-orange-500/20 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-orange-600/15 blur-3xl pointer-events-none"></div>
+      <!-- Lightweight Decorative Glows (no blur-3xl GPU overhead) -->
+      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.22)_0%,transparent_70%)] pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(234,88,12,0.16)_0%,transparent_70%)] pointer-events-none"></div>
 
+      <!-- Header / Club Badge -->
       <div class="text-center pt-4 z-10">
         <div class="mx-auto w-24 h-24 flex items-center justify-center mb-4">
           <img src="badge.png" alt="Matthiola JFC Badge" class="w-full h-full object-contain drop-shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/96x96/F97316/FFFFFF?text=MJFC';">
@@ -112,42 +118,50 @@
         <p class="text-orange-400 font-semibold text-sm tracking-wide uppercase mt-0.5">Coach Portal &bull; The Oranges</p>
       </div>
 
+      <!-- PIN Display & Error Message -->
       <div class="z-10 my-6 flex flex-col items-center">
         <p class="text-slate-300 text-sm mb-4">Enter your 6-digit Coach PIN</p>
         <div id="pinDotsContainer" class="flex items-center justify-center gap-3.5">
-          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
-          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
-          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
-          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
-          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
-          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500 transition-all duration-150"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500"></div>
+          <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500"></div>
         </div>
         <p id="loginError" class="text-rose-400 text-xs font-medium mt-4 h-4 text-center"></p>
       </div>
 
+      <!-- Numeric Keypad -->
       <div class="z-10 w-full max-w-[300px] mx-auto">
         <div class="grid grid-cols-3 gap-3.5">
-          <button type="button" data-key="1" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">1</button>
-          <button type="button" data-key="2" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">2</button>
-          <button type="button" data-key="3" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">3</button>
-          <button type="button" data-key="4" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">4</button>
-          <button type="button" data-key="5" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">5</button>
-          <button type="button" data-key="6" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">6</button>
-          <button type="button" data-key="7" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">7</button>
-          <button type="button" data-key="8" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">8</button>
-          <button type="button" data-key="9" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">9</button>
-          <button type="button" id="pinClearBtn" class="h-16 rounded-2xl bg-slate-800/40 hover:bg-slate-800 active:scale-95 text-xs font-bold uppercase tracking-wider text-slate-300 border border-slate-700/50 transition">Clear</button>
-          <button type="button" data-key="0" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition">0</button>
-          <button type="button" id="pinBackBtn" class="h-16 rounded-2xl bg-slate-800/40 hover:bg-slate-800 active:scale-95 flex items-center justify-center text-slate-300 border border-slate-700/50 transition" aria-label="Backspace">
+          <button type="button" data-key="1" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">1</button>
+          <button type="button" data-key="2" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">2</button>
+          <button type="button" data-key="3" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">3</button>
+
+          <button type="button" data-key="4" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">4</button>
+          <button type="button" data-key="5" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">5</button>
+          <button type="button" data-key="6" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">6</button>
+
+          <button type="button" data-key="7" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">7</button>
+          <button type="button" data-key="8" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">8</button>
+          <button type="button" data-key="9" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">9</button>
+
+          <button type="button" id="pinClearBtn" class="h-16 rounded-2xl bg-slate-800/40 hover:bg-slate-800 active:scale-95 text-xs font-bold uppercase tracking-wider text-slate-300 border border-slate-700/50 transition-transform duration-75">Clear</button>
+          <button type="button" data-key="0" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">0</button>
+          <button type="button" id="pinBackBtn" class="h-16 rounded-2xl bg-slate-800/40 hover:bg-slate-800 active:scale-95 flex items-center justify-center text-slate-300 border border-slate-700/50 transition-transform duration-75" aria-label="Backspace">
             <i data-lucide="delete" class="w-6 h-6"></i>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 2: AUTHENTICATED APP SHELL -->
+    <!-- ===================================================================
+         SCREEN 2: AUTHENTICATED APP SHELL
+         =================================================================== -->
     <section id="appScreen" class="hidden flex-1 flex flex-col bg-slate-50 overflow-hidden">
 
+      <!-- Top Navigation Bar -->
       <header class="bg-slate-900 text-white px-5 pt-5 pb-4 flex items-center justify-between shrink-0 shadow-md z-20">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 flex items-center justify-center shrink-0">
@@ -168,6 +182,7 @@
         </button>
       </header>
 
+      <!-- Dynamic Scrollable Content Area -->
       <main id="mainContent" class="flex-1 min-h-0 overflow-y-auto p-5 flex flex-col">
 
         <!-- VIEW: HOME DASHBOARD TILE GRID -->
@@ -247,7 +262,7 @@
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.1</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.2</p>
         </div>
 
         <!-- VIEW: MATCH SHEETS -->
@@ -425,7 +440,7 @@
           </div>
         </div>
 
-        <!-- VIEW: ADMIN -->
+        <!-- VIEW: ADMIN - MANAGE COACHES & APP URLS -->
         <div id="viewAdmin" class="hidden animate-fade-up space-y-5">
           <div class="flex items-center gap-3">
             <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
@@ -437,6 +452,7 @@
             </div>
           </div>
 
+          <!-- Add New Coach Form -->
           <form id="addCoachForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
               <i data-lucide="user-plus" class="w-4 h-4 text-orange-500"></i>
@@ -455,12 +471,13 @@
             </button>
           </form>
 
+          <!-- Coach List -->
           <div class="space-y-2.5">
             <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider px-1">Registered Coaches</h4>
             <div id="coachListContainer" class="space-y-2.5"></div>
           </div>
 
-          <!-- SUPER ADMIN ONLY: Linked App Pages URLs -->
+          <!-- SUPER ADMIN ONLY: GitHub Pages Integration URLs -->
           <form id="appUrlsForm" class="hidden bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
@@ -485,6 +502,7 @@
             </button>
           </form>
 
+          <!-- Manage News Board (Admin & Super Admin) -->
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
               <i data-lucide="megaphone" class="w-4 h-4 text-orange-500"></i>
@@ -515,6 +533,7 @@
 
       </main>
 
+      <!-- Bottom Navigation Bar -->
       <nav class="bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around shrink-0 z-20">
         <button type="button" data-open-view="viewDashboard" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-orange-600 transition">
           <i data-lucide="home" class="w-5 h-5"></i>
@@ -535,6 +554,7 @@
       </nav>
     </section>
 
+    <!-- Toast Notification Banner -->
     <div id="toastBanner" class="pointer-events-none opacity-0 translate-y-3 transition-all duration-200 fixed sm:absolute bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-400"></i>
       <span id="toastText">Saved</span>
@@ -542,6 +562,9 @@
 
   </div>
 
+  <!-- =====================================================================
+       APPLICATION SCRIPT
+       ===================================================================== -->
   <script>
     const APP_CONFIG = {
       matchSheetsUrl: "https://ianh-debug.github.io/matthiola-match-sheet/",
@@ -576,6 +599,7 @@
     let appUrls = { ...APP_CONFIG };
     let currentCoach = null;
     let enteredPin = "";
+    let iconsRenderedInApp = false;
 
     const isSuperAdmin = () => Boolean(currentCoach && currentCoach.role === "Super Admin");
     const isAdminOrAbove = () => Boolean(currentCoach && (currentCoach.role === "Super Admin" || currentCoach.role === "Admin"));
@@ -667,34 +691,31 @@
     }
 
     function updatePinDots() {
-      pinDots.forEach((dot, idx) => {
-        if (idx < enteredPin.length) {
-          dot.classList.add("bg-orange-500", "border-orange-500", "dot-filled");
-          dot.classList.remove("border-slate-500");
-        } else {
-          dot.classList.remove("bg-orange-500", "border-orange-500", "dot-filled");
-          dot.classList.add("border-slate-500");
-        }
-      });
+      const len = enteredPin.length;
+      for (let i = 0; i < pinDots.length; i++) {
+        const dot = pinDots[i];
+        const filled = i < len;
+        dot.classList.toggle("bg-orange-500", filled);
+        dot.classList.toggle("border-orange-500", filled);
+        dot.classList.toggle("border-slate-500", !filled);
+      }
     }
 
     function triggerPinError(message) {
       loginError.textContent = message;
+      enteredPin = "";
+      updatePinDots();
       pinDotsContainer.classList.remove("animate-shake");
       void pinDotsContainer.offsetWidth;
       pinDotsContainer.classList.add("animate-shake");
-      setTimeout(() => {
-        enteredPin = "";
-        updatePinDots();
-      }, 450);
     }
 
     function handlePinDigit(digit) {
       if (enteredPin.length >= 6) return;
-      loginError.textContent = "";
+      if (loginError.textContent) loginError.textContent = "";
       enteredPin += digit;
       updatePinDots();
-      if (enteredPin.length === 6) setTimeout(() => verifyPin(enteredPin), 120);
+      if (enteredPin.length === 6) verifyPin(enteredPin);
     }
 
     function verifyPin(pin) {
@@ -733,9 +754,15 @@
       document.getElementById("adminTileBadge").textContent = isSuperAdmin() ? "Super Admin" : "Admin";
       document.getElementById("adminTileSubtitle").textContent = isSuperAdmin() ? "Coaches, news & URLs" : "Coaches & news";
 
-      renderExternalPageCards();
-      renderNewsBoard();
+      const badge = document.getElementById("newsCountBadge");
+      if (badge) badge.textContent = newsItems.length === 1 ? "1 Post" : `${newsItems.length} Posts`;
+
       showView("viewDashboard");
+
+      if (!iconsRenderedInApp) {
+        iconsRenderedInApp = true;
+        requestAnimationFrame(() => lucide.createIcons());
+      }
     }
 
     function logout() {
@@ -1016,9 +1043,38 @@
       showToast(`Updated PIN for ${target.name}`);
     };
 
-    document.querySelectorAll(".pin-key").forEach(btn => btn.addEventListener("click", () => handlePinDigit(btn.dataset.key)));
-    document.getElementById("pinClearBtn").addEventListener("click", () => { enteredPin = ""; loginError.textContent = ""; updatePinDots(); });
-    document.getElementById("pinBackBtn").addEventListener("click", () => { enteredPin = enteredPin.slice(0, -1); loginError.textContent = ""; updatePinDots(); });
+    function bindFastPress(el, handler) {
+      let touchHandled = false;
+      el.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
+        touchHandled = true;
+        handler(e);
+      }, { passive: false });
+      el.addEventListener("click", (e) => {
+        if (touchHandled) {
+          touchHandled = false;
+          return;
+        }
+        handler(e);
+      });
+    }
+
+    document.querySelectorAll(".pin-key").forEach((btn) => {
+      bindFastPress(btn, () => handlePinDigit(btn.dataset.key));
+    });
+
+    bindFastPress(document.getElementById("pinClearBtn"), () => {
+      enteredPin = "";
+      loginError.textContent = "";
+      updatePinDots();
+    });
+
+    bindFastPress(document.getElementById("pinBackBtn"), () => {
+      enteredPin = enteredPin.slice(0, -1);
+      loginError.textContent = "";
+      updatePinDots();
+    });
 
     document.addEventListener("keydown", (e) => {
       if (!loginScreen.classList.contains("hidden")) {
@@ -1085,8 +1141,9 @@
     });
 
     loadState();
-    renderNewsBoard();
-    lucide.createIcons();
+    if (loginScreen && !loginScreen.classList.contains("hidden")) {
+      lucide.createIcons({ attrs: { class: "w-6 h-6" } });
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
