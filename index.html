@@ -215,7 +215,7 @@
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.5</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.6</p>
         </div>
 
         <!-- VIEW: MATCH SHEETS -->
@@ -258,7 +258,7 @@
           <div id="expensesCard" class="flex-1 min-h-0 w-full bg-slate-50 overflow-hidden"></div>
         </div>
 
-        <!-- VIEW: NEWS BOARD -->
+        <!-- VIEW: NEWS BOARD (Title-only cards, tap to read full notice & photo) -->
         <div id="viewNews" class="hidden animate-fade-up space-y-4">
           <div class="flex items-center gap-3">
             <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
@@ -266,10 +266,10 @@
             </button>
             <div>
               <h3 class="font-extrabold text-slate-900 text-lg leading-tight">News Board</h3>
-              <p class="text-xs text-slate-500">Latest club updates &amp; pinned notices</p>
+              <p class="text-xs text-slate-500">Tap an announcement to read full details</p>
             </div>
           </div>
-          <div id="newsBoardList" class="space-y-3"></div>
+          <div id="newsBoardList" class="space-y-2.5"></div>
         </div>
 
         <!-- VIEW: EVENTS -->
@@ -423,7 +423,7 @@
             <div id="adminEventsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
 
-          <!-- MANAGE NEWS -->
+          <!-- MANAGE NEWS (with optional photo upload) -->
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
               <i data-lucide="megaphone" class="w-4 h-4 text-orange-500"></i> Manage News
@@ -440,7 +440,11 @@
                 <input id="newNewsDate" type="text" placeholder="e.g. Today" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
               </div>
               <textarea id="newNewsBody" rows="2" placeholder="Write announcement details..." required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"></textarea>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Post Announcement</button>
+              <div>
+                <label for="newNewsImage" class="block text-[11px] font-semibold text-slate-600 mb-1">Optional Photo</label>
+                <input id="newNewsImage" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100">
+              </div>
+              <button type="submit" id="addNewsBtn" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Post Announcement</button>
             </form>
             <div id="adminNewsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
@@ -489,6 +493,28 @@
       </nav>
     </section>
 
+    <!-- NEWS DETAIL MODAL -->
+    <div id="newsDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white rounded-3xl w-full max-w-md max-h-[85dvh] overflow-y-auto shadow-2xl border border-slate-200">
+        <div class="sticky top-0 bg-white/95 backdrop-blur px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="newsModalTag" class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase"></span>
+              <span id="newsModalDate" class="text-[11px] text-slate-400"></span>
+            </div>
+            <h4 id="newsModalTitle" class="font-extrabold text-slate-900 text-base mt-1"></h4>
+          </div>
+          <button type="button" id="closeNewsModalBtn" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0" aria-label="Close">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="p-5 space-y-4">
+          <img id="newsModalImage" src="" alt="" class="hidden w-full max-h-64 object-cover rounded-2xl border border-slate-200">
+          <p id="newsModalBody" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+        </div>
+      </div>
+    </div>
+
     <div id="toastBanner" class="pointer-events-none opacity-0 translate-y-3 transition-all duration-200 fixed sm:absolute bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-400"></i>
       <span id="toastText">Saved</span>
@@ -518,7 +544,7 @@
       { id: "c1", name: "Ian Hudson", pin: "123456", role: "Super Admin", active: true }
     ];
     const DEFAULT_NEWS = [
-      { id: "n1", tag: "Pinned", date: "This Week", title: "Matchday sheets", body: "please ensure your post match team sheets are submitted after each game!" }
+      { id: "n1", tag: "Pinned", date: "This Week", title: "Matchday sheets", body: "please ensure your post match team sheets are submitted after each game!", imageUrl: "" }
     ];
 
     let coaches = [];
@@ -540,7 +566,6 @@
     const pinDots = document.querySelectorAll(".pin-dot");
     const pinDotsContainer = document.getElementById("pinDotsContainer");
     const loginError = document.getElementById("loginError");
-    const syncStatus = document.getElementById("syncStatus");
 
     const views = ["viewDashboard", "viewMatchSheets", "viewExpenses", "viewNews", "viewEvents", "viewDocs", "viewSocial", "viewAdmin"];
 
@@ -573,12 +598,8 @@
     }
 
     async function syncFromSheets() {
-      if (!APP_CONFIG.apiUrl) {
-        if (syncStatus) syncStatus.textContent = "Local mode (paste API URL to sync)";
-        return;
-      }
+      if (!APP_CONFIG.apiUrl) return;
       try {
-        if (syncStatus) syncStatus.textContent = "Syncing with club database...";
         const res = await fetch(`${APP_CONFIG.apiUrl}?action=load`);
         const data = await res.json();
         if (data && data.ok) {
@@ -590,11 +611,8 @@
           persistLocalCache();
           updateBadges();
           refreshDocCategoryOptions();
-          if (syncStatus) syncStatus.textContent = "Synced with Google Sheets";
         }
-      } catch {
-        if (syncStatus) syncStatus.textContent = "Offline — using cached data";
-      }
+      } catch {}
     }
 
     function persistLocalCache() {
@@ -809,18 +827,48 @@
         list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No announcements yet</p></div>`;
         return;
       }
-      list.innerHTML = newsItems.map(item => `
-        <article class="bg-white rounded-2xl p-4 ${item.tag === "Pinned" ? "border-l-4 border-l-orange-500" : ""} border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase">${escapeHtml(item.tag)}</span>
-            <span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
+      list.innerHTML = newsItems.map((item, idx) => `
+        <button type="button" onclick="openNewsModal(${idx})" class="w-full text-left bg-white rounded-2xl p-4 ${item.tag === "Pinned" ? "border-l-4 border-l-orange-500" : ""} border border-slate-200 shadow-sm hover:border-orange-300 active:scale-[0.99] transition flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase">${escapeHtml(item.tag)}</span>
+              <span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
+              ${item.imageUrl ? `<span class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-slate-500"><i data-lucide="image" class="w-3 h-3"></i>Photo</span>` : ""}
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(item.title)}</h4>
           </div>
-          <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(item.title)}</h4>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(item.body)}</p>
-        </article>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </button>
       `).join("");
       lucide.createIcons();
     }
+
+    window.openNewsModal = idx => {
+      const item = newsItems[idx];
+      if (!item) return;
+      document.getElementById("newsModalTag").textContent = item.tag || "Update";
+      document.getElementById("newsModalDate").textContent = item.date || "";
+      document.getElementById("newsModalTitle").textContent = item.title || "";
+      document.getElementById("newsModalBody").textContent = item.body || "";
+      const img = document.getElementById("newsModalImage");
+      if (item.imageUrl) {
+        img.src = item.imageUrl;
+        img.alt = item.title || "News image";
+        img.classList.remove("hidden");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hidden");
+      }
+      document.getElementById("newsDetailModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    document.getElementById("closeNewsModalBtn").addEventListener("click", () => {
+      document.getElementById("newsDetailModal").classList.add("hidden");
+    });
+    document.getElementById("newsDetailModal").addEventListener("click", e => {
+      if (e.target.id === "newsDetailModal") e.currentTarget.classList.add("hidden");
+    });
 
     function renderEventsBoard() {
       updateBadges();
@@ -944,7 +992,10 @@
       const container = document.getElementById("adminNewsList");
       container.innerHTML = newsItems.length ? newsItems.map(item => `
         <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="min-w-0"><p class="text-[10px] font-bold uppercase text-orange-600">${escapeHtml(item.tag)} &bull; ${escapeHtml(item.date)}</p><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.title)}</p></div>
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold uppercase text-orange-600">${escapeHtml(item.tag)} &bull; ${escapeHtml(item.date)}${item.imageUrl ? " &bull; Photo" : ""}</p>
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.title)}</p>
+          </div>
           <button type="button" onclick="deleteNewsItem('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
         </div>
       `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No news items.</p>`;
@@ -1051,14 +1102,68 @@
       saveCoaches(); renderCoachList(); e.target.reset(); showToast(`${name} added!`);
     });
 
-    document.getElementById("addNewsForm").addEventListener("submit", e => {
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("addNewsForm").addEventListener("submit", async e => {
       e.preventDefault();
       const title = document.getElementById("newNewsTitle").value.trim();
       const tag = document.getElementById("newNewsTag").value;
       const date = document.getElementById("newNewsDate").value.trim() || "Just now";
       const body = document.getElementById("newNewsBody").value.trim();
-      newsItems.unshift({ id: "n_" + Date.now(), tag, date, title, body });
-      saveNews(); renderNewsBoard(); renderAdminNewsList(); e.target.reset(); showToast("Announcement posted!");
+      const fileInput = document.getElementById("newNewsImage");
+      const imageFile = fileInput.files && fileInput.files[0];
+
+      const btn = document.getElementById("addNewsBtn");
+      btn.disabled = true;
+      btn.textContent = imageFile ? "Uploading photo..." : "Posting...";
+
+      let imageUrl = "";
+      try {
+        if (imageFile) {
+          if (!APP_CONFIG.apiUrl) {
+            showToast("Paste your Google Apps Script URL to upload photos");
+          } else {
+            const base64 = await readFileAsBase64(imageFile);
+            const up = await apiPost({
+              action: "uploadNewsImage",
+              fileName: imageFile.name,
+              mimeType: imageFile.type || "image/jpeg",
+              base64
+            });
+            if (up && up.ok && up.imageUrl) {
+              imageUrl = up.imageUrl;
+            } else {
+              showToast("Photo upload failed — posted without photo");
+            }
+          }
+        }
+
+        newsItems.unshift({
+          id: "n_" + Date.now(),
+          tag,
+          date,
+          title,
+          body,
+          imageUrl
+        });
+        saveNews();
+        renderNewsBoard();
+        renderAdminNewsList();
+        e.target.reset();
+        showToast("Announcement posted!");
+      } catch {
+        showToast("Error posting announcement");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Post Announcement";
+      }
     });
 
     document.getElementById("addEventForm").addEventListener("submit", e => {
@@ -1083,35 +1188,31 @@
       const category = document.getElementById("newDocCategory").value.trim() || "General";
       const btn = document.getElementById("uploadDocBtn");
       btn.disabled = true; btn.textContent = "Uploading...";
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const base64 = reader.result.split(",")[1];
-          const res = await apiPost({
-            action: "uploadDocument",
-            title: document.getElementById("newDocTitle").value.trim(),
-            category,
-            fileName: file.name,
-            mimeType: file.type || "application/pdf",
-            base64
-          });
-          if (res && res.ok && res.document) {
-            docsList.unshift(res.document);
-            persistLocalCache();
-            renderDocsBoard(); renderAdminDocsList();
-            e.target.reset();
-            refreshDocCategoryOptions(category);
-            showToast("Document uploaded!");
-          } else {
-            showToast("Upload failed");
-          }
-        } catch {
+      try {
+        const base64 = await readFileAsBase64(file);
+        const res = await apiPost({
+          action: "uploadDocument",
+          title: document.getElementById("newDocTitle").value.trim(),
+          category,
+          fileName: file.name,
+          mimeType: file.type || "application/pdf",
+          base64
+        });
+        if (res && res.ok && res.document) {
+          docsList.unshift(res.document);
+          persistLocalCache();
+          renderDocsBoard(); renderAdminDocsList();
+          e.target.reset();
+          refreshDocCategoryOptions(category);
+          showToast("Document uploaded!");
+        } else {
           showToast("Upload failed");
-        } finally {
-          btn.disabled = false; btn.textContent = "Upload Document";
         }
-      };
-      reader.readAsDataURL(file);
+      } catch {
+        showToast("Upload failed");
+      } finally {
+        btn.disabled = false; btn.textContent = "Upload Document";
+      }
     });
 
     document.getElementById("appUrlsForm").addEventListener("submit", e => {
