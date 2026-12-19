@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Matthiola JFC — Coach Portal</title>
-  <!-- PWA-style meta tags for mobile home screen feel -->
   <meta name="theme-color" content="#000000">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -13,35 +12,20 @@
   <link rel="icon" type="image/png" href="badge.png">
   <link rel="apple-touch-icon" href="badge-black.png">
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
-            orangeBrand: {
-              50: '#FFF7ED',
-              100: '#FFEDD5',
-              500: '#F97316',
-              600: '#EA580C',
-              700: '#C2410C',
-            },
-            slateDark: {
-              800: '#1E293B',
-              900: '#0F172A',
-              950: '#020617',
-            }
+            orangeBrand: { 50: '#FFF7ED', 100: '#FFEDD5', 500: '#F97316', 600: '#EA580C', 700: '#C2410C' },
+            slateDark: { 800: '#1E293B', 900: '#0F172A', 950: '#020617' }
           }
         }
       }
@@ -49,67 +33,34 @@
   </script>
 
   <style>
-    /* Smooth tap feedback & native app feel */
-    * {
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-    input, textarea {
-      user-select: text;
-    }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #0F172A;
-    }
-
-    /* PIN Error Shake Animation */
+    * { -webkit-tap-highlight-color: transparent; user-select: none; }
+    input, textarea, select { user-select: text; }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #0F172A; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       15%, 45%, 75% { transform: translateX(-8px); }
       30%, 60%, 90% { transform: translateX(8px); }
     }
-    .animate-shake {
-      animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
-    }
-
-    /* View fade-in transition */
+    .animate-shake { animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up {
-      animation: fadeUp 0.25s ease-out forwards;
-    }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 5px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 999px;
-    }
+    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
   </style>
 </head>
 <body class="min-h-screen w-full bg-slate-900">
 
-  <!-- =====================================================================
-       MOBILE APP SHELL (Full-width native app layout)
-       ===================================================================== -->
   <div id="appShell" class="w-full min-h-screen bg-slate-50 overflow-hidden flex flex-col relative">
 
-    <!-- ===================================================================
-         SCREEN 1: PIN PAD LOGIN
-         =================================================================== -->
+    <!-- SCREEN 1: PIN PAD LOGIN -->
     <section id="loginScreen" class="flex-1 flex flex-col justify-between bg-slate-900 text-white px-6 py-8 relative overflow-hidden">
-      <!-- Lightweight Decorative Glows (no blur-3xl GPU overhead) -->
       <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.22)_0%,transparent_70%)] pointer-events-none"></div>
       <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(234,88,12,0.16)_0%,transparent_70%)] pointer-events-none"></div>
 
-      <!-- Header / Club Badge -->
       <div class="text-center pt-4 z-10">
         <div class="mx-auto w-24 h-24 flex items-center justify-center mb-4">
           <img src="badge.png" alt="Matthiola JFC Badge" class="w-full h-full object-contain drop-shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/96x96/F97316/FFFFFF?text=MJFC';">
@@ -118,7 +69,6 @@
         <p class="text-orange-400 font-semibold text-sm tracking-wide uppercase mt-0.5">Coach Portal &bull; The Oranges</p>
       </div>
 
-      <!-- PIN Display & Error Message -->
       <div class="z-10 my-6 flex flex-col items-center">
         <p class="text-slate-300 text-sm mb-4">Enter your 6-digit Coach PIN</p>
         <div id="pinDotsContainer" class="flex items-center justify-center gap-3.5">
@@ -130,23 +80,20 @@
           <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-500"></div>
         </div>
         <p id="loginError" class="text-rose-400 text-xs font-medium mt-4 h-4 text-center"></p>
+        <p id="syncStatus" class="text-slate-500 text-[10px] mt-1"></p>
       </div>
 
-      <!-- Numeric Keypad -->
       <div class="z-10 w-full max-w-[300px] mx-auto">
         <div class="grid grid-cols-3 gap-3.5">
           <button type="button" data-key="1" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">1</button>
           <button type="button" data-key="2" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">2</button>
           <button type="button" data-key="3" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">3</button>
-
           <button type="button" data-key="4" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">4</button>
           <button type="button" data-key="5" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">5</button>
           <button type="button" data-key="6" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">6</button>
-
           <button type="button" data-key="7" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">7</button>
           <button type="button" data-key="8" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">8</button>
           <button type="button" data-key="9" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">9</button>
-
           <button type="button" id="pinClearBtn" class="h-16 rounded-2xl bg-slate-800/40 hover:bg-slate-800 active:scale-95 text-xs font-bold uppercase tracking-wider text-slate-300 border border-slate-700/50 transition-transform duration-75">Clear</button>
           <button type="button" data-key="0" class="pin-key h-16 rounded-2xl bg-slate-800/90 hover:bg-slate-700 active:scale-95 text-2xl font-bold text-white border border-slate-700/80 transition-transform duration-75">0</button>
           <button type="button" id="pinBackBtn" class="h-16 rounded-2xl bg-slate-800/40 hover:bg-slate-800 active:scale-95 flex items-center justify-center text-slate-300 border border-slate-700/50 transition-transform duration-75" aria-label="Backspace">
@@ -156,12 +103,9 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         SCREEN 2: AUTHENTICATED APP SHELL
-         =================================================================== -->
+    <!-- SCREEN 2: AUTHENTICATED APP SHELL -->
     <section id="appScreen" class="hidden flex-1 flex flex-col bg-slate-50 overflow-hidden">
 
-      <!-- Top Navigation Bar -->
       <header class="bg-slate-900 text-white px-5 pt-5 pb-4 flex items-center justify-between shrink-0 shadow-md z-20">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 flex items-center justify-center shrink-0">
@@ -175,23 +119,19 @@
             <p class="text-xs text-slate-400 truncate">Matthiola JFC &bull; Coach Hub</p>
           </div>
         </div>
-
         <button type="button" id="logoutBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition active:scale-95 shrink-0">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           <span>Logout</span>
         </button>
       </header>
 
-      <!-- Dynamic Scrollable Content Area -->
       <main id="mainContent" class="flex-1 min-h-0 overflow-y-auto p-5 flex flex-col">
 
-        <!-- VIEW: HOME DASHBOARD TILE GRID -->
+        <!-- VIEW: DASHBOARD -->
         <div id="viewDashboard" class="animate-fade-up space-y-5">
           <div class="bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl p-4 text-black border border-orange-400/50 shadow-sm shadow-orange-500/20">
-            <div>
-              <p class="text-black/80 text-xs font-semibold uppercase tracking-wider">Welcome back</p>
-              <h3 id="welcomeHeading" class="text-lg font-extrabold text-black mt-0.5">Up The Oranges!</h3>
-            </div>
+            <p class="text-black/80 text-xs font-semibold uppercase tracking-wider">Welcome back</p>
+            <h3 id="welcomeHeading" class="text-lg font-extrabold text-black mt-0.5">Up The Oranges!</h3>
           </div>
 
           <div class="grid grid-cols-2 gap-3.5">
@@ -228,6 +168,20 @@
               </div>
             </button>
 
+            <!-- EVENTS TILE -->
+            <button type="button" data-open-view="viewEvents" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
+                  <i data-lucide="calendar-days" class="w-6 h-6"></i>
+                </div>
+                <span id="eventsCountBadge" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">0</span>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Events</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Tournaments &amp; dates</p>
+              </div>
+            </button>
+
             <button type="button" data-open-view="viewDocs" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
               <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-500 group-hover:text-white transition">
                 <i data-lucide="file-text" class="w-6 h-6"></i>
@@ -248,21 +202,21 @@
               </div>
             </button>
 
-            <button type="button" id="adminTileBtn" data-open-view="viewAdmin" class="hidden tile-btn group bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 shadow-sm hover:bg-slate-800 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
-              <div class="flex items-start justify-between">
+            <button type="button" id="adminTileBtn" data-open-view="viewAdmin" class="hidden col-span-2 tile-btn group bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 shadow-sm hover:bg-slate-800 active:scale-[0.98] transition text-left flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center">
                   <i data-lucide="users-round" class="w-6 h-6"></i>
                 </div>
-                <span id="adminTileBadge" class="px-2 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-bold">Admin</span>
+                <div>
+                  <h4 class="font-bold text-white text-sm">Manage Hub (Admin)</h4>
+                  <p id="adminTileSubtitle" class="text-[11px] text-slate-400 mt-0.5">Coaches, news, events &amp; docs</p>
+                </div>
               </div>
-              <div class="mt-3">
-                <h4 class="font-bold text-white text-sm">Manage Coaches</h4>
-                <p id="adminTileSubtitle" class="text-[11px] text-slate-400 mt-0.5">Coaches &amp; news</p>
-              </div>
+              <span id="adminTileBadge" class="px-2.5 py-1 rounded-full bg-orange-500 text-white text-[10px] font-bold">Admin</span>
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.2</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.5</p>
         </div>
 
         <!-- VIEW: MATCH SHEETS -->
@@ -319,6 +273,20 @@
           <div id="newsBoardList" class="space-y-3"></div>
         </div>
 
+        <!-- VIEW: EVENTS -->
+        <div id="viewEvents" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Events</h3>
+              <p class="text-xs text-slate-500">Upcoming tournaments, meetings &amp; club dates</p>
+            </div>
+          </div>
+          <div id="eventsBoardList" class="space-y-3"></div>
+        </div>
+
         <!-- VIEW: DOCUMENTS -->
         <div id="viewDocs" class="hidden animate-fade-up space-y-4">
           <div class="flex items-center gap-3">
@@ -327,63 +295,11 @@
             </button>
             <div>
               <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Documents</h3>
-              <p class="text-xs text-slate-500">Code of conduct &amp; club guidance</p>
+              <p class="text-xs text-slate-500">Policies, forms &amp; club guidance</p>
             </div>
           </div>
-
-          <div class="space-y-2.5">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="shield-check" class="w-5 h-5"></i>
-                </div>
-                <div class="min-w-0">
-                  <h4 class="font-bold text-slate-900 text-sm truncate">Coaches Code of Conduct</h4>
-                  <p class="text-[11px] text-slate-500">PDF &bull; Updated 2026</p>
-                </div>
-              </div>
-              <button type="button" data-doc-toast="Coaches Code of Conduct" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-500 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="heart-pulse" class="w-5 h-5"></i>
-                </div>
-                <div class="min-w-0">
-                  <h4 class="font-bold text-slate-900 text-sm truncate">FA First Aid Guidance</h4>
-                  <p class="text-[11px] text-slate-500">PDF &bull; Pitchside Checklist</p>
-                </div>
-              </div>
-              <button type="button" data-doc-toast="FA First Aid Guidance" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-500 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="lock" class="w-5 h-5"></i>
-                </div>
-                <div class="min-w-0">
-                  <h4 class="font-bold text-slate-900 text-sm truncate">Safeguarding Policy</h4>
-                  <p class="text-[11px] text-slate-500">PDF &bull; Child Welfare</p>
-                </div>
-              </div>
-              <button type="button" data-doc-toast="Safeguarding Policy" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-500 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="users" class="w-5 h-5"></i>
-                </div>
-                <div class="min-w-0">
-                  <h4 class="font-bold text-slate-900 text-sm truncate">Parents &amp; Spectators Respect</h4>
-                  <p class="text-[11px] text-slate-500">PDF &bull; Respect Barrier</p>
-                </div>
-              </div>
-              <button type="button" data-doc-toast="Parents & Spectators Respect" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-500 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
-            </div>
-          </div>
+          <div id="docsFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+          <div id="docsBoardList" class="space-y-2.5"></div>
         </div>
 
         <!-- VIEW: SOCIAL MEDIA & STORE -->
@@ -397,66 +313,47 @@
               <p class="text-xs text-slate-500">Official Matthiola JFC links</p>
             </div>
           </div>
-
           <div class="space-y-3">
             <a href="https://matthiolajfc.co.uk" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between hover:border-orange-400 transition">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center">
-                  <i data-lucide="globe" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-slate-900 text-sm">Club Website</h4>
-                  <p class="text-xs text-slate-500">matthiolajfc.co.uk</p>
-                </div>
+                <div class="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center"><i data-lucide="globe" class="w-5 h-5"></i></div>
+                <div><h4 class="font-bold text-slate-900 text-sm">Club Website</h4><p class="text-xs text-slate-500">matthiolajfc.co.uk</p></div>
               </div>
               <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
             </a>
-
             <a href="https://www.facebook.com/FCMatthiola" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between hover:border-blue-400 transition">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center">
-                  <i data-lucide="facebook" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-slate-900 text-sm">Facebook</h4>
-                  <p class="text-xs text-slate-500">Match reports &amp; fixtures</p>
-                </div>
+                <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center"><i data-lucide="facebook" class="w-5 h-5"></i></div>
+                <div><h4 class="font-bold text-slate-900 text-sm">Facebook</h4><p class="text-xs text-slate-500">Match reports &amp; fixtures</p></div>
               </div>
               <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
             </a>
-
             <a href="https://matthiola.sumupstore.com/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between hover:border-slate-400 transition">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center">
-                  <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h4 class="font-bold text-slate-900 text-sm">SumUp Club Store</h4>
-                  <p class="text-xs text-slate-500">Official kit &amp; merchandise</p>
-                </div>
+                <div class="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center"><i data-lucide="shopping-bag" class="w-5 h-5"></i></div>
+                <div><h4 class="font-bold text-slate-900 text-sm">SumUp Club Store</h4><p class="text-xs text-slate-500">Official kit &amp; merchandise</p></div>
               </div>
               <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
             </a>
           </div>
         </div>
 
-        <!-- VIEW: ADMIN - MANAGE COACHES & APP URLS -->
+        <!-- VIEW: ADMIN -->
         <div id="viewAdmin" class="hidden animate-fade-up space-y-5">
           <div class="flex items-center gap-3">
             <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
               <i data-lucide="arrow-left" class="w-5 h-5"></i>
             </button>
             <div>
-              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Coaches</h3>
-              <p id="adminSubtitle" class="text-xs text-slate-500">Coaches, roles &amp; news</p>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Hub</h3>
+              <p id="adminSubtitle" class="text-xs text-slate-500">Coaches, news, events &amp; docs</p>
             </div>
           </div>
 
-          <!-- Add New Coach Form -->
+          <!-- ADD COACH -->
           <form id="addCoachForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="user-plus" class="w-4 h-4 text-orange-500"></i>
-              Add New Coach
+              <i data-lucide="user-plus" class="w-4 h-4 text-orange-500"></i> Add New Coach
             </h4>
             <div class="grid grid-cols-3 gap-2">
               <input id="newCoachName" type="text" placeholder="Coach Name" required class="col-span-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
@@ -464,52 +361,74 @@
             </div>
             <select id="newCoachRole" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
               <option value="Coach">Coach</option>
-              <option value="Admin">Admin (can manage coaches &amp; news)</option>
+              <option value="Admin">Admin (can manage coaches, news, events &amp; docs)</option>
             </select>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">
-              Add Coach
-            </button>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Coach</button>
           </form>
 
-          <!-- Coach List -->
           <div class="space-y-2.5">
             <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider px-1">Registered Coaches</h4>
             <div id="coachListContainer" class="space-y-2.5"></div>
           </div>
 
-          <!-- SUPER ADMIN ONLY: GitHub Pages Integration URLs -->
-          <form id="appUrlsForm" class="hidden bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                <i data-lucide="link" class="w-4 h-4 text-orange-500"></i>
-                Linked App Pages (URLs)
-              </h4>
-              <span class="px-2 py-0.5 rounded-full bg-slate-900 text-orange-400 text-[10px] font-bold">Super Admin</span>
-            </div>
-            <p class="text-[11px] text-slate-500 leading-snug">Only Super Admin can change these URLs.</p>
-            <div class="space-y-2.5">
-              <div>
-                <label for="inputMatchSheetUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">Match Sheets URL</label>
-                <input id="inputMatchSheetUrl" type="url" placeholder="https://username.github.io/match-sheets/" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
-              </div>
-              <div>
-                <label for="inputExpensesUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">Expenses URL</label>
-                <input id="inputExpensesUrl" type="url" placeholder="https://username.github.io/expenses/" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
-              </div>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold active:scale-[0.98] transition">
-              Save URLs
-            </button>
-          </form>
-
-          <!-- Manage News Board (Admin & Super Admin) -->
+          <!-- MANAGE DOCUMENTS -->
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="megaphone" class="w-4 h-4 text-orange-500"></i>
-              Manage News
+              <i data-lucide="upload-cloud" class="w-4 h-4 text-purple-600"></i> Upload Documents
             </h4>
-            <p class="text-[11px] text-slate-500 leading-snug">Post new announcements or remove old ones from the News Board.</p>
+            <p class="text-[11px] text-slate-500 leading-snug">Uploads files straight to Google Drive. Select a category from the drop-down or tap <strong>+ Category</strong> to add a new one.</p>
+            <form id="uploadDocForm" class="space-y-2.5">
+              <input id="newDocTitle" type="text" placeholder="Document Title (e.g. Safeguarding Policy)" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500">
 
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <div class="relative flex-1">
+                    <select id="newDocCategory" required class="w-full appearance-none px-3 py-2 pr-9 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </select>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"></i>
+                  </div>
+                  <button type="button" id="toggleNewCategoryBtn" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold whitespace-nowrap transition shrink-0">
+                    + Category
+                  </button>
+                </div>
+
+                <div id="newCategoryPanel" class="hidden flex items-center gap-2 p-2 rounded-xl bg-purple-50/70 border border-purple-200">
+                  <input id="customCategoryInput" type="text" placeholder="New category name (e.g. Risk Assessment)" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-purple-200 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500">
+                  <button type="button" id="saveCategoryBtn" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shrink-0">
+                    Add
+                  </button>
+                </div>
+              </div>
+
+              <input id="newDocFile" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100">
+              <button type="submit" id="uploadDocBtn" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Upload Document</button>
+            </form>
+            <div id="adminDocsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
+          </div>
+
+          <!-- MANAGE EVENTS -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+              <i data-lucide="calendar-plus" class="w-4 h-4 text-amber-500"></i> Manage Events
+            </h4>
+            <form id="addEventForm" class="space-y-2.5">
+              <input id="newEventTitle" type="text" placeholder="Event Title (e.g. Summer Tournament)" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <div class="grid grid-cols-2 gap-2">
+                <input id="newEventDate" type="date" required class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <input id="newEventTime" type="time" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
+              </div>
+              <input id="newEventLocation" type="text" placeholder="Location (e.g. Great Sankey 4G)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <textarea id="newEventDetails" rows="2" placeholder="Optional notes or details..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Event</button>
+            </form>
+            <div id="adminEventsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
+          </div>
+
+          <!-- MANAGE NEWS -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+              <i data-lucide="megaphone" class="w-4 h-4 text-orange-500"></i> Manage News
+            </h4>
             <form id="addNewsForm" class="space-y-2.5">
               <input id="newNewsTitle" type="text" placeholder="Announcement Title" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
               <div class="grid grid-cols-2 gap-2">
@@ -522,80 +441,93 @@
                 <input id="newNewsDate" type="text" placeholder="e.g. Today" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
               </div>
               <textarea id="newNewsBody" rows="2" placeholder="Write announcement details..." required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"></textarea>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">
-                Post Announcement
-              </button>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Post Announcement</button>
             </form>
-
             <div id="adminNewsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
+
+          <!-- SUPER ADMIN ONLY: APP URLS -->
+          <form id="appUrlsForm" class="hidden bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                <i data-lucide="link" class="w-4 h-4 text-orange-500"></i> Linked App Pages (URLs)
+              </h4>
+              <span class="px-2 py-0.5 rounded-full bg-slate-900 text-orange-400 text-[10px] font-bold">Super Admin</span>
+            </div>
+            <div class="space-y-2.5">
+              <div>
+                <label for="inputMatchSheetUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">Match Sheets URL</label>
+                <input id="inputMatchSheetUrl" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+              </div>
+              <div>
+                <label for="inputExpensesUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">Expenses URL</label>
+                <input id="inputExpensesUrl" type="url" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold active:scale-[0.98] transition">Save URLs</button>
+          </form>
         </div>
 
       </main>
 
-      <!-- Bottom Navigation Bar -->
+      <!-- Bottom Nav -->
       <nav class="bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around shrink-0 z-20">
         <button type="button" data-open-view="viewDashboard" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-orange-600 transition">
-          <i data-lucide="home" class="w-5 h-5"></i>
-          <span class="text-[10px] font-bold">Home</span>
+          <i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] font-bold">Home</span>
         </button>
         <button type="button" data-open-view="viewMatchSheets" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
-          <i data-lucide="clipboard-list" class="w-5 h-5"></i>
-          <span class="text-[10px] font-semibold">Match Sheets</span>
+          <i data-lucide="clipboard-list" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Sheets</span>
+        </button>
+        <button type="button" data-open-view="viewEvents" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+          <i data-lucide="calendar-days" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Events</span>
         </button>
         <button type="button" data-open-view="viewExpenses" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
-          <i data-lucide="receipt" class="w-5 h-5"></i>
-          <span class="text-[10px] font-semibold">Expenses</span>
+          <i data-lucide="receipt" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Expenses</span>
         </button>
         <button type="button" data-open-view="viewAdmin" id="bottomNavSettings" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
-          <i data-lucide="settings" class="w-5 h-5"></i>
-          <span class="text-[10px] font-semibold">Settings</span>
+          <i data-lucide="settings" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Admin</span>
         </button>
       </nav>
     </section>
 
-    <!-- Toast Notification Banner -->
     <div id="toastBanner" class="pointer-events-none opacity-0 translate-y-3 transition-all duration-200 fixed sm:absolute bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-400"></i>
       <span id="toastText">Saved</span>
     </div>
-
   </div>
 
-  <!-- =====================================================================
-       APPLICATION SCRIPT
-       ===================================================================== -->
   <script>
     const APP_CONFIG = {
+      apiUrl: "https://script.google.com/macros/s/AKfycbx2g84w5obUV_rfqipVf1tdbi4jBwwBvyv1R4k_HO905UuEYsR6FpnJnYhN4cFYiopQVg/exec",
       matchSheetsUrl: "https://ianh-debug.github.io/matthiola-match-sheet/",
       expensesUrl: "https://ianh-debug.github.io/matthiola-expenses/",
     };
+
+    const DEFAULT_DOC_CATEGORIES = ["Policy", "First Aid", "Code of Conduct", "Form"];
 
     const STORAGE_KEYS = {
       COACHES: "matthiola_coaches_v3",
       URLS: "matthiola_urls_v2",
       NEWS: "matthiola_news_v2",
+      EVENTS: "matthiola_events_v1",
+      DOCS: "matthiola_docs_v1",
+      DOC_CATEGORIES: "matthiola_doc_categories_v1",
       SESSION: "matthiola_session_v2"
     };
 
     const DEFAULT_COACHES = [
-      { id: "c1", name: "Ian Hudson", pin: "123456", role: "Super Admin", active: true },
-      { id: "c2", name: "Coach Alex", pin: "222222", role: "Coach", active: true },
-      { id: "c3", name: "Coach Sam",  pin: "999999", role: "Coach", active: false }
+      { id: "c1", name: "Ian Hudson", pin: "123456", role: "Super Admin", active: true }
     ];
-
     const DEFAULT_NEWS = [
-      {
-        id: "n1",
-        tag: "Pinned",
-        date: "This Week",
-        title: "Matchday sheets",
-        body: "please ensure your post match team sheets are submitted after each game!"
-      }
+      { id: "n1", tag: "Pinned", date: "This Week", title: "Matchday sheets", body: "please ensure your post match team sheets are submitted after each game!" }
     ];
 
     let coaches = [];
     let newsItems = [];
+    let eventsList = [];
+    let docsList = [];
+    let customDocCategories = [];
+    let activeDocCategory = "All";
     let appUrls = { ...APP_CONFIG };
     let currentCoach = null;
     let enteredPin = "";
@@ -609,16 +541,18 @@
     const pinDots = document.querySelectorAll(".pin-dot");
     const pinDotsContainer = document.getElementById("pinDotsContainer");
     const loginError = document.getElementById("loginError");
+    const syncStatus = document.getElementById("syncStatus");
 
-    const views = [
-      "viewDashboard",
-      "viewMatchSheets",
-      "viewExpenses",
-      "viewNews",
-      "viewDocs",
-      "viewSocial",
-      "viewAdmin"
-    ];
+    const views = ["viewDashboard", "viewMatchSheets", "viewExpenses", "viewNews", "viewEvents", "viewDocs", "viewSocial", "viewAdmin"];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     let toastTimeout;
     function showToast(message) {
@@ -626,78 +560,159 @@
       document.getElementById("toastText").textContent = message;
       toast.classList.remove("opacity-0", "translate-y-3");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-3");
-      }, 2400);
+      toastTimeout = setTimeout(() => toast.classList.add("opacity-0", "translate-y-3"), 2600);
     }
 
-    function toEmbedUrl(rawUrl) {
-      const clean = (rawUrl || "").trim();
-      if (!clean) return "";
-      try {
-        const u = new URL(clean);
-        u.searchParams.set("embed", "1");
-        return u.toString();
-      } catch {
-        return clean.includes("?") ? `${clean}&embed=1` : `${clean}?embed=1`;
+    async function apiPost(payload) {
+      if (!APP_CONFIG.apiUrl) return { ok: true, localOnly: true };
+      const res = await fetch(APP_CONFIG.apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function syncFromSheets() {
+      if (!APP_CONFIG.apiUrl) {
+        if (syncStatus) syncStatus.textContent = "Local mode (paste API URL to sync)";
+        return;
       }
+      try {
+        if (syncStatus) syncStatus.textContent = "Syncing with club database...";
+        const res = await fetch(`${APP_CONFIG.apiUrl}?action=load`);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.coaches) && data.coaches.length) coaches = data.coaches;
+          if (Array.isArray(data.news)) newsItems = data.news;
+          if (Array.isArray(data.events)) eventsList = data.events;
+          if (Array.isArray(data.documents)) docsList = data.documents;
+          if (data.urls) appUrls = { ...APP_CONFIG, ...data.urls };
+          persistLocalCache();
+          updateBadges();
+          refreshDocCategoryOptions();
+          if (syncStatus) syncStatus.textContent = "Synced with Google Sheets";
+        }
+      } catch {
+        if (syncStatus) syncStatus.textContent = "Offline — using cached data";
+      }
+    }
+
+    function persistLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.COACHES, JSON.stringify(coaches));
+        localStorage.setItem(STORAGE_KEYS.NEWS, JSON.stringify(newsItems));
+        localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(eventsList));
+        localStorage.setItem(STORAGE_KEYS.DOCS, JSON.stringify(docsList));
+        localStorage.setItem(STORAGE_KEYS.DOC_CATEGORIES, JSON.stringify(customDocCategories));
+        localStorage.setItem(STORAGE_KEYS.URLS, JSON.stringify(appUrls));
+      } catch {}
     }
 
     function loadState() {
       try {
-        const savedCoaches = localStorage.getItem(STORAGE_KEYS.COACHES);
-        coaches = savedCoaches ? JSON.parse(savedCoaches) : [...DEFAULT_COACHES];
-        if (!coaches.some(c => c.id === "c1")) {
-          coaches.unshift({ ...DEFAULT_COACHES[0] });
-        } else {
-          coaches = coaches.map(c => c.id === "c1" ? { ...c, role: "Super Admin" } : c);
-        }
-
-        const savedNews = localStorage.getItem(STORAGE_KEYS.NEWS);
-        newsItems = savedNews ? JSON.parse(savedNews) : [...DEFAULT_NEWS];
-
-        const savedUrls = localStorage.getItem(STORAGE_KEYS.URLS);
-        appUrls = savedUrls ? { ...APP_CONFIG, ...JSON.parse(savedUrls) } : { ...APP_CONFIG };
+        coaches = JSON.parse(localStorage.getItem(STORAGE_KEYS.COACHES)) || [...DEFAULT_COACHES];
+        newsItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.NEWS)) || [...DEFAULT_NEWS];
+        eventsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.EVENTS)) || [];
+        docsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOCS)) || [];
+        customDocCategories = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOC_CATEGORIES)) || [];
+        appUrls = { ...APP_CONFIG, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.URLS)) || {}) };
 
         const savedSession = sessionStorage.getItem(STORAGE_KEYS.SESSION);
         if (savedSession) {
           const parsed = JSON.parse(savedSession);
           const valid = coaches.find(c => c.id === parsed.id && c.active);
-          if (valid) {
-            currentCoach = valid;
-            enterApp();
-          }
+          if (valid) { currentCoach = valid; enterApp(); }
         }
-      } catch (err) {
+      } catch {
         coaches = [...DEFAULT_COACHES];
         newsItems = [...DEFAULT_NEWS];
       }
+      refreshDocCategoryOptions();
+      updateBadges();
+      syncFromSheets();
     }
 
-    function saveNews() {
-      try { localStorage.setItem(STORAGE_KEYS.NEWS, JSON.stringify(newsItems)); }
-      catch { showToast("Could not save news items"); }
+    function getAllDocCategories() {
+      const seen = new Map();
+      [
+        ...DEFAULT_DOC_CATEGORIES,
+        ...customDocCategories,
+        ...docsList.map(d => (d.category || "").trim())
+      ].forEach(cat => {
+        const clean = (cat || "").trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (!seen.has(key)) seen.set(key, clean);
+      });
+      return Array.from(seen.values());
+    }
+
+    function refreshDocCategoryOptions(selectedValue = "") {
+      const select = document.getElementById("newDocCategory");
+      if (!select) return;
+      const current = selectedValue || select.value || DEFAULT_DOC_CATEGORIES[0];
+      const categories = getAllDocCategories();
+      select.innerHTML = categories
+        .map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+        .join("");
+      const match = categories.find(c => c.toLowerCase() === current.toLowerCase());
+      if (match) select.value = match;
+    }
+
+    function addDocCategory(rawName) {
+      const clean = (rawName || "").trim();
+      if (!clean) return showToast("Enter a category name");
+      const existing = getAllDocCategories().find(c => c.toLowerCase() === clean.toLowerCase());
+      const finalName = existing || clean;
+      if (!existing) {
+        customDocCategories.push(clean);
+        persistLocalCache();
+      }
+      refreshDocCategoryOptions(finalName);
+      document.getElementById("customCategoryInput").value = "";
+      document.getElementById("newCategoryPanel").classList.add("hidden");
+      showToast(existing ? `Selected "${finalName}"` : `Added category "${finalName}"`);
+    }
+
+    function updateBadges() {
+      const nb = document.getElementById("newsCountBadge");
+      if (nb) nb.textContent = newsItems.length === 1 ? "1 Post" : `${newsItems.length} Posts`;
+      const eb = document.getElementById("eventsCountBadge");
+      if (eb) eb.textContent = String(eventsList.length);
     }
 
     function saveCoaches() {
-      try { localStorage.setItem(STORAGE_KEYS.COACHES, JSON.stringify(coaches)); }
-      catch { showToast("Could not save to browser storage"); }
+      persistLocalCache();
+      apiPost({ action: "saveCoaches", coaches }).catch(() => showToast("Sync error saving coaches"));
+    }
+    function saveNews() {
+      persistLocalCache();
+      apiPost({ action: "saveNews", news: newsItems }).catch(() => showToast("Sync error saving news"));
+    }
+    function saveEvents() {
+      persistLocalCache();
+      apiPost({ action: "saveEvents", events: eventsList }).catch(() => showToast("Sync error saving events"));
+    }
+    function saveUrls() {
+      if (!isSuperAdmin()) return;
+      persistLocalCache();
+      apiPost({ action: "saveUrls", urls: { matchSheetsUrl: appUrls.matchSheetsUrl, expensesUrl: appUrls.expensesUrl } }).catch(() => showToast("Sync error saving URLs"));
     }
 
-    function saveUrls() {
-      if (!isSuperAdmin()) return showToast("Only Super Admin can change URLs");
-      try { localStorage.setItem(STORAGE_KEYS.URLS, JSON.stringify(appUrls)); }
-      catch { showToast("Could not save URLs"); }
+    function toEmbedUrl(rawUrl) {
+      const clean = (rawUrl || "").trim();
+      if (!clean) return "";
+      try { const u = new URL(clean); u.searchParams.set("embed", "1"); return u.toString(); }
+      catch { return clean.includes("?") ? `${clean}&embed=1` : `${clean}?embed=1`; }
     }
 
     function updatePinDots() {
-      const len = enteredPin.length;
       for (let i = 0; i < pinDots.length; i++) {
-        const dot = pinDots[i];
-        const filled = i < len;
-        dot.classList.toggle("bg-orange-500", filled);
-        dot.classList.toggle("border-orange-500", filled);
-        dot.classList.toggle("border-slate-500", !filled);
+        const filled = i < enteredPin.length;
+        pinDots[i].classList.toggle("bg-orange-500", filled);
+        pinDots[i].classList.toggle("border-orange-500", filled);
+        pinDots[i].classList.toggle("border-slate-500", !filled);
       }
     }
 
@@ -715,24 +730,21 @@
       if (loginError.textContent) loginError.textContent = "";
       enteredPin += digit;
       updatePinDots();
-      if (enteredPin.length === 6) verifyPin(enteredPin);
-    }
-
-    function verifyPin(pin) {
-      const matched = coaches.find(c => c.pin === pin);
-      if (!matched) return triggerPinError("Invalid PIN. Please try again.");
-      if (!matched.active) return triggerPinError("Account disabled. Contact club admin.");
-      currentCoach = matched;
-      sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(matched));
-      enteredPin = "";
-      updatePinDots();
-      enterApp();
+      if (enteredPin.length === 6) {
+        const matched = coaches.find(c => String(c.pin) === enteredPin);
+        if (!matched) return triggerPinError("Invalid PIN. Please try again.");
+        if (!matched.active) return triggerPinError("Account disabled. Contact club admin.");
+        currentCoach = matched;
+        sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(matched));
+        enteredPin = "";
+        updatePinDots();
+        enterApp();
+      }
     }
 
     function enterApp() {
       loginScreen.classList.add("hidden");
       appScreen.classList.remove("hidden");
-
       document.getElementById("headerCoachName").textContent = currentCoach.name;
       const roleBadge = document.getElementById("headerRoleBadge");
       roleBadge.textContent = currentCoach.role;
@@ -741,28 +753,14 @@
         : currentCoach.role === "Admin"
           ? "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 shrink-0"
           : "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 shrink-0";
-
-      const firstName = currentCoach.name.split(" ")[0];
-      document.getElementById("welcomeHeading").textContent = `Hi ${firstName} — Up The Oranges!`;
-
-      const adminTile = document.getElementById("adminTileBtn");
-      const bottomNavSettings = document.getElementById("bottomNavSettings");
+      document.getElementById("welcomeHeading").textContent = `Hi ${currentCoach.name.split(" ")[0]} — Up The Oranges!`;
       const canManage = isAdminOrAbove();
-      adminTile.classList.toggle("hidden", !canManage);
-      if (bottomNavSettings) bottomNavSettings.classList.toggle("hidden", !canManage);
-
+      document.getElementById("adminTileBtn").classList.toggle("hidden", !canManage);
+      document.getElementById("bottomNavSettings").classList.toggle("hidden", !canManage);
       document.getElementById("adminTileBadge").textContent = isSuperAdmin() ? "Super Admin" : "Admin";
-      document.getElementById("adminTileSubtitle").textContent = isSuperAdmin() ? "Coaches, news & URLs" : "Coaches & news";
-
-      const badge = document.getElementById("newsCountBadge");
-      if (badge) badge.textContent = newsItems.length === 1 ? "1 Post" : `${newsItems.length} Posts`;
-
+      updateBadges();
       showView("viewDashboard");
-
-      if (!iconsRenderedInApp) {
-        iconsRenderedInApp = true;
-        requestAnimationFrame(() => lucide.createIcons());
-      }
+      if (!iconsRenderedInApp) { iconsRenderedInApp = true; requestAnimationFrame(() => lucide.createIcons()); }
     }
 
     function logout() {
@@ -776,76 +774,168 @@
     }
 
     function showView(viewId) {
-      if (viewId === "viewAdmin" && !isAdminOrAbove()) {
-        showToast("Admin access required");
-        viewId = "viewDashboard";
-      }
-
+      if (viewId === "viewAdmin" && !isAdminOrAbove()) { showToast("Admin access required"); viewId = "viewDashboard"; }
       views.forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById(viewId).classList.remove("hidden");
       document.getElementById("mainContent").scrollTop = 0;
 
       document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
-        const isActive = btn.dataset.openView === viewId;
-        btn.classList.toggle("text-orange-600", isActive);
-        btn.classList.toggle("text-slate-400", !isActive);
+        const active = btn.dataset.openView === viewId;
+        btn.classList.toggle("text-orange-600", active);
+        btn.classList.toggle("text-slate-400", !active);
       });
 
+      if (viewId === "viewNews") renderNewsBoard();
+      if (viewId === "viewEvents") renderEventsBoard();
+      if (viewId === "viewDocs") renderDocsBoard();
+      if (viewId === "viewMatchSheets" || viewId === "viewExpenses") renderExternalPageCards();
       if (viewId === "viewAdmin") {
-        const urlsForm = document.getElementById("appUrlsForm");
-        urlsForm.classList.toggle("hidden", !isSuperAdmin());
-        document.getElementById("adminSubtitle").textContent = isSuperAdmin()
-          ? "Super Admin: coaches, roles, news & URLs"
-          : "Admin: coaches, roles & news";
+        document.getElementById("appUrlsForm").classList.toggle("hidden", !isSuperAdmin());
+        refreshDocCategoryOptions();
         renderCoachList();
         renderAdminNewsList();
+        renderAdminEventsList();
+        renderAdminDocsList();
         if (isSuperAdmin()) {
           document.getElementById("inputMatchSheetUrl").value = appUrls.matchSheetsUrl || "";
           document.getElementById("inputExpensesUrl").value = appUrls.expensesUrl || "";
         }
       }
-      if (viewId === "viewNews") renderNewsBoard();
-      if (viewId === "viewMatchSheets" || viewId === "viewExpenses") renderExternalPageCards();
     }
 
     function renderNewsBoard() {
-      const badge = document.getElementById("newsCountBadge");
-      if (badge) badge.textContent = newsItems.length === 1 ? "1 Post" : `${newsItems.length} Posts`;
-
+      updateBadges();
       const list = document.getElementById("newsBoardList");
-      if (!list) return;
-
-      if (newsItems.length === 0) {
-        list.innerHTML = `
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 text-center">
-            <p class="text-sm font-bold text-slate-800">No announcements yet</p>
-            <p class="text-xs text-slate-500 mt-1">Admins can post updates inside Manage Coaches &rarr; Manage News.</p>
-          </div>
-        `;
+      if (!newsItems.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No announcements yet</p></div>`;
         return;
       }
+      list.innerHTML = newsItems.map(item => `
+        <article class="bg-white rounded-2xl p-4 ${item.tag === "Pinned" ? "border-l-4 border-l-orange-500" : ""} border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase">${escapeHtml(item.tag)}</span>
+            <span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
+          </div>
+          <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(item.title)}</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(item.body)}</p>
+        </article>
+      `).join("");
+      lucide.createIcons();
+    }
 
-      list.innerHTML = newsItems.map(item => {
-        const isPinned = item.tag === "Pinned";
-        const tagClasses = isPinned
-          ? "bg-orange-100 text-orange-700"
-          : item.tag === "Reminder"
-            ? "bg-blue-100 text-blue-700"
-            : item.tag === "Safeguarding"
-              ? "bg-emerald-100 text-emerald-700"
-              : "bg-slate-100 text-slate-700";
+    function renderEventsBoard() {
+      updateBadges();
+      const list = document.getElementById("eventsBoardList");
+      if (!eventsList.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No upcoming events</p><p class="text-xs text-slate-500 mt-1">Admins can add events inside Manage Hub.</p></div>`;
+        return;
+      }
+      const sorted = [...eventsList].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      list.innerHTML = sorted.map(ev => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${escapeHtml(ev.date)}${ev.time ? " &bull; " + escapeHtml(ev.time) : ""}</span>
+          </div>
+          <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(ev.title)}</h4>
+          ${ev.location ? `<p class="text-xs text-slate-500 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-500"></i>${escapeHtml(ev.location)}</p>` : ""}
+          ${ev.details ? `<p class="text-xs text-slate-600 pt-1 leading-relaxed">${escapeHtml(ev.details)}</p>` : ""}
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
 
-        return `
-          <article class="bg-white rounded-2xl p-4 ${isPinned ? "border-l-4 border-l-orange-500" : ""} border border-slate-200 shadow-sm">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${tagClasses} text-[10px] font-bold uppercase">
-                ${isPinned ? '<i data-lucide="pin" class="w-3 h-3"></i>' : ''} ${item.tag}
-              </span>
-              <span class="text-[11px] text-slate-400">${item.date}</span>
+    function renderDocsFilterBar() {
+      const bar = document.getElementById("docsFilterBar");
+      if (!bar) return;
+      const usedCategories = Array.from(new Set(docsList.map(d => (d.category || "General").trim()).filter(Boolean)));
+      if (!usedCategories.length) {
+        bar.innerHTML = "";
+        activeDocCategory = "All";
+        return;
+      }
+      const tabs = ["All", ...usedCategories];
+      if (!tabs.includes(activeDocCategory)) activeDocCategory = "All";
+      bar.innerHTML = tabs.map(cat => {
+        const isActive = cat === activeDocCategory;
+        return `<button type="button" onclick="setDocCategoryFilter('${escapeHtml(cat)}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition ${isActive ? "bg-purple-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"}">${escapeHtml(cat)}</button>`;
+      }).join("");
+    }
+
+    window.setDocCategoryFilter = cat => {
+      activeDocCategory = cat;
+      renderDocsBoard();
+    };
+
+    function renderDocsBoard() {
+      refreshDocCategoryOptions();
+      renderDocsFilterBar();
+      const list = document.getElementById("docsBoardList");
+      const filtered = activeDocCategory === "All"
+        ? docsList
+        : docsList.filter(d => (d.category || "General").trim().toLowerCase() === activeDocCategory.toLowerCase());
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No documents in this category</p><p class="text-xs text-slate-500 mt-1">Admins can upload PDFs inside Manage Hub &rarr; Upload Documents.</p></div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(d => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
             </div>
-            <h4 class="font-bold text-slate-900 text-sm">${item.title}</h4>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.body}</p>
-          </article>
+            <div class="min-w-0">
+              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(d.title)}</h4>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(d.category || "Document")}${d.date ? " &bull; " + escapeHtml(d.date) : ""}</p>
+            </div>
+          </div>
+          <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-purple-600 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</a>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function renderExternalPageCards() {
+      [
+        { containerId: "matchSheetsCard", linkId: "matchSheetsExternalLink", title: "Match Sheets", url: (appUrls.matchSheetsUrl || "").trim() },
+        { containerId: "expensesCard", linkId: "expensesExternalLink", title: "Expenses", url: (appUrls.expensesUrl || "").trim() }
+      ].forEach(cfg => {
+        const el = document.getElementById(cfg.containerId);
+        const popOut = document.getElementById(cfg.linkId);
+        if (popOut) { popOut.href = cfg.url || "#"; popOut.classList.toggle("hidden", !cfg.url); }
+        if (!cfg.url) { el.innerHTML = `<div class="text-center py-12 px-6 text-xs text-slate-500">${escapeHtml(cfg.title)} URL not set.</div>`; return; }
+        const embedSrc = toEmbedUrl(cfg.url);
+        const existing = el.querySelector("iframe");
+        if (!existing || existing.dataset.src !== embedSrc) {
+          el.innerHTML = `<iframe data-src="${escapeHtml(embedSrc)}" src="${escapeHtml(embedSrc)}" class="w-full h-[calc(100dvh-132px)] border-0 block bg-slate-50" title="${escapeHtml(cfg.title)}"></iframe>`;
+        }
+      });
+    }
+
+    function renderCoachList() {
+      const container = document.getElementById("coachListContainer");
+      container.innerHTML = coaches.map(c => {
+        const isCurrentUser = currentCoach && currentCoach.id === c.id;
+        const isTargetSuperAdmin = c.role === "Super Admin";
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h5 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(c.name)}</h5>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${isTargetSuperAdmin ? "bg-slate-900 text-orange-400" : "bg-slate-100 text-slate-600"}">${escapeHtml(c.role)}</span>
+              </div>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-[11px] text-slate-500 font-mono">PIN: ${escapeHtml(c.pin)}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${c.active ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${c.active ? "Active" : "Disabled"}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${!isTargetSuperAdmin ? `<button type="button" onclick="toggleCoachRole('${escapeHtml(c.id)}')" class="px-2 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10px] font-bold">${c.role === "Admin" ? "Coach" : "Admin"}</button>` : ""}
+              <button type="button" onclick="promptEditPin('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">PIN</button>
+              <button type="button" onclick="toggleCoachActive('${escapeHtml(c.id)}')" ${isCurrentUser || isTargetSuperAdmin ? "disabled" : ""} class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${c.active ? "bg-emerald-50 text-emerald-700" : "bg-slate-200 text-slate-700"} ${isCurrentUser || isTargetSuperAdmin ? "opacity-50" : ""}">${c.active ? "On" : "Off"}</button>
+              ${!isCurrentUser && !isTargetSuperAdmin ? `<button type="button" onclick="deleteCoach('${escapeHtml(c.id)}')" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ""}
+            </div>
+          </div>
         `;
       }).join("");
       lucide.createIcons();
@@ -853,234 +943,78 @@
 
     function renderAdminNewsList() {
       const container = document.getElementById("adminNewsList");
-      if (!container) return;
-
-      if (newsItems.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">No news items posted.</p>`;
-        return;
-      }
-
-      container.innerHTML = newsItems.map(item => `
+      container.innerHTML = newsItems.length ? newsItems.map(item => `
         <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-bold uppercase text-orange-600">${item.tag}</span>
-              <span class="text-[10px] text-slate-400">&bull; ${item.date}</span>
-            </div>
-            <p class="text-xs font-bold text-slate-900 truncate">${item.title}</p>
-          </div>
-          <button type="button" onclick="deleteNewsItem('${item.id}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition shrink-0" title="Delete announcement">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
+          <div class="min-w-0"><p class="text-[10px] font-bold uppercase text-orange-600">${escapeHtml(item.tag)} &bull; ${escapeHtml(item.date)}</p><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.title)}</p></div>
+          <button type="button" onclick="deleteNewsItem('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
         </div>
-      `).join("");
+      `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No news items.</p>`;
       lucide.createIcons();
     }
 
-    function renderExternalPageCards() {
-      const configs = [
-        {
-          containerId: "matchSheetsCard",
-          linkId: "matchSheetsExternalLink",
-          title: "Match Sheets",
-          url: (appUrls.matchSheetsUrl || "").trim(),
-          icon: "clipboard-list",
-          accentBg: "bg-orange-100",
-          accentText: "text-orange-600",
-          emptyHint: "Super Admin can paste the Match Sheets URL inside Manage Coaches → Linked App Pages."
-        },
-        {
-          containerId: "expensesCard",
-          linkId: "expensesExternalLink",
-          title: "Expenses",
-          url: (appUrls.expensesUrl || "").trim(),
-          icon: "receipt",
-          accentBg: "bg-emerald-100",
-          accentText: "text-emerald-600",
-          emptyHint: "Super Admin can paste the Expenses URL inside Manage Coaches → Linked App Pages."
-        }
-      ];
-
-      configs.forEach(cfg => {
-        const el = document.getElementById(cfg.containerId);
-        const popOut = document.getElementById(cfg.linkId);
-        if (!el) return;
-
-        if (popOut) {
-          popOut.href = cfg.url || "#";
-          popOut.classList.toggle("hidden", !cfg.url);
-        }
-
-        if (!cfg.url) {
-          el.innerHTML = `
-            <div class="text-center py-12 px-6 space-y-3">
-              <div class="w-12 h-12 mx-auto rounded-2xl ${cfg.accentBg} ${cfg.accentText} flex items-center justify-center">
-                <i data-lucide="${cfg.icon}" class="w-6 h-6"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-slate-900 text-sm">${cfg.title} Not Linked Yet</h4>
-                <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto leading-relaxed">${cfg.emptyHint}</p>
-              </div>
-              ${isSuperAdmin() ? `
-                <button type="button" onclick="showView('viewAdmin')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition active:scale-95">
-                  <i data-lucide="settings" class="w-3.5 h-3.5"></i>
-                  Configure URL in Settings
-                </button>
-              ` : ""}
-            </div>
-          `;
-        } else {
-          const embedSrc = toEmbedUrl(cfg.url);
-          const existing = el.querySelector("iframe");
-          if (!existing || existing.dataset.src !== embedSrc) {
-            el.innerHTML = `
-              <iframe data-src="${embedSrc}" src="${embedSrc}" class="w-full h-[calc(100dvh-132px)] border-0 block bg-slate-50" title="${cfg.title}"></iframe>
-            `;
-          }
-        }
-      });
-
+    function renderAdminEventsList() {
+      const container = document.getElementById("adminEventsList");
+      container.innerHTML = eventsList.length ? eventsList.map(ev => `
+        <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="min-w-0"><p class="text-[10px] font-bold text-amber-700">${escapeHtml(ev.date)} ${escapeHtml(ev.time || "")}</p><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(ev.title)}</p></div>
+          <button type="button" onclick="deleteEventItem('${escapeHtml(ev.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>
+      `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No events added.</p>`;
       lucide.createIcons();
     }
 
-    function renderCoachList() {
-      const container = document.getElementById("coachListContainer");
-      if (!container) return;
-
-      container.innerHTML = coaches.map(c => {
-        const isCurrentUser = currentCoach && currentCoach.id === c.id;
-        const isTargetSuperAdmin = c.role === "Super Admin";
-        const roleBadgeClass = isTargetSuperAdmin
-          ? "bg-slate-900 text-orange-400"
-          : c.role === "Admin"
-            ? "bg-amber-100 text-amber-800"
-            : "bg-slate-100 text-slate-600";
-
-        return `
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <h5 class="font-bold text-slate-900 text-sm truncate">${c.name}</h5>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${roleBadgeClass}">${c.role}</span>
-              </div>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="text-[11px] text-slate-500 font-mono">PIN: ${c.pin}</span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${c.active ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${c.active ? "Active" : "Disabled"}</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${!isTargetSuperAdmin ? `
-                <button type="button" onclick="toggleCoachRole('${c.id}')" class="px-2 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10px] font-bold transition" title="Toggle Admin role">
-                  ${c.role === "Admin" ? "Make Coach" : "Make Admin"}
-                </button>
-              ` : ""}
-              <button type="button" onclick="promptEditPin('${c.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition" title="Edit PIN">PIN</button>
-              <button type="button" onclick="toggleCoachActive('${c.id}')" ${isCurrentUser || isTargetSuperAdmin ? "disabled" : ""} class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${c.active ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-slate-200 text-slate-700 hover:bg-slate-300"} ${isCurrentUser || isTargetSuperAdmin ? "opacity-50 cursor-not-allowed" : ""}">${c.active ? "On" : "Off"}</button>
-              ${!isCurrentUser && !isTargetSuperAdmin ? `
-                <button type="button" onclick="deleteCoach('${c.id}')" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50 transition" title="Delete coach">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              ` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
+    function renderAdminDocsList() {
+      refreshDocCategoryOptions();
+      const container = document.getElementById("adminDocsList");
+      container.innerHTML = docsList.length ? docsList.map(d => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="min-w-0"><p class="text-[10px] font-bold text-purple-700">${escapeHtml(d.category || "Document")}</p><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(d.title)}</p></div>
+          <button type="button" onclick="deleteDocItem('${escapeHtml(d.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>
+      `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No documents uploaded.</p>`;
       lucide.createIcons();
     }
 
-    window.toggleCoachRole = function(id) {
-      if (!isAdminOrAbove()) return showToast("Admin access required");
-      const target = coaches.find(c => c.id === id);
-      if (!target || target.role === "Super Admin") return;
-      target.role = target.role === "Admin" ? "Coach" : "Admin";
-      saveCoaches();
-      renderCoachList();
-      showToast(`${target.name} is now ${target.role}`);
+    window.toggleCoachRole = id => {
+      const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return;
+      t.role = t.role === "Admin" ? "Coach" : "Admin"; saveCoaches(); renderCoachList(); showToast(`${t.name} is now ${t.role}`);
     };
-
-    window.toggleCoachActive = function(id) {
-      if (!isAdminOrAbove()) return showToast("Admin access required");
-      const target = coaches.find(c => c.id === id);
-      if (!target || target.role === "Super Admin") return;
-      target.active = !target.active;
-      saveCoaches();
-      renderCoachList();
-      showToast(`${target.name} is now ${target.active ? "Active" : "Disabled"}`);
+    window.toggleCoachActive = id => {
+      const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return;
+      t.active = !t.active; saveCoaches(); renderCoachList(); showToast(`${t.name} ${t.active ? "enabled" : "disabled"}`);
     };
-
-    window.deleteCoach = function(id) {
-      if (!isAdminOrAbove()) return showToast("Admin access required");
-      if (currentCoach && currentCoach.id === id) return;
-      const target = coaches.find(c => c.id === id);
-      if (!target || target.role === "Super Admin") return;
-      coaches = coaches.filter(c => c.id !== id);
-      saveCoaches();
-      renderCoachList();
-      showToast(`${target.name} removed`);
+    window.deleteCoach = id => {
+      const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return;
+      coaches = coaches.filter(c => c.id !== id); saveCoaches(); renderCoachList(); showToast(`${t.name} removed`);
     };
-
-    window.deleteNewsItem = function(id) {
-      if (!isAdminOrAbove()) return showToast("Admin access required");
-      newsItems = newsItems.filter(item => item.id !== id);
-      saveNews();
-      renderNewsBoard();
-      renderAdminNewsList();
-      showToast("Announcement deleted");
+    window.promptEditPin = id => {
+      const t = coaches.find(c => c.id === id); if (!t) return;
+      const newPin = window.prompt(`New 6-digit PIN for ${t.name}:`, t.pin);
+      if (!newPin || !/^\d{6}$/.test(newPin.trim())) return;
+      if (coaches.some(c => String(c.pin) === newPin.trim() && c.id !== id)) return showToast("PIN already used");
+      t.pin = newPin.trim(); saveCoaches(); renderCoachList(); showToast(`PIN updated for ${t.name}`);
     };
-
-    window.promptEditPin = function(id) {
-      if (!isAdminOrAbove()) return showToast("Admin access required");
-      const target = coaches.find(c => c.id === id);
-      if (!target) return;
-      const randomPin = String(Math.floor(100000 + Math.random() * 900000));
-      const newPin = window.prompt(`Enter a new 6-digit PIN for ${target.name}:`, target.pin || randomPin);
-      if (newPin === null) return;
-      if (!/^\d{6}$/.test(newPin.trim())) return showToast("PIN must be exactly 6 digits");
-      if (coaches.some(c => c.pin === newPin.trim() && c.id !== id)) return showToast("That PIN is already used by another coach");
-      target.pin = newPin.trim();
-      saveCoaches();
-      renderCoachList();
-      showToast(`Updated PIN for ${target.name}`);
+    window.deleteNewsItem = id => { newsItems = newsItems.filter(i => i.id !== id); saveNews(); renderNewsBoard(); renderAdminNewsList(); showToast("Announcement deleted"); };
+    window.deleteEventItem = id => { eventsList = eventsList.filter(i => i.id !== id); saveEvents(); renderEventsBoard(); renderAdminEventsList(); showToast("Event deleted"); };
+    window.deleteDocItem = id => {
+      docsList = docsList.filter(d => d.id !== id);
+      persistLocalCache();
+      apiPost({ action: "deleteDocument", id }).catch(() => {});
+      renderDocsBoard(); renderAdminDocsList(); showToast("Document removed");
     };
 
     function bindFastPress(el, handler) {
-      let touchHandled = false;
-      el.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        e.preventDefault();
-        touchHandled = true;
-        handler(e);
-      }, { passive: false });
-      el.addEventListener("click", (e) => {
-        if (touchHandled) {
-          touchHandled = false;
-          return;
-        }
-        handler(e);
-      });
+      let touch = false;
+      el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; e.preventDefault(); touch = true; handler(e); }, { passive: false });
+      el.addEventListener("click", e => { if (touch) { touch = false; return; } handler(e); });
     }
-
-    document.querySelectorAll(".pin-key").forEach((btn) => {
-      bindFastPress(btn, () => handlePinDigit(btn.dataset.key));
-    });
-
-    bindFastPress(document.getElementById("pinClearBtn"), () => {
-      enteredPin = "";
-      loginError.textContent = "";
-      updatePinDots();
-    });
-
-    bindFastPress(document.getElementById("pinBackBtn"), () => {
-      enteredPin = enteredPin.slice(0, -1);
-      loginError.textContent = "";
-      updatePinDots();
-    });
-
-    document.addEventListener("keydown", (e) => {
+    document.querySelectorAll(".pin-key").forEach(btn => bindFastPress(btn, () => handlePinDigit(btn.dataset.key)));
+    bindFastPress(document.getElementById("pinClearBtn"), () => { enteredPin = ""; loginError.textContent = ""; updatePinDots(); });
+    bindFastPress(document.getElementById("pinBackBtn"), () => { enteredPin = enteredPin.slice(0, -1); loginError.textContent = ""; updatePinDots(); });
+    document.addEventListener("keydown", e => {
       if (!loginScreen.classList.contains("hidden")) {
         if (/^\d$/.test(e.key)) handlePinDigit(e.key);
         if (e.key === "Backspace") { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
-        if (e.key === "Escape") { enteredPin = ""; updatePinDots(); }
       }
     });
 
@@ -1088,66 +1022,109 @@
     document.querySelectorAll("[data-back-home]").forEach(btn => btn.addEventListener("click", () => showView("viewDashboard")));
     document.getElementById("logoutBtn").addEventListener("click", logout);
 
-    document.querySelectorAll("[data-doc-toast]").forEach(btn => btn.addEventListener("click", () => showToast(`Link PDF for "${btn.dataset.docToast}"`)));
-
-    document.getElementById("addCoachForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!isAdminOrAbove()) return showToast("Admin access required");
-      const nameInput = document.getElementById("newCoachName");
-      const pinInput = document.getElementById("newCoachPin");
-      const roleSelect = document.getElementById("newCoachRole");
-      const name = nameInput.value.trim();
-      const pin = pinInput.value.trim();
-      const role = roleSelect.value === "Admin" ? "Admin" : "Coach";
-      if (!name || !/^\d{6}$/.test(pin)) return showToast("Enter a name and 6-digit PIN");
-      if (coaches.some(c => c.pin === pin)) return showToast("That PIN is already assigned");
-      coaches.push({ id: "c_" + Date.now(), name, pin, role, active: true });
-      saveCoaches();
-      renderCoachList();
-      nameInput.value = "";
-      pinInput.value = "";
-      roleSelect.value = "Coach";
-      showToast(`${name} added as ${role} (PIN: ${pin})`);
+    document.getElementById("toggleNewCategoryBtn").addEventListener("click", () => {
+      const panel = document.getElementById("newCategoryPanel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) {
+        document.getElementById("customCategoryInput").focus();
+      }
     });
 
-    document.getElementById("appUrlsForm").addEventListener("submit", (e) => {
+    document.getElementById("saveCategoryBtn").addEventListener("click", () => {
+      addDocCategory(document.getElementById("customCategoryInput").value);
+    });
+
+    document.getElementById("customCategoryInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addDocCategory(e.target.value);
+      }
+    });
+
+    document.getElementById("addCoachForm").addEventListener("submit", e => {
       e.preventDefault();
-      if (!isSuperAdmin()) return showToast("Only Super Admin can change URLs");
+      const name = document.getElementById("newCoachName").value.trim();
+      const pin = document.getElementById("newCoachPin").value.trim();
+      const role = document.getElementById("newCoachRole").value;
+      if (!name || !/^\d{6}$/.test(pin)) return showToast("Enter name and 6-digit PIN");
+      if (coaches.some(c => String(c.pin) === pin)) return showToast("PIN already assigned");
+      coaches.push({ id: "c_" + Date.now(), name, pin, role, active: true });
+      saveCoaches(); renderCoachList(); e.target.reset(); showToast(`${name} added!`);
+    });
+
+    document.getElementById("addNewsForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = document.getElementById("newNewsTitle").value.trim();
+      const tag = document.getElementById("newNewsTag").value;
+      const date = document.getElementById("newNewsDate").value.trim() || "Just now";
+      const body = document.getElementById("newNewsBody").value.trim();
+      newsItems.unshift({ id: "n_" + Date.now(), tag, date, title, body });
+      saveNews(); renderNewsBoard(); renderAdminNewsList(); e.target.reset(); showToast("Announcement posted!");
+    });
+
+    document.getElementById("addEventForm").addEventListener("submit", e => {
+      e.preventDefault();
+      eventsList.push({
+        id: "e_" + Date.now(),
+        title: document.getElementById("newEventTitle").value.trim(),
+        date: document.getElementById("newEventDate").value,
+        time: document.getElementById("newEventTime").value,
+        location: document.getElementById("newEventLocation").value.trim(),
+        details: document.getElementById("newEventDetails").value.trim()
+      });
+      saveEvents(); renderEventsBoard(); renderAdminEventsList(); e.target.reset(); showToast("Event added!");
+    });
+
+    document.getElementById("uploadDocForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!APP_CONFIG.apiUrl) return showToast("Paste your Google Apps Script URL first");
+      const fileInput = document.getElementById("newDocFile");
+      const file = fileInput.files[0];
+      if (!file) return;
+      const category = document.getElementById("newDocCategory").value.trim() || "General";
+      const btn = document.getElementById("uploadDocBtn");
+      btn.disabled = true; btn.textContent = "Uploading...";
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const base64 = reader.result.split(",")[1];
+          const res = await apiPost({
+            action: "uploadDocument",
+            title: document.getElementById("newDocTitle").value.trim(),
+            category,
+            fileName: file.name,
+            mimeType: file.type || "application/pdf",
+            base64
+          });
+          if (res && res.ok && res.document) {
+            docsList.unshift(res.document);
+            persistLocalCache();
+            renderDocsBoard(); renderAdminDocsList();
+            e.target.reset();
+            refreshDocCategoryOptions(category);
+            showToast("Document uploaded!");
+          } else {
+            showToast("Upload failed");
+          }
+        } catch {
+          showToast("Upload failed");
+        } finally {
+          btn.disabled = false; btn.textContent = "Upload Document";
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("appUrlsForm").addEventListener("submit", e => {
+      e.preventDefault();
       appUrls.matchSheetsUrl = document.getElementById("inputMatchSheetUrl").value.trim();
       appUrls.expensesUrl = document.getElementById("inputExpensesUrl").value.trim();
-      saveUrls();
-      renderExternalPageCards();
-      showToast("App URLs saved!");
-    });
-
-    document.getElementById("addNewsForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!isAdminOrAbove()) return showToast("Admin access required");
-      const titleInput = document.getElementById("newNewsTitle");
-      const tagInput = document.getElementById("newNewsTag");
-      const dateInput = document.getElementById("newNewsDate");
-      const bodyInput = document.getElementById("newNewsBody");
-      const title = titleInput.value.trim();
-      const body = bodyInput.value.trim();
-      if (!title || !body) return showToast("Enter a title and message");
-      newsItems.unshift({ id: "n_" + Date.now(), tag: tagInput.value, date: dateInput.value.trim() || "Just now", title, body });
-      saveNews();
-      renderNewsBoard();
-      renderAdminNewsList();
-      titleInput.value = "";
-      dateInput.value = "";
-      bodyInput.value = "";
-      showToast("Announcement posted!");
+      saveUrls(); renderExternalPageCards(); showToast("App URLs saved!");
     });
 
     loadState();
-    if (loginScreen && !loginScreen.classList.contains("hidden")) {
-      lucide.createIcons({ attrs: { class: "w-6 h-6" } });
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-    }
+    if (loginScreen && !loginScreen.classList.contains("hidden")) lucide.createIcons({ attrs: { class: "w-6 h-6" } });
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   </script>
 </body>
 </html>
