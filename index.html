@@ -156,7 +156,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h2 id="headerCoachName" class="font-bold text-sm truncate">Coach Name</h2>
-              <span id="headerRoleBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white shrink-0">Admin</span>
+              <span id="headerRoleBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white shrink-0">Super Admin</span>
             </div>
             <p class="text-xs text-slate-400 truncate">Matthiola JFC &bull; Coach Hub</p>
           </div>
@@ -238,16 +238,16 @@
                 <div class="w-11 h-11 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center">
                   <i data-lucide="users-round" class="w-6 h-6"></i>
                 </div>
-                <span class="px-2 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-bold">Admin</span>
+                <span id="adminTileBadge" class="px-2 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-bold">Admin</span>
               </div>
               <div class="mt-3">
                 <h4 class="font-bold text-white text-sm">Manage Coaches</h4>
-                <p class="text-[11px] text-slate-400 mt-0.5">PINs, access &amp; URLs</p>
+                <p id="adminTileSubtitle" class="text-[11px] text-slate-400 mt-0.5">Coaches &amp; news</p>
               </div>
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.0</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.1</p>
         </div>
 
         <!-- VIEW: MATCH SHEETS -->
@@ -267,7 +267,6 @@
               <span>Pop out</span>
             </a>
           </div>
-
           <div id="matchSheetsCard" class="flex-1 min-h-0 w-full bg-slate-50 overflow-hidden"></div>
         </div>
 
@@ -288,7 +287,6 @@
               <span>Pop out</span>
             </a>
           </div>
-
           <div id="expensesCard" class="flex-1 min-h-0 w-full bg-slate-50 overflow-hidden"></div>
         </div>
 
@@ -435,7 +433,7 @@
             </button>
             <div>
               <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Coaches</h3>
-              <p class="text-xs text-slate-500">Control PINs, access &amp; linked pages</p>
+              <p id="adminSubtitle" class="text-xs text-slate-500">Coaches, roles &amp; news</p>
             </div>
           </div>
 
@@ -448,6 +446,10 @@
               <input id="newCoachName" type="text" placeholder="Coach Name" required class="col-span-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
               <input id="newCoachPin" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN" required class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-center focus:outline-none focus:ring-2 focus:ring-orange-500">
             </div>
+            <select id="newCoachRole" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="Coach">Coach</option>
+              <option value="Admin">Admin (can manage coaches &amp; news)</option>
+            </select>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">
               Add Coach
             </button>
@@ -458,12 +460,16 @@
             <div id="coachListContainer" class="space-y-2.5"></div>
           </div>
 
-          <form id="appUrlsForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="link" class="w-4 h-4 text-orange-500"></i>
-              Linked App Pages (URLs)
-            </h4>
-            <p class="text-[11px] text-slate-500 leading-snug">Paste your existing GitHub Pages URLs below to launch or embed them directly inside the tiles.</p>
+          <!-- SUPER ADMIN ONLY: Linked App Pages URLs -->
+          <form id="appUrlsForm" class="hidden bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                <i data-lucide="link" class="w-4 h-4 text-orange-500"></i>
+                Linked App Pages (URLs)
+              </h4>
+              <span class="px-2 py-0.5 rounded-full bg-slate-900 text-orange-400 text-[10px] font-bold">Super Admin</span>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-snug">Only Super Admin can change these URLs.</p>
             <div class="space-y-2.5">
               <div>
                 <label for="inputMatchSheetUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">Match Sheets URL</label>
@@ -543,14 +549,14 @@
     };
 
     const STORAGE_KEYS = {
-      COACHES: "matthiola_coaches_v2",
+      COACHES: "matthiola_coaches_v3",
       URLS: "matthiola_urls_v2",
       NEWS: "matthiola_news_v2",
-      SESSION: "matthiola_session_v1"
+      SESSION: "matthiola_session_v2"
     };
 
     const DEFAULT_COACHES = [
-      { id: "c1", name: "Ian Hudson", pin: "123456", role: "Admin", active: true },
+      { id: "c1", name: "Ian Hudson", pin: "123456", role: "Super Admin", active: true },
       { id: "c2", name: "Coach Alex", pin: "222222", role: "Coach", active: true },
       { id: "c3", name: "Coach Sam",  pin: "999999", role: "Coach", active: false }
     ];
@@ -570,6 +576,9 @@
     let appUrls = { ...APP_CONFIG };
     let currentCoach = null;
     let enteredPin = "";
+
+    const isSuperAdmin = () => Boolean(currentCoach && currentCoach.role === "Super Admin");
+    const isAdminOrAbove = () => Boolean(currentCoach && (currentCoach.role === "Super Admin" || currentCoach.role === "Admin"));
 
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
@@ -614,6 +623,11 @@
       try {
         const savedCoaches = localStorage.getItem(STORAGE_KEYS.COACHES);
         coaches = savedCoaches ? JSON.parse(savedCoaches) : [...DEFAULT_COACHES];
+        if (!coaches.some(c => c.id === "c1")) {
+          coaches.unshift({ ...DEFAULT_COACHES[0] });
+        } else {
+          coaches = coaches.map(c => c.id === "c1" ? { ...c, role: "Super Admin" } : c);
+        }
 
         const savedNews = localStorage.getItem(STORAGE_KEYS.NEWS);
         newsItems = savedNews ? JSON.parse(savedNews) : [...DEFAULT_NEWS];
@@ -647,6 +661,7 @@
     }
 
     function saveUrls() {
+      if (!isSuperAdmin()) return showToast("Only Super Admin can change URLs");
       try { localStorage.setItem(STORAGE_KEYS.URLS, JSON.stringify(appUrls)); }
       catch { showToast("Could not save URLs"); }
     }
@@ -700,18 +715,23 @@
       document.getElementById("headerCoachName").textContent = currentCoach.name;
       const roleBadge = document.getElementById("headerRoleBadge");
       roleBadge.textContent = currentCoach.role;
-      roleBadge.className = currentCoach.role === "Admin"
+      roleBadge.className = isSuperAdmin()
         ? "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white shrink-0"
-        : "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 shrink-0";
+        : currentCoach.role === "Admin"
+          ? "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 shrink-0"
+          : "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 shrink-0";
 
       const firstName = currentCoach.name.split(" ")[0];
       document.getElementById("welcomeHeading").textContent = `Hi ${firstName} — Up The Oranges!`;
 
       const adminTile = document.getElementById("adminTileBtn");
       const bottomNavSettings = document.getElementById("bottomNavSettings");
-      const isAdmin = currentCoach.role === "Admin";
-      adminTile.classList.toggle("hidden", !isAdmin);
-      if (bottomNavSettings) bottomNavSettings.classList.toggle("hidden", !isAdmin);
+      const canManage = isAdminOrAbove();
+      adminTile.classList.toggle("hidden", !canManage);
+      if (bottomNavSettings) bottomNavSettings.classList.toggle("hidden", !canManage);
+
+      document.getElementById("adminTileBadge").textContent = isSuperAdmin() ? "Super Admin" : "Admin";
+      document.getElementById("adminTileSubtitle").textContent = isSuperAdmin() ? "Coaches, news & URLs" : "Coaches & news";
 
       renderExternalPageCards();
       renderNewsBoard();
@@ -729,6 +749,11 @@
     }
 
     function showView(viewId) {
+      if (viewId === "viewAdmin" && !isAdminOrAbove()) {
+        showToast("Admin access required");
+        viewId = "viewDashboard";
+      }
+
       views.forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById(viewId).classList.remove("hidden");
       document.getElementById("mainContent").scrollTop = 0;
@@ -740,10 +765,17 @@
       });
 
       if (viewId === "viewAdmin") {
+        const urlsForm = document.getElementById("appUrlsForm");
+        urlsForm.classList.toggle("hidden", !isSuperAdmin());
+        document.getElementById("adminSubtitle").textContent = isSuperAdmin()
+          ? "Super Admin: coaches, roles, news & URLs"
+          : "Admin: coaches, roles & news";
         renderCoachList();
         renderAdminNewsList();
-        document.getElementById("inputMatchSheetUrl").value = appUrls.matchSheetsUrl || "";
-        document.getElementById("inputExpensesUrl").value = appUrls.expensesUrl || "";
+        if (isSuperAdmin()) {
+          document.getElementById("inputMatchSheetUrl").value = appUrls.matchSheetsUrl || "";
+          document.getElementById("inputExpensesUrl").value = appUrls.expensesUrl || "";
+        }
       }
       if (viewId === "viewNews") renderNewsBoard();
       if (viewId === "viewMatchSheets" || viewId === "viewExpenses") renderExternalPageCards();
@@ -828,7 +860,7 @@
           icon: "clipboard-list",
           accentBg: "bg-orange-100",
           accentText: "text-orange-600",
-          emptyHint: "Paste your existing Match Sheets GitHub Pages URL inside Manage Coaches → Linked App Pages."
+          emptyHint: "Super Admin can paste the Match Sheets URL inside Manage Coaches → Linked App Pages."
         },
         {
           containerId: "expensesCard",
@@ -838,7 +870,7 @@
           icon: "receipt",
           accentBg: "bg-emerald-100",
           accentText: "text-emerald-600",
-          emptyHint: "Paste your existing Expenses GitHub Pages URL inside Manage Coaches → Linked App Pages."
+          emptyHint: "Super Admin can paste the Expenses URL inside Manage Coaches → Linked App Pages."
         }
       ];
 
@@ -862,7 +894,7 @@
                 <h4 class="font-bold text-slate-900 text-sm">${cfg.title} Not Linked Yet</h4>
                 <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto leading-relaxed">${cfg.emptyHint}</p>
               </div>
-              ${currentCoach && currentCoach.role === "Admin" ? `
+              ${isSuperAdmin() ? `
                 <button type="button" onclick="showView('viewAdmin')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition active:scale-95">
                   <i data-lucide="settings" class="w-3.5 h-3.5"></i>
                   Configure URL in Settings
@@ -890,12 +922,19 @@
 
       container.innerHTML = coaches.map(c => {
         const isCurrentUser = currentCoach && currentCoach.id === c.id;
+        const isTargetSuperAdmin = c.role === "Super Admin";
+        const roleBadgeClass = isTargetSuperAdmin
+          ? "bg-slate-900 text-orange-400"
+          : c.role === "Admin"
+            ? "bg-amber-100 text-amber-800"
+            : "bg-slate-100 text-slate-600";
+
         return `
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <h5 class="font-bold text-slate-900 text-sm truncate">${c.name}</h5>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${c.role === "Admin" ? "bg-orange-100 text-orange-700" : "bg-slate-100 text-slate-600"}">${c.role}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${roleBadgeClass}">${c.role}</span>
               </div>
               <div class="flex items-center gap-2 mt-1">
                 <span class="text-[11px] text-slate-500 font-mono">PIN: ${c.pin}</span>
@@ -903,9 +942,14 @@
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+              ${!isTargetSuperAdmin ? `
+                <button type="button" onclick="toggleCoachRole('${c.id}')" class="px-2 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10px] font-bold transition" title="Toggle Admin role">
+                  ${c.role === "Admin" ? "Make Coach" : "Make Admin"}
+                </button>
+              ` : ""}
               <button type="button" onclick="promptEditPin('${c.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition" title="Edit PIN">PIN</button>
-              <button type="button" onclick="toggleCoachActive('${c.id}')" ${isCurrentUser ? "disabled" : ""} class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${c.active ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-slate-200 text-slate-700 hover:bg-slate-300"} ${isCurrentUser ? "opacity-50 cursor-not-allowed" : ""}">${c.active ? "On" : "Off"}</button>
-              ${!isCurrentUser ? `
+              <button type="button" onclick="toggleCoachActive('${c.id}')" ${isCurrentUser || isTargetSuperAdmin ? "disabled" : ""} class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${c.active ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-slate-200 text-slate-700 hover:bg-slate-300"} ${isCurrentUser || isTargetSuperAdmin ? "opacity-50 cursor-not-allowed" : ""}">${c.active ? "On" : "Off"}</button>
+              ${!isCurrentUser && !isTargetSuperAdmin ? `
                 <button type="button" onclick="deleteCoach('${c.id}')" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50 transition" title="Delete coach">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
@@ -917,9 +961,20 @@
       lucide.createIcons();
     }
 
-    window.toggleCoachActive = function(id) {
+    window.toggleCoachRole = function(id) {
+      if (!isAdminOrAbove()) return showToast("Admin access required");
       const target = coaches.find(c => c.id === id);
-      if (!target) return;
+      if (!target || target.role === "Super Admin") return;
+      target.role = target.role === "Admin" ? "Coach" : "Admin";
+      saveCoaches();
+      renderCoachList();
+      showToast(`${target.name} is now ${target.role}`);
+    };
+
+    window.toggleCoachActive = function(id) {
+      if (!isAdminOrAbove()) return showToast("Admin access required");
+      const target = coaches.find(c => c.id === id);
+      if (!target || target.role === "Super Admin") return;
       target.active = !target.active;
       saveCoaches();
       renderCoachList();
@@ -927,15 +982,18 @@
     };
 
     window.deleteCoach = function(id) {
+      if (!isAdminOrAbove()) return showToast("Admin access required");
       if (currentCoach && currentCoach.id === id) return;
       const target = coaches.find(c => c.id === id);
+      if (!target || target.role === "Super Admin") return;
       coaches = coaches.filter(c => c.id !== id);
       saveCoaches();
       renderCoachList();
-      if (target) showToast(`${target.name} removed`);
+      showToast(`${target.name} removed`);
     };
 
     window.deleteNewsItem = function(id) {
+      if (!isAdminOrAbove()) return showToast("Admin access required");
       newsItems = newsItems.filter(item => item.id !== id);
       saveNews();
       renderNewsBoard();
@@ -944,6 +1002,7 @@
     };
 
     window.promptEditPin = function(id) {
+      if (!isAdminOrAbove()) return showToast("Admin access required");
       const target = coaches.find(c => c.id === id);
       if (!target) return;
       const randomPin = String(Math.floor(100000 + Math.random() * 900000));
@@ -977,22 +1036,27 @@
 
     document.getElementById("addCoachForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!isAdminOrAbove()) return showToast("Admin access required");
       const nameInput = document.getElementById("newCoachName");
       const pinInput = document.getElementById("newCoachPin");
+      const roleSelect = document.getElementById("newCoachRole");
       const name = nameInput.value.trim();
       const pin = pinInput.value.trim();
+      const role = roleSelect.value === "Admin" ? "Admin" : "Coach";
       if (!name || !/^\d{6}$/.test(pin)) return showToast("Enter a name and 6-digit PIN");
       if (coaches.some(c => c.pin === pin)) return showToast("That PIN is already assigned");
-      coaches.push({ id: "c_" + Date.now(), name, pin, role: "Coach", active: true });
+      coaches.push({ id: "c_" + Date.now(), name, pin, role, active: true });
       saveCoaches();
       renderCoachList();
       nameInput.value = "";
       pinInput.value = "";
-      showToast(`${name} added (PIN: ${pin})`);
+      roleSelect.value = "Coach";
+      showToast(`${name} added as ${role} (PIN: ${pin})`);
     });
 
     document.getElementById("appUrlsForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!isSuperAdmin()) return showToast("Only Super Admin can change URLs");
       appUrls.matchSheetsUrl = document.getElementById("inputMatchSheetUrl").value.trim();
       appUrls.expensesUrl = document.getElementById("inputExpensesUrl").value.trim();
       saveUrls();
@@ -1002,6 +1066,7 @@
 
     document.getElementById("addNewsForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!isAdminOrAbove()) return showToast("Admin access required");
       const titleInput = document.getElementById("newNewsTitle");
       const tagInput = document.getElementById("newNewsTag");
       const dateInput = document.getElementById("newNewsDate");
