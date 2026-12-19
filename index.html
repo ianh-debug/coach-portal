@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Matthiola JFC — Coach Portal</title>
   <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Matthiola JFC">
@@ -215,7 +216,7 @@
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.6</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.7</p>
         </div>
 
         <!-- VIEW: MATCH SHEETS -->
@@ -537,8 +538,11 @@
       EVENTS: "matthiola_events_v1",
       DOCS: "matthiola_docs_v1",
       DOC_CATEGORIES: "matthiola_doc_categories_v1",
-      SESSION: "matthiola_session_v2"
+      SESSION: "matthiola_session_v2",
+      LAST_ACTIVITY: "matthiola_last_activity_v1"
     };
+
+    const IDLE_TIMEOUT_MS = 60 * 1000; // 1 minute of inactivity
 
     const DEFAULT_COACHES = [
       { id: "c1", name: "Ian Hudson", pin: "123456", role: "Super Admin", active: true }
@@ -557,6 +561,7 @@
     let currentCoach = null;
     let enteredPin = "";
     let iconsRenderedInApp = false;
+    let idleTimerId = null;
 
     const isSuperAdmin = () => Boolean(currentCoach && currentCoach.role === "Super Admin");
     const isAdminOrAbove = () => Boolean(currentCoach && (currentCoach.role === "Super Admin" || currentCoach.role === "Admin"));
@@ -585,6 +590,27 @@
       toast.classList.remove("opacity-0", "translate-y-3");
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => toast.classList.add("opacity-0", "translate-y-3"), 2600);
+    }
+
+    function clearIdleTimer() {
+      if (idleTimerId) {
+        clearTimeout(idleTimerId);
+        idleTimerId = null;
+      }
+    }
+
+    function handleIdleLogout() {
+      if (!currentCoach) return;
+      logout();
+      loginError.textContent = "Logged out after 1 minute of inactivity.";
+      showToast("Session timed out");
+    }
+
+    function recordActivity() {
+      if (!currentCoach) return;
+      try { sessionStorage.setItem(STORAGE_KEYS.LAST_ACTIVITY, String(Date.now())); } catch {}
+      clearIdleTimer();
+      idleTimerId = setTimeout(handleIdleLogout, IDLE_TIMEOUT_MS);
     }
 
     async function apiPost(payload) {
@@ -639,7 +665,15 @@
         if (savedSession) {
           const parsed = JSON.parse(savedSession);
           const valid = coaches.find(c => c.id === parsed.id && c.active);
-          if (valid) { currentCoach = valid; enterApp(); }
+          const lastActivity = Number(sessionStorage.getItem(STORAGE_KEYS.LAST_ACTIVITY) || 0);
+          if (lastActivity && Date.now() - lastActivity >= IDLE_TIMEOUT_MS) {
+            sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+            sessionStorage.removeItem(STORAGE_KEYS.LAST_ACTIVITY);
+            loginError.textContent = "Logged out after 1 minute of inactivity.";
+          } else if (valid) {
+            currentCoach = valid;
+            enterApp();
+          }
         }
       } catch {
         coaches = [...DEFAULT_COACHES];
@@ -777,10 +811,13 @@
       document.getElementById("adminTileBadge").textContent = isSuperAdmin() ? "Super Admin" : "Admin";
       updateBadges();
       showView("viewDashboard");
+      recordActivity();
       if (!iconsRenderedInApp) { iconsRenderedInApp = true; requestAnimationFrame(() => lucide.createIcons()); }
     }
 
     function logout() {
+      clearIdleTimer();
+      try { sessionStorage.removeItem(STORAGE_KEYS.LAST_ACTIVITY); } catch {}
       currentCoach = null;
       sessionStorage.removeItem(STORAGE_KEYS.SESSION);
       appScreen.classList.add("hidden");
@@ -1065,6 +1102,26 @@
       if (!loginScreen.classList.contains("hidden")) {
         if (/^\d$/.test(e.key)) handlePinDigit(e.key);
         if (e.key === "Backspace") { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
+      }
+    });
+
+    ["pointerdown", "keydown", "scroll", "touchstart"].forEach(evt => {
+      document.addEventListener(evt, () => {
+        if (currentCoach) recordActivity();
+      }, { passive: true });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!currentCoach) return;
+      if (document.hidden) {
+        try { sessionStorage.setItem(STORAGE_KEYS.LAST_ACTIVITY, String(Date.now())); } catch {}
+        return;
+      }
+      const lastActivity = Number(sessionStorage.getItem(STORAGE_KEYS.LAST_ACTIVITY) || 0);
+      if (lastActivity && Date.now() - lastActivity >= IDLE_TIMEOUT_MS) {
+        handleIdleLogout();
+      } else {
+        recordActivity();
       }
     });
 
