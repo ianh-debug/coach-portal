@@ -155,7 +155,6 @@
               </div>
             </button>
 
-            <!-- DIGITAL ID SHEETS TILE (PER COACH) -->
             <button type="button" data-open-view="viewIdSheets" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
               <div class="flex items-start justify-between">
                 <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition">
@@ -232,7 +231,7 @@
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.10</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v2.0</p>
         </div>
 
         <!-- VIEW: DIGITAL ID SHEETS (PER COACH) -->
@@ -368,7 +367,7 @@
           </div>
         </div>
 
-        <!-- VIEW: ADMIN -->
+        <!-- VIEW: ADMIN TILE HUB -->
         <div id="viewAdmin" class="hidden animate-fade-up space-y-5">
           <div class="flex items-center gap-3">
             <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
@@ -376,11 +375,103 @@
             </button>
             <div>
               <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Hub</h3>
-              <p id="adminSubtitle" class="text-xs text-slate-500">Coaches, ID sheets, news, events &amp; docs</p>
+              <p class="text-xs text-slate-500">Choose a category to add or edit</p>
             </div>
           </div>
 
-          <!-- ADD COACH -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <button type="button" data-open-view="viewAdminCoaches" class="group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[124px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition">
+                  <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <span id="adminCountCoaches" class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold">0</span>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Coaches</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">PINs, roles &amp; access</p>
+              </div>
+            </button>
+
+            <button type="button" data-open-view="viewAdminIdSheets" class="group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[124px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition">
+                  <i data-lucide="id-card" class="w-6 h-6"></i>
+                </div>
+                <span id="adminCountIdSheets" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">0</span>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">ID Sheets</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Assign squad PDFs</p>
+              </div>
+            </button>
+
+            <button type="button" data-open-view="viewAdminDocs" class="group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-purple-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[124px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-500 group-hover:text-white transition">
+                  <i data-lucide="file-text" class="w-6 h-6"></i>
+                </div>
+                <span id="adminCountDocs" class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-bold">0</span>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Documents</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Upload &amp; edit files</p>
+              </div>
+            </button>
+
+            <button type="button" data-open-view="viewAdminEvents" class="group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-amber-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[124px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
+                  <i data-lucide="calendar-days" class="w-6 h-6"></i>
+                </div>
+                <span id="adminCountEvents" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">0</span>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Events</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Single or multi-date</p>
+              </div>
+            </button>
+
+            <button type="button" data-open-view="viewAdminNews" class="col-span-2 group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 active:scale-[0.98] transition text-left flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition">
+                  <i data-lucide="megaphone" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">News Board</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Post &amp; edit announcements</p>
+                </div>
+              </div>
+              <span id="adminCountNews" class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold">0</span>
+            </button>
+
+            <button type="button" id="adminUrlsTileBtn" data-open-view="viewAdminUrls" class="hidden col-span-2 group bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 shadow-sm hover:bg-slate-800 active:scale-[0.98] transition text-left flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center">
+                  <i data-lucide="link" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-white text-sm">Linked App URLs</h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Match Sheets &amp; Expenses links</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-orange-500 text-white text-[10px] font-bold">Super Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ADMIN SUB-VIEW: COACHES -->
+        <div id="viewAdminCoaches" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-admin class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Coaches</h3>
+              <p class="text-xs text-slate-500">Add coaches, edit PINs &amp; toggle access</p>
+            </div>
+          </div>
+
           <form id="addCoachForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
               <i data-lucide="user-plus" class="w-4 h-4 text-orange-500"></i> Add New Coach
@@ -404,55 +495,70 @@
             </div>
             <div id="coachListContainer" class="space-y-2.5"></div>
           </div>
+        </div>
 
-          <!-- MANAGE DIGITAL ID SHEETS (PER COACH) -->
+        <!-- ADMIN SUB-VIEW: ID SHEETS -->
+        <div id="viewAdminIdSheets" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-admin class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Digital ID Sheets</h3>
+              <p class="text-xs text-slate-500">Upload a Squad List PDF or share an existing Drive link</p>
+            </div>
+          </div>
+
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="id-card" class="w-4 h-4 text-indigo-600"></i> Assign Digital ID Sheets (Squad PDF)
+              <i data-lucide="id-card" class="w-4 h-4 text-indigo-600"></i> Assign Squad PDF
             </h4>
-            <p class="text-[11px] text-slate-500 leading-snug">Assign a Squad List PDF to one specific coach. Upload a PDF (saved to Google Drive) or paste a shared PDF URL.</p>
+            <p class="text-[11px] text-slate-500 leading-snug">Upload once to Google Drive, or paste the existing Drive <code>/preview</code> URL to assign the same PDF to a second coach without re-uploading.</p>
             <form id="addIdSheetForm" class="space-y-2.5">
               <select id="idSheetCoachSelect" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
               <div class="grid grid-cols-2 gap-2">
                 <input id="idSheetTeam" type="text" placeholder="Team (e.g. Matthiola U16 Rangers)" required class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 <input id="idSheetLabel" type="text" value="Squad List" placeholder="Button Label" required class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
               </div>
-              <input id="idSheetPdfUrl" type="text" placeholder="Hosted PDF URL (e.g. Drive link or https://...)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <input id="idSheetPdfUrl" type="text" placeholder="Hosted PDF URL (optional if uploading file)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <input id="idSheetPdfFile" type="file" accept="application/pdf,.pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
               <button type="submit" id="saveIdSheetBtn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Assign Squad PDF</button>
             </form>
             <div id="adminIdSheetsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
+        </div>
 
-          <!-- MANAGE DOCUMENTS -->
+        <!-- ADMIN SUB-VIEW: DOCUMENTS -->
+        <div id="viewAdminDocs" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-admin class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Documents</h3>
+              <p class="text-xs text-slate-500">Upload new files or tap any document to edit</p>
+            </div>
+          </div>
+
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="upload-cloud" class="w-4 h-4 text-purple-600"></i> Upload &amp; Edit Documents
+              <i data-lucide="upload-cloud" class="w-4 h-4 text-purple-600"></i> Upload / Edit Document
             </h4>
-            <p class="text-[11px] text-slate-500 leading-snug">Tap a document below to edit its title or category, or upload a new file to Google Drive.</p>
             <form id="uploadDocForm" class="space-y-2.5">
               <input id="newDocTitle" type="text" placeholder="Document Title (e.g. Safeguarding Policy)" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500">
-
               <div class="space-y-2">
                 <div class="flex items-center gap-2">
                   <div class="relative flex-1">
-                    <select id="newDocCategory" required class="w-full appearance-none px-3 py-2 pr-9 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </select>
+                    <select id="newDocCategory" required class="w-full appearance-none px-3 py-2 pr-9 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
                     <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"></i>
                   </div>
-                  <button type="button" id="toggleNewCategoryBtn" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold whitespace-nowrap transition shrink-0">
-                    + Category
-                  </button>
+                  <button type="button" id="toggleNewCategoryBtn" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold whitespace-nowrap transition shrink-0">+ Category</button>
                 </div>
-
                 <div id="newCategoryPanel" class="hidden flex items-center gap-2 p-2 rounded-xl bg-purple-50/70 border border-purple-200">
                   <input id="customCategoryInput" type="text" placeholder="New category name (e.g. Risk Assessment)" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-purple-200 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500">
-                  <button type="button" id="saveCategoryBtn" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shrink-0">
-                    Add
-                  </button>
+                  <button type="button" id="saveCategoryBtn" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shrink-0">Add</button>
                 </div>
               </div>
-
               <input id="newDocFile" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100">
               <div class="flex items-center gap-2">
                 <button type="submit" id="uploadDocBtn" class="flex-1 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Upload Document</button>
@@ -461,20 +567,41 @@
             </form>
             <div id="adminDocsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
+        </div>
 
-          <!-- MANAGE EVENTS -->
+        <!-- ADMIN SUB-VIEW: EVENTS (MULTI-DATE) -->
+        <div id="viewAdminEvents" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-admin class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Events</h3>
+              <p class="text-xs text-slate-500">Add one or multiple dates, or tap an event to edit</p>
+            </div>
+          </div>
+
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="calendar-plus" class="w-4 h-4 text-amber-500"></i> Manage Events
+              <i data-lucide="calendar-plus" class="w-4 h-4 text-amber-500"></i> Add / Edit Event
             </h4>
-            <p class="text-[11px] text-slate-500 leading-snug">Tap an event below to edit its details.</p>
             <form id="addEventForm" class="space-y-2.5">
-              <input id="newEventTitle" type="text" placeholder="Event Title (e.g. Summer Tournament)" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <input id="newEventTitle" type="text" placeholder="Event Title (e.g. Matthiola Tournament 2027)" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
               <div class="grid grid-cols-2 gap-2">
                 <input id="newEventDate" type="date" required class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
                 <input id="newEventTime" type="time" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
               </div>
-              <input id="newEventLocation" type="text" placeholder="Location (e.g. Great Sankey 4G)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
+
+              <!-- EXTRA DATES -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-slate-500">Additional dates (optional)</span>
+                  <button type="button" id="addExtraEventDateBtn" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold transition">+ Add Date</button>
+                </div>
+                <div id="extraEventDatesContainer" class="space-y-2"></div>
+              </div>
+
+              <input id="newEventLocation" type="text" placeholder="Location (e.g. The Oaks)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
               <textarea id="newEventDetails" rows="2" placeholder="Optional notes or details..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"></textarea>
               <div class="flex items-center gap-2">
                 <button type="submit" id="saveEventBtn" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Event</button>
@@ -483,13 +610,24 @@
             </form>
             <div id="adminEventsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
+        </div>
 
-          <!-- MANAGE NEWS -->
+        <!-- ADMIN SUB-VIEW: NEWS -->
+        <div id="viewAdminNews" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-admin class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage News</h3>
+              <p class="text-xs text-slate-500">Post announcements or tap any post to edit</p>
+            </div>
+          </div>
+
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="megaphone" class="w-4 h-4 text-orange-500"></i> Manage News
+              <i data-lucide="megaphone" class="w-4 h-4 text-orange-500"></i> Post / Edit Announcement
             </h4>
-            <p class="text-[11px] text-slate-500 leading-snug">Tap an announcement below to edit it.</p>
             <form id="addNewsForm" class="space-y-2.5">
               <input id="newNewsTitle" type="text" placeholder="Announcement Title" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
               <div class="grid grid-cols-2 gap-2">
@@ -513,15 +651,21 @@
             </form>
             <div id="adminNewsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
+        </div>
 
-          <!-- SUPER ADMIN ONLY: APP URLS -->
-          <form id="appUrlsForm" class="hidden bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-                <i data-lucide="link" class="w-4 h-4 text-orange-500"></i> Linked App Pages (URLs)
-              </h4>
-              <span class="px-2 py-0.5 rounded-full bg-slate-900 text-orange-400 text-[10px] font-bold">Super Admin</span>
+        <!-- ADMIN SUB-VIEW: APP URLS (SUPER ADMIN ONLY) -->
+        <div id="viewAdminUrls" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-admin class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Linked App URLs</h3>
+              <p class="text-xs text-slate-500">Super Admin settings for embedded pages</p>
             </div>
+          </div>
+
+          <form id="appUrlsForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <div class="space-y-2.5">
               <div>
                 <label for="inputMatchSheetUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">Match Sheets URL</label>
@@ -662,7 +806,27 @@
     const pinDotsContainer = document.getElementById("pinDotsContainer");
     const loginError = document.getElementById("loginError");
 
-    const views = ["viewDashboard", "viewIdSheets", "viewMatchSheets", "viewExpenses", "viewNews", "viewEvents", "viewDocs", "viewSocial", "viewAdmin"];
+    const ADMIN_VIEWS = [
+      "viewAdmin",
+      "viewAdminCoaches",
+      "viewAdminIdSheets",
+      "viewAdminDocs",
+      "viewAdminEvents",
+      "viewAdminNews",
+      "viewAdminUrls"
+    ];
+
+    const views = [
+      "viewDashboard",
+      "viewIdSheets",
+      "viewMatchSheets",
+      "viewExpenses",
+      "viewNews",
+      "viewEvents",
+      "viewDocs",
+      "viewSocial",
+      ...ADMIN_VIEWS
+    ];
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -685,6 +849,20 @@
       return `${y}-${m}-${day}`;
     }
 
+    function parseEventDates(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return [];
+      // Keep single GMT strings intact before converting
+      if (/\bGMT[+-]?\d{0,4}\b/i.test(s) && !s.includes(",")) {
+        return [toIsoDate(s)].filter(Boolean);
+      }
+      return Array.from(new Set(
+        s.split(",")
+          .map(part => toIsoDate(part.trim()))
+          .filter(Boolean)
+      )).sort((a, b) => a.localeCompare(b));
+    }
+
     function formatDisplayDate(raw) {
       const iso = toIsoDate(raw);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return String(raw || "");
@@ -694,6 +872,27 @@
         month: "short",
         year: "numeric"
       });
+    }
+
+    function formatEventDates(raw) {
+      const dates = parseEventDates(raw);
+      if (!dates.length) return String(raw || "");
+      return dates.map(formatDisplayDate).join(" &bull; ");
+    }
+
+    function addExtraDateInput(value = "") {
+      const container = document.getElementById("extraEventDatesContainer");
+      const row = document.createElement("div");
+      row.className = "flex items-center gap-2";
+      row.innerHTML = `
+        <input type="date" class="extra-event-date flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" value="${escapeHtml(value)}">
+        <button type="button" class="remove-extra-date p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition shrink-0" aria-label="Remove date">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      `;
+      row.querySelector(".remove-extra-date").addEventListener("click", () => row.remove());
+      container.appendChild(row);
+      lucide.createIcons();
     }
 
     function normalizePdfUrl(rawUrl) {
@@ -778,13 +977,11 @@
             if (!document.getElementById("viewEvents").classList.contains("hidden")) renderEventsBoard();
             if (!document.getElementById("viewNews").classList.contains("hidden")) renderNewsBoard();
             if (!document.getElementById("viewDocs").classList.contains("hidden")) renderDocsBoard();
-            if (!document.getElementById("viewAdmin").classList.contains("hidden")) {
-              renderCoachList();
-              renderAdminIdSheetsList();
-              renderAdminNewsList();
-              renderAdminEventsList();
-              renderAdminDocsList();
-            }
+            if (!document.getElementById("viewAdminCoaches").classList.contains("hidden")) renderCoachList();
+            if (!document.getElementById("viewAdminIdSheets").classList.contains("hidden")) renderAdminIdSheetsList();
+            if (!document.getElementById("viewAdminNews").classList.contains("hidden")) renderAdminNewsList();
+            if (!document.getElementById("viewAdminEvents").classList.contains("hidden")) renderAdminEventsList();
+            if (!document.getElementById("viewAdminDocs").classList.contains("hidden")) renderAdminDocsList();
           }
         }
       } catch {}
@@ -894,6 +1091,18 @@
       if (eb) eb.textContent = String(eventsList.length);
       const ib = document.getElementById("idSheetsCountBadge");
       if (ib) ib.textContent = String(getMyIdSheets().length);
+
+      const visibleCoaches = isSuperAdmin() ? coaches : coaches.filter(c => c.role !== "Super Admin");
+      const ac = document.getElementById("adminCountCoaches");
+      if (ac) ac.textContent = String(visibleCoaches.length);
+      const ai = document.getElementById("adminCountIdSheets");
+      if (ai) ai.textContent = String(idSheetsList.length);
+      const ad = document.getElementById("adminCountDocs");
+      if (ad) ad.textContent = String(docsList.length);
+      const ae = document.getElementById("adminCountEvents");
+      if (ae) ae.textContent = String(eventsList.length);
+      const an = document.getElementById("adminCountNews");
+      if (an) an.textContent = String(newsItems.length);
     }
 
     function saveCoaches() {
@@ -997,13 +1206,22 @@
     }
 
     function showView(viewId) {
-      if (viewId === "viewAdmin" && !isAdminOrAbove()) { showToast("Admin access required"); viewId = "viewDashboard"; }
+      if (ADMIN_VIEWS.includes(viewId) && !isAdminOrAbove()) {
+        showToast("Admin access required");
+        viewId = "viewDashboard";
+      }
+      if (viewId === "viewAdminUrls" && !isSuperAdmin()) {
+        showToast("Super Admin access required");
+        viewId = "viewAdmin";
+      }
+
       views.forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById(viewId).classList.remove("hidden");
       document.getElementById("mainContent").scrollTop = 0;
 
+      const isAnyAdmin = ADMIN_VIEWS.includes(viewId);
       document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
-        const active = btn.dataset.openView === viewId;
+        const active = btn.dataset.openView === viewId || (btn.dataset.openView === "viewAdmin" && isAnyAdmin);
         btn.classList.toggle("text-orange-600", active);
         btn.classList.toggle("text-slate-400", !active);
       });
@@ -1013,21 +1231,22 @@
       if (viewId === "viewEvents") renderEventsBoard();
       if (viewId === "viewDocs") renderDocsBoard();
       if (viewId === "viewMatchSheets" || viewId === "viewExpenses") renderExternalPageCards();
+
       if (viewId === "viewAdmin") {
-        document.getElementById("appUrlsForm").classList.toggle("hidden", !isSuperAdmin());
-        refreshDocCategoryOptions();
-        refreshIdSheetCoachOptions();
-        renderCoachList();
-        renderAdminIdSheetsList();
-        renderAdminNewsList();
-        renderAdminEventsList();
-        renderAdminDocsList();
-        if (isSuperAdmin()) {
-          document.getElementById("inputMatchSheetUrl").value = appUrls.matchSheetsUrl || "";
-          document.getElementById("inputExpensesUrl").value = appUrls.expensesUrl || "";
-        }
+        document.getElementById("adminUrlsTileBtn").classList.toggle("hidden", !isSuperAdmin());
+        updateBadges();
         syncFromSheets();
       }
+      if (viewId === "viewAdminCoaches") { renderCoachList(); syncFromSheets(); }
+      if (viewId === "viewAdminIdSheets") { refreshIdSheetCoachOptions(); renderAdminIdSheetsList(); syncFromSheets(); }
+      if (viewId === "viewAdminDocs") { refreshDocCategoryOptions(); renderAdminDocsList(); syncFromSheets(); }
+      if (viewId === "viewAdminEvents") { renderAdminEventsList(); syncFromSheets(); }
+      if (viewId === "viewAdminNews") { renderAdminNewsList(); syncFromSheets(); }
+      if (viewId === "viewAdminUrls") {
+        document.getElementById("inputMatchSheetUrl").value = appUrls.matchSheetsUrl || "";
+        document.getElementById("inputExpensesUrl").value = appUrls.expensesUrl || "";
+      }
+      lucide.createIcons();
     }
 
     function renderIdSheetsBoard() {
@@ -1138,17 +1357,27 @@
         list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No upcoming events</p><p class="text-xs text-slate-500 mt-1">Admins can add events inside Manage Hub.</p></div>`;
         return;
       }
-      const sorted = [...eventsList].sort((a, b) => toIsoDate(a.date).localeCompare(toIsoDate(b.date)));
-      list.innerHTML = sorted.map(ev => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${escapeHtml(formatDisplayDate(ev.date))}${ev.time ? " &bull; " + escapeHtml(ev.time) : ""}</span>
+      const sorted = [...eventsList].sort((a, b) => {
+        const da = parseEventDates(a.date)[0] || "";
+        const db = parseEventDates(b.date)[0] || "";
+        return da.localeCompare(db);
+      });
+      list.innerHTML = sorted.map(ev => {
+        const dates = parseEventDates(ev.date);
+        const dateLabel = dates.length
+          ? dates.map(d => escapeHtml(formatDisplayDate(d))).join(" &bull; ")
+          : escapeHtml(ev.date || "");
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1.5">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${dateLabel}${ev.time ? " &bull; " + escapeHtml(ev.time) : ""}</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(ev.title)}</h4>
+            ${ev.location ? `<p class="text-xs text-slate-500 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-500"></i>${escapeHtml(ev.location)}</p>` : ""}
+            ${ev.details ? `<p class="text-xs text-slate-600 pt-1 leading-relaxed">${escapeHtml(ev.details)}</p>` : ""}
           </div>
-          <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(ev.title)}</h4>
-          ${ev.location ? `<p class="text-xs text-slate-500 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-500"></i>${escapeHtml(ev.location)}</p>` : ""}
-          ${ev.details ? `<p class="text-xs text-slate-600 pt-1 leading-relaxed">${escapeHtml(ev.details)}</p>` : ""}
-        </div>
-      `).join("");
+        `;
+      }).join("");
       lucide.createIcons();
     }
 
@@ -1176,7 +1405,7 @@
         : docsList.filter(d => (d.category || "General").trim().toLowerCase() === activeDocCategory.toLowerCase());
 
       if (!filtered.length) {
-        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No documents in this category</p><p class="text-xs text-slate-500 mt-1">Admins can upload PDFs inside Manage Hub &rarr; Upload Documents.</p></div>`;
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No documents in this category</p><p class="text-xs text-slate-500 mt-1">Admins can upload PDFs inside Manage Hub &rarr; Documents.</p></div>`;
         return;
       }
       list.innerHTML = filtered.map(d => `
@@ -1293,7 +1522,7 @@
       container.innerHTML = eventsList.length ? eventsList.map(ev => `
         <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
           <button type="button" onclick="editEventItem('${escapeHtml(ev.id)}')" class="min-w-0 text-left flex-1">
-            <p class="text-[10px] font-bold text-amber-700">${escapeHtml(formatDisplayDate(ev.date))} ${escapeHtml(ev.time || "")}</p>
+            <p class="text-[10px] font-bold text-amber-700">${formatEventDates(ev.date)}${ev.time ? " &bull; " + escapeHtml(ev.time) : ""}</p>
             <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(ev.title)}</p>
           </button>
           <div class="flex items-center gap-1 shrink-0">
@@ -1326,6 +1555,7 @@
     function resetEventForm() {
       editingEventId = null;
       document.getElementById("addEventForm").reset();
+      document.getElementById("extraEventDatesContainer").innerHTML = "";
       document.getElementById("saveEventBtn").textContent = "Add Event";
       document.getElementById("cancelEventEditBtn").classList.add("hidden");
     }
@@ -1351,7 +1581,11 @@
       if (!ev) return;
       editingEventId = id;
       document.getElementById("newEventTitle").value = ev.title || "";
-      document.getElementById("newEventDate").value = toIsoDate(ev.date);
+      const dates = parseEventDates(ev.date);
+      document.getElementById("newEventDate").value = dates[0] || "";
+      const extraContainer = document.getElementById("extraEventDatesContainer");
+      extraContainer.innerHTML = "";
+      dates.slice(1).forEach(d => addExtraDateInput(d));
       document.getElementById("newEventTime").value = ev.time || "";
       document.getElementById("newEventLocation").value = ev.location || "";
       document.getElementById("newEventDetails").value = ev.details || "";
@@ -1385,6 +1619,7 @@
       document.getElementById("uploadDocForm").scrollIntoView({ behavior: "smooth", block: "center" });
     };
 
+    document.getElementById("addExtraEventDateBtn").addEventListener("click", () => addExtraDateInput(""));
     document.getElementById("cancelEventEditBtn").addEventListener("click", resetEventForm);
     document.getElementById("cancelNewsEditBtn").addEventListener("click", resetNewsForm);
     document.getElementById("cancelDocEditBtn").addEventListener("click", resetDocForm);
@@ -1399,7 +1634,7 @@
     };
     window.deleteCoach = id => {
       const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return;
-      coaches = coaches.filter(c => c.id !== id); saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); showToast(`${t.name} removed`);
+      coaches = coaches.filter(c => c.id !== id); saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); updateBadges(); showToast(`${t.name} removed`);
     };
     window.promptEditPin = id => {
       const t = coaches.find(c => c.id === id); if (!t) return;
@@ -1419,18 +1654,18 @@
     };
     window.deleteNewsItem = id => {
       if (editingNewsId === id) resetNewsForm();
-      newsItems = newsItems.filter(i => i.id !== id); saveNews(); renderNewsBoard(); renderAdminNewsList(); showToast("Announcement deleted");
+      newsItems = newsItems.filter(i => i.id !== id); saveNews(); renderNewsBoard(); renderAdminNewsList(); updateBadges(); showToast("Announcement deleted");
     };
     window.deleteEventItem = id => {
       if (editingEventId === id) resetEventForm();
-      eventsList = eventsList.filter(i => i.id !== id); saveEvents(); renderEventsBoard(); renderAdminEventsList(); showToast("Event deleted");
+      eventsList = eventsList.filter(i => i.id !== id); saveEvents(); renderEventsBoard(); renderAdminEventsList(); updateBadges(); showToast("Event deleted");
     };
     window.deleteDocItem = id => {
       if (editingDocId === id) resetDocForm();
       docsList = docsList.filter(d => d.id !== id);
       persistLocalCache();
       apiPost({ action: "deleteDocument", id }).catch(() => {});
-      renderDocsBoard(); renderAdminDocsList(); showToast("Document removed");
+      renderDocsBoard(); renderAdminDocsList(); updateBadges(); showToast("Document removed");
     };
 
     function bindFastPress(el, handler) {
@@ -1462,6 +1697,7 @@
 
     document.querySelectorAll("[data-open-view]").forEach(btn => btn.addEventListener("click", () => showView(btn.dataset.openView)));
     document.querySelectorAll("[data-back-home]").forEach(btn => btn.addEventListener("click", () => showView("viewDashboard")));
+    document.querySelectorAll("[data-back-admin]").forEach(btn => btn.addEventListener("click", () => showView("viewAdmin")));
     document.getElementById("logoutBtn").addEventListener("click", logout);
 
     document.getElementById("toggleNewCategoryBtn").addEventListener("click", () => {
@@ -1484,7 +1720,7 @@
       if (!name || !/^\d{6}$/.test(pin)) return showToast("Enter name and 6-digit PIN");
       if (coaches.some(c => String(c.pin) === pin)) return showToast("PIN already assigned");
       coaches.push({ id: "c_" + Date.now(), name, team, pin, role, active: true });
-      saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); e.target.reset(); showToast(`${name} added!`);
+      saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); updateBadges(); e.target.reset(); showToast(`${name} added!`);
     });
 
     function readFileAsBase64(file) {
@@ -1594,16 +1830,21 @@
           newsItems.unshift({ id: "n_" + Date.now(), tag, date, title, body, imageUrl });
           showToast("Announcement posted!");
         }
-        saveNews(); renderNewsBoard(); renderAdminNewsList(); resetNewsForm();
+        saveNews(); renderNewsBoard(); renderAdminNewsList(); updateBadges(); resetNewsForm();
       } catch { showToast("Error saving announcement"); }
       finally { btn.disabled = false; btn.textContent = editingNewsId ? "Save News Changes" : "Post Announcement"; }
     });
 
     document.getElementById("addEventForm").addEventListener("submit", e => {
       e.preventDefault();
+      const primaryDate = document.getElementById("newEventDate").value;
+      const extraDates = Array.from(document.querySelectorAll(".extra-event-date"))
+        .map(el => el.value.trim())
+        .filter(Boolean);
+      const allDates = Array.from(new Set([primaryDate, ...extraDates].filter(Boolean))).sort((a, b) => a.localeCompare(b));
       const payload = {
         title: document.getElementById("newEventTitle").value.trim(),
-        date: document.getElementById("newEventDate").value,
+        date: allDates.join(", "),
         time: document.getElementById("newEventTime").value,
         location: document.getElementById("newEventLocation").value.trim(),
         details: document.getElementById("newEventDetails").value.trim()
@@ -1616,7 +1857,7 @@
         eventsList.push({ id: "e_" + Date.now(), ...payload });
         showToast("Event added!");
       }
-      saveEvents(); renderEventsBoard(); renderAdminEventsList(); resetEventForm();
+      saveEvents(); renderEventsBoard(); renderAdminEventsList(); updateBadges(); resetEventForm();
     });
 
     document.getElementById("uploadDocForm").addEventListener("submit", async e => {
@@ -1634,7 +1875,7 @@
           if (idx !== -1) docsList[idx] = { ...docsList[idx], title, category };
           persistLocalCache();
           await apiPost({ action: "updateDocument", id: editingDocId, title, category });
-          renderDocsBoard(); renderAdminDocsList(); resetDocForm(); refreshDocCategoryOptions(category);
+          renderDocsBoard(); renderAdminDocsList(); updateBadges(); resetDocForm(); refreshDocCategoryOptions(category);
           showToast("Document updated!");
         } catch { showToast("Update failed"); }
         finally { btn.disabled = false; btn.textContent = "Upload Document"; }
@@ -1651,7 +1892,7 @@
             docsList = docsList.filter(d => d.id !== editingDocId);
             apiPost({ action: "deleteDocument", id: editingDocId }).catch(() => {});
           }
-          docsList.unshift(res.document); persistLocalCache(); renderDocsBoard(); renderAdminDocsList();
+          docsList.unshift(res.document); persistLocalCache(); renderDocsBoard(); renderAdminDocsList(); updateBadges();
           resetDocForm(); refreshDocCategoryOptions(category); showToast("Document uploaded!");
         } else showToast("Upload failed");
       } catch { showToast("Upload failed"); }
