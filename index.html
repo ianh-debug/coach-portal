@@ -231,7 +231,7 @@
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v2.0</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v2.1</p>
         </div>
 
         <!-- VIEW: DIGITAL ID SHEETS (PER COACH) -->
@@ -299,6 +299,7 @@
               <p class="text-xs text-slate-500">Tap an announcement to read full details</p>
             </div>
           </div>
+          <div id="newsFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
           <div id="newsBoardList" class="space-y-2.5"></div>
         </div>
 
@@ -592,7 +593,6 @@
                 <input id="newEventTime" type="time" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
               </div>
 
-              <!-- EXTRA DATES -->
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-semibold text-slate-500">Additional dates (optional)</span>
@@ -631,10 +631,16 @@
             <form id="addNewsForm" class="space-y-2.5">
               <input id="newNewsTitle" type="text" placeholder="Announcement Title" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
               <div class="grid grid-cols-2 gap-2">
-                <select id="newNewsTag" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <select id="newNewsTag" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
                   <option value="Pinned">Pinned</option>
                   <option value="Reminder">Reminder</option>
                   <option value="Safeguarding">Safeguarding</option>
+                  <option value="Fixtures">Fixtures</option>
+                  <option value="Training">Training</option>
+                  <option value="Tournaments">Tournaments</option>
+                  <option value="Kit & Store">Kit &amp; Store</option>
+                  <option value="Welfare">Welfare</option>
+                  <option value="General">General</option>
                   <option value="Update">Update</option>
                 </select>
                 <input id="newNewsDate" type="text" placeholder="e.g. Today" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
@@ -787,11 +793,16 @@
     let idSheetsList = [];
     let customDocCategories = [];
     let activeDocCategory = "All";
+    let activeNewsCategory = "All";
     let appUrls = { ...APP_CONFIG };
     let currentCoach = null;
     let enteredPin = "";
     let iconsRenderedInApp = false;
     let idleTimerId = null;
+
+    let isVerifyingPin = false;
+    let pinLoginTimeoutId = null;
+    let appEnteredAt = 0;
 
     let editingEventId = null;
     let editingNewsId = null;
@@ -852,7 +863,6 @@
     function parseEventDates(raw) {
       const s = String(raw || "").trim();
       if (!s) return [];
-      // Keep single GMT strings intact before converting
       if (/\bGMT[+-]?\d{0,4}\b/i.test(s) && !s.includes(",")) {
         return [toIsoDate(s)].filter(Boolean);
       }
@@ -1145,6 +1155,8 @@
     }
 
     function triggerPinError(message) {
+      loginError.classList.remove("text-orange-300");
+      loginError.classList.add("text-rose-400");
       loginError.textContent = message;
       enteredPin = "";
       updatePinDots();
@@ -1154,23 +1166,38 @@
     }
 
     function handlePinDigit(digit) {
-      if (enteredPin.length >= 6) return;
+      if (isVerifyingPin || enteredPin.length >= 6) return;
       if (loginError.textContent) loginError.textContent = "";
       enteredPin += digit;
       updatePinDots();
+
       if (enteredPin.length === 6) {
         const matched = coaches.find(c => String(c.pin) === enteredPin);
-        if (!matched) return triggerPinError("Invalid PIN. Please try again.");
-        if (!matched.active) return triggerPinError("Account disabled. Contact club admin.");
-        currentCoach = matched;
-        sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(matched));
-        enteredPin = "";
-        updatePinDots();
-        enterApp();
+        isVerifyingPin = true;
+        loginError.classList.remove("text-rose-400");
+        loginError.classList.add("text-orange-300");
+        loginError.textContent = "Checking PIN...";
+
+        clearTimeout(pinLoginTimeoutId);
+        pinLoginTimeoutId = setTimeout(() => {
+          isVerifyingPin = false;
+          if (!matched) return triggerPinError("Invalid PIN. Please try again.");
+          if (!matched.active) return triggerPinError("Account disabled. Contact club admin.");
+
+          loginError.classList.remove("text-orange-300");
+          loginError.classList.add("text-rose-400");
+          loginError.textContent = "";
+          currentCoach = matched;
+          sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(matched));
+          enteredPin = "";
+          updatePinDots();
+          enterApp();
+        }, 1000);
       }
     }
 
     function enterApp() {
+      appEnteredAt = Date.now();
       loginScreen.classList.add("hidden");
       appScreen.classList.remove("hidden");
       document.getElementById("headerCoachName").textContent = currentCoach.name;
@@ -1187,7 +1214,7 @@
       document.getElementById("bottomNavSettings").classList.toggle("hidden", !canManage);
       document.getElementById("adminTileBadge").textContent = isSuperAdmin() ? "Super Admin" : "Admin";
       updateBadges();
-      showView("viewDashboard");
+      showView("viewDashboard", true);
       recordActivity();
       syncFromSheets();
       if (!iconsRenderedInApp) { iconsRenderedInApp = true; requestAnimationFrame(() => lucide.createIcons()); }
@@ -1195,17 +1222,25 @@
 
     function logout() {
       clearIdleTimer();
+      clearTimeout(pinLoginTimeoutId);
+      pinLoginTimeoutId = null;
+      isVerifyingPin = false;
       try { sessionStorage.removeItem(STORAGE_KEYS.LAST_ACTIVITY); } catch {}
       currentCoach = null;
       sessionStorage.removeItem(STORAGE_KEYS.SESSION);
       appScreen.classList.add("hidden");
       loginScreen.classList.remove("hidden");
+      loginError.classList.remove("text-orange-300");
+      loginError.classList.add("text-rose-400");
       loginError.textContent = "";
       enteredPin = "";
       updatePinDots();
     }
 
-    function showView(viewId) {
+    function showView(viewId, bypassPassThroughGuard = false) {
+      if (!bypassPassThroughGuard && viewId === "viewAdmin" && Date.now() - appEnteredAt < 400) {
+        return;
+      }
       if (ADMIN_VIEWS.includes(viewId) && !isAdminOrAbove()) {
         showToast("Admin access required");
         viewId = "viewDashboard";
@@ -1302,26 +1337,49 @@
       }
     });
 
+    function renderNewsFilterBar() {
+      const bar = document.getElementById("newsFilterBar");
+      if (!bar) return;
+      const usedTags = Array.from(new Set(newsItems.map(n => (n.tag || "Update").trim()).filter(Boolean)));
+      if (!usedTags.length) { bar.innerHTML = ""; activeNewsCategory = "All"; return; }
+      const tabs = ["All", ...usedTags];
+      if (!tabs.includes(activeNewsCategory)) activeNewsCategory = "All";
+      bar.innerHTML = tabs.map(tag => {
+        const isActive = tag === activeNewsCategory;
+        return `<button type="button" onclick="setNewsCategoryFilter('${escapeHtml(tag)}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition ${isActive ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"}">${escapeHtml(tag)}</button>`;
+      }).join("");
+    }
+
+    window.setNewsCategoryFilter = tag => { activeNewsCategory = tag; renderNewsBoard(); };
+
     function renderNewsBoard() {
       updateBadges();
+      renderNewsFilterBar();
       const list = document.getElementById("newsBoardList");
-      if (!newsItems.length) {
-        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No announcements yet</p></div>`;
+      const filtered = activeNewsCategory === "All"
+        ? newsItems
+        : newsItems.filter(n => (n.tag || "Update").trim().toLowerCase() === activeNewsCategory.toLowerCase());
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No announcements in this category</p></div>`;
         return;
       }
-      list.innerHTML = newsItems.map((item, idx) => `
-        <button type="button" onclick="openNewsModal(${idx})" class="w-full text-left bg-white rounded-2xl p-4 ${item.tag === "Pinned" ? "border-l-4 border-l-orange-500" : ""} border border-slate-200 shadow-sm hover:border-orange-300 active:scale-[0.99] transition flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase">${escapeHtml(item.tag)}</span>
-              <span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
-              ${item.imageUrl ? `<span class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-slate-500"><i data-lucide="image" class="w-3 h-3"></i>Photo</span>` : ""}
+      list.innerHTML = filtered.map(item => {
+        const realIdx = newsItems.indexOf(item);
+        return `
+          <button type="button" onclick="openNewsModal(${realIdx})" class="w-full text-left bg-white rounded-2xl p-4 ${item.tag === "Pinned" ? "border-l-4 border-l-orange-500" : ""} border border-slate-200 shadow-sm hover:border-orange-300 active:scale-[0.99] transition flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase">${escapeHtml(item.tag)}</span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
+                ${item.imageUrl ? `<span class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-slate-500"><i data-lucide="image" class="w-3 h-3"></i>Photo</span>` : ""}
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(item.title)}</h4>
             </div>
-            <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(item.title)}</h4>
-          </div>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
-        </button>
-      `).join("");
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          </button>
+        `;
+      }).join("");
       lucide.createIcons();
     }
 
@@ -1599,7 +1657,14 @@
       if (!item) return;
       editingNewsId = id;
       document.getElementById("newNewsTitle").value = item.title || "";
-      document.getElementById("newNewsTag").value = item.tag || "Update";
+      const tagSelect = document.getElementById("newNewsTag");
+      if (item.tag && !Array.from(tagSelect.options).some(o => o.value === item.tag)) {
+        const opt = document.createElement("option");
+        opt.value = item.tag;
+        opt.textContent = item.tag;
+        tagSelect.appendChild(opt);
+      }
+      tagSelect.value = item.tag || "Update";
       document.getElementById("newNewsDate").value = item.date || "";
       document.getElementById("newNewsBody").value = item.body || "";
       document.getElementById("addNewsBtn").textContent = "Save News Changes";
@@ -1674,10 +1739,10 @@
       el.addEventListener("click", e => { if (touch) { touch = false; return; } handler(e); });
     }
     document.querySelectorAll(".pin-key").forEach(btn => bindFastPress(btn, () => handlePinDigit(btn.dataset.key)));
-    bindFastPress(document.getElementById("pinClearBtn"), () => { enteredPin = ""; loginError.textContent = ""; updatePinDots(); });
-    bindFastPress(document.getElementById("pinBackBtn"), () => { enteredPin = enteredPin.slice(0, -1); loginError.textContent = ""; updatePinDots(); });
+    bindFastPress(document.getElementById("pinClearBtn"), () => { if (isVerifyingPin) return; enteredPin = ""; loginError.textContent = ""; updatePinDots(); });
+    bindFastPress(document.getElementById("pinBackBtn"), () => { if (isVerifyingPin) return; enteredPin = enteredPin.slice(0, -1); loginError.textContent = ""; updatePinDots(); });
     document.addEventListener("keydown", e => {
-      if (!loginScreen.classList.contains("hidden")) {
+      if (!loginScreen.classList.contains("hidden") && !isVerifyingPin) {
         if (/^\d$/.test(e.key)) handlePinDigit(e.key);
         if (e.key === "Backspace") { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
       }
