@@ -232,7 +232,7 @@
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.9</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v1.10</p>
         </div>
 
         <!-- VIEW: DIGITAL ID SHEETS (PER COACH) -->
@@ -427,9 +427,9 @@
           <!-- MANAGE DOCUMENTS -->
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="upload-cloud" class="w-4 h-4 text-purple-600"></i> Upload Documents
+              <i data-lucide="upload-cloud" class="w-4 h-4 text-purple-600"></i> Upload &amp; Edit Documents
             </h4>
-            <p class="text-[11px] text-slate-500 leading-snug">Uploads files straight to Google Drive. Select a category from the drop-down or tap <strong>+ Category</strong> to add a new one.</p>
+            <p class="text-[11px] text-slate-500 leading-snug">Tap a document below to edit its title or category, or upload a new file to Google Drive.</p>
             <form id="uploadDocForm" class="space-y-2.5">
               <input id="newDocTitle" type="text" placeholder="Document Title (e.g. Safeguarding Policy)" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500">
 
@@ -454,7 +454,10 @@
               </div>
 
               <input id="newDocFile" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100">
-              <button type="submit" id="uploadDocBtn" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Upload Document</button>
+              <div class="flex items-center gap-2">
+                <button type="submit" id="uploadDocBtn" class="flex-1 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Upload Document</button>
+                <button type="button" id="cancelDocEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Cancel</button>
+              </div>
             </form>
             <div id="adminDocsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
@@ -464,6 +467,7 @@
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
               <i data-lucide="calendar-plus" class="w-4 h-4 text-amber-500"></i> Manage Events
             </h4>
+            <p class="text-[11px] text-slate-500 leading-snug">Tap an event below to edit its details.</p>
             <form id="addEventForm" class="space-y-2.5">
               <input id="newEventTitle" type="text" placeholder="Event Title (e.g. Summer Tournament)" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
               <div class="grid grid-cols-2 gap-2">
@@ -472,7 +476,10 @@
               </div>
               <input id="newEventLocation" type="text" placeholder="Location (e.g. Great Sankey 4G)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
               <textarea id="newEventDetails" rows="2" placeholder="Optional notes or details..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"></textarea>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Event</button>
+              <div class="flex items-center gap-2">
+                <button type="submit" id="saveEventBtn" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Event</button>
+                <button type="button" id="cancelEventEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Cancel</button>
+              </div>
             </form>
             <div id="adminEventsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
@@ -482,6 +489,7 @@
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
               <i data-lucide="megaphone" class="w-4 h-4 text-orange-500"></i> Manage News
             </h4>
+            <p class="text-[11px] text-slate-500 leading-snug">Tap an announcement below to edit it.</p>
             <form id="addNewsForm" class="space-y-2.5">
               <input id="newNewsTitle" type="text" placeholder="Announcement Title" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
               <div class="grid grid-cols-2 gap-2">
@@ -498,7 +506,10 @@
                 <label for="newNewsImage" class="block text-[11px] font-semibold text-slate-600 mb-1">Optional Photo</label>
                 <input id="newNewsImage" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100">
               </div>
-              <button type="submit" id="addNewsBtn" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Post Announcement</button>
+              <div class="flex items-center gap-2">
+                <button type="submit" id="addNewsBtn" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Post Announcement</button>
+                <button type="button" id="cancelNewsEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Cancel</button>
+              </div>
             </form>
             <div id="adminNewsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
@@ -638,6 +649,10 @@
     let iconsRenderedInApp = false;
     let idleTimerId = null;
 
+    let editingEventId = null;
+    let editingNewsId = null;
+    let editingDocId = null;
+
     const isSuperAdmin = () => Boolean(currentCoach && currentCoach.role === "Super Admin");
     const isAdminOrAbove = () => Boolean(currentCoach && (currentCoach.role === "Super Admin" || currentCoach.role === "Admin"));
 
@@ -656,6 +671,29 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function toIsoDate(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (isNaN(d.getTime())) return s;
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDisplayDate(raw) {
+      const iso = toIsoDate(raw);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return String(raw || "");
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
     }
 
     function normalizePdfUrl(rawUrl) {
@@ -737,6 +775,9 @@
           refreshIdSheetCoachOptions();
           if (currentCoach) {
             if (!document.getElementById("viewIdSheets").classList.contains("hidden")) renderIdSheetsBoard();
+            if (!document.getElementById("viewEvents").classList.contains("hidden")) renderEventsBoard();
+            if (!document.getElementById("viewNews").classList.contains("hidden")) renderNewsBoard();
+            if (!document.getElementById("viewDocs").classList.contains("hidden")) renderDocsBoard();
             if (!document.getElementById("viewAdmin").classList.contains("hidden")) {
               renderCoachList();
               renderAdminIdSheetsList();
@@ -1097,11 +1138,11 @@
         list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No upcoming events</p><p class="text-xs text-slate-500 mt-1">Admins can add events inside Manage Hub.</p></div>`;
         return;
       }
-      const sorted = [...eventsList].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      const sorted = [...eventsList].sort((a, b) => toIsoDate(a.date).localeCompare(toIsoDate(b.date)));
       list.innerHTML = sorted.map(ev => `
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${escapeHtml(ev.date)}${ev.time ? " &bull; " + escapeHtml(ev.time) : ""}</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${escapeHtml(formatDisplayDate(ev.date))}${ev.time ? " &bull; " + escapeHtml(ev.time) : ""}</span>
           </div>
           <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(ev.title)}</h4>
           ${ev.location ? `<p class="text-xs text-slate-500 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-500"></i>${escapeHtml(ev.location)}</p>` : ""}
@@ -1234,11 +1275,14 @@
       const container = document.getElementById("adminNewsList");
       container.innerHTML = newsItems.length ? newsItems.map(item => `
         <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="min-w-0">
+          <button type="button" onclick="editNewsItem('${escapeHtml(item.id)}')" class="min-w-0 text-left flex-1">
             <p class="text-[10px] font-bold uppercase text-orange-600">${escapeHtml(item.tag)} &bull; ${escapeHtml(item.date)}${item.imageUrl ? " &bull; Photo" : ""}</p>
             <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.title)}</p>
+          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editNewsItem('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200" aria-label="Edit news"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button type="button" onclick="deleteNewsItem('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" aria-label="Delete news"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
-          <button type="button" onclick="deleteNewsItem('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
         </div>
       `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No news items.</p>`;
       lucide.createIcons();
@@ -1248,8 +1292,14 @@
       const container = document.getElementById("adminEventsList");
       container.innerHTML = eventsList.length ? eventsList.map(ev => `
         <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="min-w-0"><p class="text-[10px] font-bold text-amber-700">${escapeHtml(ev.date)} ${escapeHtml(ev.time || "")}</p><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(ev.title)}</p></div>
-          <button type="button" onclick="deleteEventItem('${escapeHtml(ev.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <button type="button" onclick="editEventItem('${escapeHtml(ev.id)}')" class="min-w-0 text-left flex-1">
+            <p class="text-[10px] font-bold text-amber-700">${escapeHtml(formatDisplayDate(ev.date))} ${escapeHtml(ev.time || "")}</p>
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(ev.title)}</p>
+          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editEventItem('${escapeHtml(ev.id)}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200" aria-label="Edit event"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button type="button" onclick="deleteEventItem('${escapeHtml(ev.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" aria-label="Delete event"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
         </div>
       `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No events added.</p>`;
       lucide.createIcons();
@@ -1260,12 +1310,84 @@
       const container = document.getElementById("adminDocsList");
       container.innerHTML = docsList.length ? docsList.map(d => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="min-w-0"><p class="text-[10px] font-bold text-purple-700">${escapeHtml(d.category || "Document")}</p><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(d.title)}</p></div>
-          <button type="button" onclick="deleteDocItem('${escapeHtml(d.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <button type="button" onclick="editDocItem('${escapeHtml(d.id)}')" class="min-w-0 text-left flex-1">
+            <p class="text-[10px] font-bold text-purple-700">${escapeHtml(d.category || "Document")}</p>
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(d.title)}</p>
+          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editDocItem('${escapeHtml(d.id)}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200" aria-label="Edit document"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button type="button" onclick="deleteDocItem('${escapeHtml(d.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" aria-label="Delete document"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
         </div>
       `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No documents uploaded.</p>`;
       lucide.createIcons();
     }
+
+    function resetEventForm() {
+      editingEventId = null;
+      document.getElementById("addEventForm").reset();
+      document.getElementById("saveEventBtn").textContent = "Add Event";
+      document.getElementById("cancelEventEditBtn").classList.add("hidden");
+    }
+
+    function resetNewsForm() {
+      editingNewsId = null;
+      document.getElementById("addNewsForm").reset();
+      document.getElementById("addNewsBtn").textContent = "Post Announcement";
+      document.getElementById("cancelNewsEditBtn").classList.add("hidden");
+    }
+
+    function resetDocForm() {
+      editingDocId = null;
+      document.getElementById("uploadDocForm").reset();
+      document.getElementById("newDocFile").required = true;
+      document.getElementById("uploadDocBtn").textContent = "Upload Document";
+      document.getElementById("cancelDocEditBtn").classList.add("hidden");
+      refreshDocCategoryOptions();
+    }
+
+    window.editEventItem = id => {
+      const ev = eventsList.find(x => x.id === id);
+      if (!ev) return;
+      editingEventId = id;
+      document.getElementById("newEventTitle").value = ev.title || "";
+      document.getElementById("newEventDate").value = toIsoDate(ev.date);
+      document.getElementById("newEventTime").value = ev.time || "";
+      document.getElementById("newEventLocation").value = ev.location || "";
+      document.getElementById("newEventDetails").value = ev.details || "";
+      document.getElementById("saveEventBtn").textContent = "Save Event Changes";
+      document.getElementById("cancelEventEditBtn").classList.remove("hidden");
+      document.getElementById("addEventForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.editNewsItem = id => {
+      const item = newsItems.find(x => x.id === id);
+      if (!item) return;
+      editingNewsId = id;
+      document.getElementById("newNewsTitle").value = item.title || "";
+      document.getElementById("newNewsTag").value = item.tag || "Update";
+      document.getElementById("newNewsDate").value = item.date || "";
+      document.getElementById("newNewsBody").value = item.body || "";
+      document.getElementById("addNewsBtn").textContent = "Save News Changes";
+      document.getElementById("cancelNewsEditBtn").classList.remove("hidden");
+      document.getElementById("addNewsForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.editDocItem = id => {
+      const d = docsList.find(x => x.id === id);
+      if (!d) return;
+      editingDocId = id;
+      document.getElementById("newDocTitle").value = d.title || "";
+      refreshDocCategoryOptions(d.category || "General");
+      document.getElementById("newDocFile").required = false;
+      document.getElementById("uploadDocBtn").textContent = "Save Document Changes";
+      document.getElementById("cancelDocEditBtn").classList.remove("hidden");
+      document.getElementById("uploadDocForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    document.getElementById("cancelEventEditBtn").addEventListener("click", resetEventForm);
+    document.getElementById("cancelNewsEditBtn").addEventListener("click", resetNewsForm);
+    document.getElementById("cancelDocEditBtn").addEventListener("click", resetDocForm);
 
     window.toggleCoachRole = id => {
       const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return;
@@ -1295,9 +1417,16 @@
       idSheetsList = idSheetsList.filter(x => x.id !== id);
       saveIdSheets(); renderAdminIdSheetsList(); updateBadges(); showToast("Squad PDF removed");
     };
-    window.deleteNewsItem = id => { newsItems = newsItems.filter(i => i.id !== id); saveNews(); renderNewsBoard(); renderAdminNewsList(); showToast("Announcement deleted"); };
-    window.deleteEventItem = id => { eventsList = eventsList.filter(i => i.id !== id); saveEvents(); renderEventsBoard(); renderAdminEventsList(); showToast("Event deleted"); };
+    window.deleteNewsItem = id => {
+      if (editingNewsId === id) resetNewsForm();
+      newsItems = newsItems.filter(i => i.id !== id); saveNews(); renderNewsBoard(); renderAdminNewsList(); showToast("Announcement deleted");
+    };
+    window.deleteEventItem = id => {
+      if (editingEventId === id) resetEventForm();
+      eventsList = eventsList.filter(i => i.id !== id); saveEvents(); renderEventsBoard(); renderAdminEventsList(); showToast("Event deleted");
+    };
     window.deleteDocItem = id => {
+      if (editingDocId === id) resetDocForm();
       docsList = docsList.filter(d => d.id !== id);
       persistLocalCache();
       apiPost({ action: "deleteDocument", id }).catch(() => {});
@@ -1443,49 +1572,87 @@
       const imageFile = document.getElementById("newNewsImage").files?.[0];
 
       const btn = document.getElementById("addNewsBtn");
-      btn.disabled = true; btn.textContent = imageFile ? "Uploading photo..." : "Posting...";
+      btn.disabled = true; btn.textContent = imageFile ? "Uploading photo..." : "Saving...";
 
-      let imageUrl = "";
       try {
+        let imageUrl = "";
+        if (editingNewsId) {
+          const existing = newsItems.find(x => x.id === editingNewsId);
+          imageUrl = existing ? (existing.imageUrl || "") : "";
+        }
         if (imageFile && APP_CONFIG.apiUrl) {
           const base64 = await readFileAsBase64(imageFile);
           const up = await apiPost({ action: "uploadNewsImage", fileName: imageFile.name, mimeType: imageFile.type || "image/jpeg", base64 });
           if (up && up.ok && up.imageUrl) imageUrl = up.imageUrl;
-          else showToast("Photo upload failed — posted without photo");
+          else showToast("Photo upload failed — saved without new photo");
         }
-        newsItems.unshift({ id: "n_" + Date.now(), tag, date, title, body, imageUrl });
-        saveNews(); renderNewsBoard(); renderAdminNewsList(); e.target.reset(); showToast("Announcement posted!");
-      } catch { showToast("Error posting announcement"); }
-      finally { btn.disabled = false; btn.textContent = "Post Announcement"; }
+        if (editingNewsId) {
+          const idx = newsItems.findIndex(x => x.id === editingNewsId);
+          if (idx !== -1) newsItems[idx] = { ...newsItems[idx], tag, date, title, body, imageUrl };
+          showToast("Announcement updated!");
+        } else {
+          newsItems.unshift({ id: "n_" + Date.now(), tag, date, title, body, imageUrl });
+          showToast("Announcement posted!");
+        }
+        saveNews(); renderNewsBoard(); renderAdminNewsList(); resetNewsForm();
+      } catch { showToast("Error saving announcement"); }
+      finally { btn.disabled = false; btn.textContent = editingNewsId ? "Save News Changes" : "Post Announcement"; }
     });
 
     document.getElementById("addEventForm").addEventListener("submit", e => {
       e.preventDefault();
-      eventsList.push({
-        id: "e_" + Date.now(),
+      const payload = {
         title: document.getElementById("newEventTitle").value.trim(),
         date: document.getElementById("newEventDate").value,
         time: document.getElementById("newEventTime").value,
         location: document.getElementById("newEventLocation").value.trim(),
         details: document.getElementById("newEventDetails").value.trim()
-      });
-      saveEvents(); renderEventsBoard(); renderAdminEventsList(); e.target.reset(); showToast("Event added!");
+      };
+      if (editingEventId) {
+        const idx = eventsList.findIndex(x => x.id === editingEventId);
+        if (idx !== -1) eventsList[idx] = { ...eventsList[idx], ...payload };
+        showToast("Event updated!");
+      } else {
+        eventsList.push({ id: "e_" + Date.now(), ...payload });
+        showToast("Event added!");
+      }
+      saveEvents(); renderEventsBoard(); renderAdminEventsList(); resetEventForm();
     });
 
     document.getElementById("uploadDocForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (!APP_CONFIG.apiUrl) return showToast("Paste your Google Apps Script URL first");
-      const file = document.getElementById("newDocFile").files[0];
-      if (!file) return;
+      const title = document.getElementById("newDocTitle").value.trim();
       const category = document.getElementById("newDocCategory").value.trim() || "General";
+      const file = document.getElementById("newDocFile").files[0];
       const btn = document.getElementById("uploadDocBtn");
+
+      if (editingDocId && !file) {
+        btn.disabled = true; btn.textContent = "Saving...";
+        try {
+          const idx = docsList.findIndex(x => x.id === editingDocId);
+          if (idx !== -1) docsList[idx] = { ...docsList[idx], title, category };
+          persistLocalCache();
+          await apiPost({ action: "updateDocument", id: editingDocId, title, category });
+          renderDocsBoard(); renderAdminDocsList(); resetDocForm(); refreshDocCategoryOptions(category);
+          showToast("Document updated!");
+        } catch { showToast("Update failed"); }
+        finally { btn.disabled = false; btn.textContent = "Upload Document"; }
+        return;
+      }
+
+      if (!file) return;
       btn.disabled = true; btn.textContent = "Uploading...";
       try {
         const base64 = await readFileAsBase64(file);
-        const res = await apiPost({ action: "uploadDocument", title: document.getElementById("newDocTitle").value.trim(), category, fileName: file.name, mimeType: file.type || "application/pdf", base64 });
+        const res = await apiPost({ action: "uploadDocument", title, category, fileName: file.name, mimeType: file.type || "application/pdf", base64 });
         if (res && res.ok && res.document) {
+          if (editingDocId) {
+            docsList = docsList.filter(d => d.id !== editingDocId);
+            apiPost({ action: "deleteDocument", id: editingDocId }).catch(() => {});
+          }
           docsList.unshift(res.document); persistLocalCache(); renderDocsBoard(); renderAdminDocsList();
-          e.target.reset(); refreshDocCategoryOptions(category); showToast("Document uploaded!");
+          resetDocForm(); refreshDocCategoryOptions(category); showToast("Document uploaded!");
         } else showToast("Upload failed");
       } catch { showToast("Upload failed"); }
       finally { btn.disabled = false; btn.textContent = "Upload Document"; }
