@@ -231,7 +231,7 @@
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v2.1</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v2.2</p>
         </div>
 
         <!-- VIEW: DIGITAL ID SHEETS (PER COACH) -->
@@ -493,6 +493,13 @@
             <div class="flex items-center justify-between px-1">
               <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wider">Registered Coaches</h4>
               <span class="text-[10px] text-slate-400">Super Admin hidden from admins</span>
+            </div>
+            <div class="relative">
+              <input id="coachSearchInput" type="search" placeholder="Search name, team, role or PIN..." class="w-full pl-9 pr-8 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+              <button type="button" id="clearCoachSearchBtn" class="hidden p-1 rounded-lg text-slate-400 hover:text-slate-700 absolute right-2 top-1/2 -translate-y-1/2" aria-label="Clear coach search">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
             </div>
             <div id="coachListContainer" class="space-y-2.5"></div>
           </div>
@@ -1174,9 +1181,7 @@
       if (enteredPin.length === 6) {
         const matched = coaches.find(c => String(c.pin) === enteredPin);
         isVerifyingPin = true;
-        loginError.classList.remove("text-rose-400");
-        loginError.classList.add("text-orange-300");
-        loginError.textContent = "Checking PIN...";
+        loginError.textContent = "";
 
         clearTimeout(pinLoginTimeoutId);
         pinLoginTimeoutId = setTimeout(() => {
@@ -1192,7 +1197,7 @@
           enteredPin = "";
           updatePinDots();
           enterApp();
-        }, 1000);
+        }, 500);
       }
     }
 
@@ -1502,7 +1507,22 @@
 
     function renderCoachList() {
       const container = document.getElementById("coachListContainer");
-      const visibleCoaches = isSuperAdmin() ? coaches : coaches.filter(c => c.role !== "Super Admin");
+      const searchInput = document.getElementById("coachSearchInput");
+      const clearBtn = document.getElementById("clearCoachSearchBtn");
+      const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle("hidden", !query);
+
+      const visibleCoaches = (isSuperAdmin() ? coaches : coaches.filter(c => c.role !== "Super Admin"))
+        .filter(c => {
+          if (!query) return true;
+          return [c.name, c.team, c.role, c.pin]
+            .some(val => String(val || "").toLowerCase().includes(query));
+        });
+
+      if (!visibleCoaches.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-5 border border-slate-200 text-center text-xs text-slate-500">${query ? `No coaches matching "${escapeHtml(searchInput.value.trim())}"` : "No coaches registered."}</div>`;
+        return;
+      }
 
       container.innerHTML = visibleCoaches.map(c => {
         const isCurrentUser = currentCoach && currentCoach.id === c.id;
@@ -1764,6 +1784,15 @@
     document.querySelectorAll("[data-back-home]").forEach(btn => btn.addEventListener("click", () => showView("viewDashboard")));
     document.querySelectorAll("[data-back-admin]").forEach(btn => btn.addEventListener("click", () => showView("viewAdmin")));
     document.getElementById("logoutBtn").addEventListener("click", logout);
+
+    const coachSearchInput = document.getElementById("coachSearchInput");
+    const clearCoachSearchBtn = document.getElementById("clearCoachSearchBtn");
+    coachSearchInput.addEventListener("input", renderCoachList);
+    clearCoachSearchBtn.addEventListener("click", () => {
+      coachSearchInput.value = "";
+      renderCoachList();
+      coachSearchInput.focus();
+    });
 
     document.getElementById("toggleNewCategoryBtn").addEventListener("click", () => {
       const panel = document.getElementById("newCategoryPanel");
