@@ -410,14 +410,14 @@
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
               <i data-lucide="id-card" class="w-4 h-4 text-indigo-600"></i> Assign Digital ID Sheets (Squad PDF)
             </h4>
-            <p class="text-[11px] text-slate-500 leading-snug">Assign a Squad List PDF to one specific coach. Upload a PDF or paste a hosted PDF path (e.g. <code class="text-slate-700">docs/u16-rangers.pdf</code>).</p>
+            <p class="text-[11px] text-slate-500 leading-snug">Assign a Squad List PDF to one specific coach. Upload a PDF (via Apps Script) or paste a shared PDF URL.</p>
             <form id="addIdSheetForm" class="space-y-2.5">
               <select id="idSheetCoachSelect" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
               <div class="grid grid-cols-2 gap-2">
                 <input id="idSheetTeam" type="text" placeholder="Team (e.g. Matthiola U16 Rangers)" required class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 <input id="idSheetLabel" type="text" value="Squad List" placeholder="Button Label" required class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
               </div>
-              <input id="idSheetPdfUrl" type="text" placeholder="PDF URL / path (e.g. docs/u16-rangers.pdf)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <input id="idSheetPdfUrl" type="text" placeholder="Hosted PDF URL (e.g. Drive link or https://...)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <input id="idSheetPdfFile" type="file" accept="application/pdf,.pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
               <button type="submit" id="saveIdSheetBtn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Assign Squad PDF</button>
             </form>
@@ -630,8 +630,8 @@
         team: "Matthiola U16 Rangers",
         label: "Squad List",
         fileName: "u16 rangers.pdf",
-        url: "docs/u16-rangers.pdf",
-        exportedMeta: "16 players • Exported 18 Dec 2026"
+        url: "",
+        exportedMeta: "Upload PDF to share across devices"
       }
     ];
 
@@ -668,13 +668,33 @@
         .replace(/'/g, "&#39;");
     }
 
+    function normalizePdfUrl(rawUrl) {
+      const clean = String(rawUrl || "").trim();
+      if (!clean || clean.startsWith("data:") || clean.startsWith("blob:")) return "";
+
+      const driveMatch =
+        clean.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i) ||
+        clean.match(/[?&]id=([^&#]+)/i);
+      if (clean.includes("drive.google.com") && driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+
+      if (/^https?:\/\//i.test(clean)) return clean;
+
+      try {
+        return new URL(encodeURI(clean), window.location.href).toString();
+      } catch {
+        return "";
+      }
+    }
+
     let toastTimeout;
     function showToast(message) {
       const toast = document.getElementById("toastBanner");
       document.getElementById("toastText").textContent = message;
       toast.classList.remove("opacity-0", "translate-y-3");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.add("opacity-0", "translate-y-3"), 2600);
+      toastTimeout = setTimeout(() => toast.classList.add("opacity-0", "translate-y-3"), 2800);
     }
 
     function clearIdleTimer() {
@@ -708,18 +728,33 @@
     async function syncFromSheets() {
       if (!APP_CONFIG.apiUrl) return;
       try {
-        const res = await fetch(`${APP_CONFIG.apiUrl}?action=load`);
+        const res = await fetch(`${APP_CONFIG.apiUrl}?action=load&_=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
         if (data && data.ok) {
           if (Array.isArray(data.coaches) && data.coaches.length) coaches = data.coaches;
           if (Array.isArray(data.news)) newsItems = data.news;
           if (Array.isArray(data.events)) eventsList = data.events;
           if (Array.isArray(data.documents)) docsList = data.documents;
-          if (Array.isArray(data.idSheets) && data.idSheets.length) idSheetsList = data.idSheets;
+          if (Array.isArray(data.idSheets)) {
+            idSheetsList = data.idSheets
+              .map(s => ({ ...s, url: normalizePdfUrl(s.url) || String(s.url || "").trim() }))
+              .filter(s => s.coachId && s.team);
+          }
           if (data.urls) appUrls = { ...APP_CONFIG, ...data.urls };
           persistLocalCache();
           updateBadges();
           refreshDocCategoryOptions();
+          refreshIdSheetCoachOptions();
+          if (currentCoach) {
+            if (!document.getElementById("viewIdSheets").classList.contains("hidden")) renderIdSheetsBoard();
+            if (!document.getElementById("viewAdmin").classList.contains("hidden")) {
+              renderCoachList();
+              renderAdminIdSheetsList();
+              renderAdminNewsList();
+              renderAdminEventsList();
+              renderAdminDocsList();
+            }
+          }
         }
       } catch {}
     }
@@ -730,7 +765,8 @@
         localStorage.setItem(STORAGE_KEYS.NEWS, JSON.stringify(newsItems));
         localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(eventsList));
         localStorage.setItem(STORAGE_KEYS.DOCS, JSON.stringify(docsList));
-        localStorage.setItem(STORAGE_KEYS.ID_SHEETS, JSON.stringify(idSheetsList));
+        const shareableSheets = idSheetsList.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"));
+        localStorage.setItem(STORAGE_KEYS.ID_SHEETS, JSON.stringify(shareableSheets));
         localStorage.setItem(STORAGE_KEYS.DOC_CATEGORIES, JSON.stringify(customDocCategories));
         localStorage.setItem(STORAGE_KEYS.URLS, JSON.stringify(appUrls));
       } catch {}
@@ -742,7 +778,10 @@
         newsItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.NEWS)) || [...DEFAULT_NEWS];
         eventsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.EVENTS)) || [];
         docsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOCS)) || [];
-        idSheetsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.ID_SHEETS)) || [...DEFAULT_ID_SHEETS];
+        const cachedSheets = JSON.parse(localStorage.getItem(STORAGE_KEYS.ID_SHEETS));
+        idSheetsList = Array.isArray(cachedSheets)
+          ? cachedSheets.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"))
+          : [...DEFAULT_ID_SHEETS];
         customDocCategories = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOC_CATEGORIES)) || [];
         appUrls = { ...APP_CONFIG, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.URLS)) || {}) };
 
@@ -832,7 +871,8 @@
     }
     function saveIdSheets() {
       persistLocalCache();
-      apiPost({ action: "saveIdSheets", idSheets: idSheetsList }).catch(() => showToast("Sync error saving ID sheets"));
+      const shareableSheets = idSheetsList.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"));
+      apiPost({ action: "saveIdSheets", idSheets: shareableSheets }).catch(() => showToast("Sync error saving ID sheets"));
     }
     function saveNews() {
       persistLocalCache();
@@ -960,9 +1000,9 @@
     function renderIdSheetsBoard() {
       updateBadges();
       const list = document.getElementById("idSheetsList");
-      const mine = getMyIdSheets();
+      const mine = getMyIdSheets().filter(s => Boolean(normalizePdfUrl(s.url)));
       if (!mine.length) {
-        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No Digital ID Sheets assigned</p><p class="text-xs text-slate-500 mt-1">Ask an Admin to assign your team's Squad List PDF.</p></div>`;
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No shared Squad List PDF assigned</p><p class="text-xs text-slate-500 mt-1">Upload a PDF via Manage Hub so it is hosted on Google Drive/web for your phone.</p></div>`;
         return;
       }
       list.innerHTML = mine.map(sheet => `
@@ -987,14 +1027,14 @@
     window.openIdSheetPdf = id => {
       const sheet = idSheetsList.find(s => s.id === id && currentCoach && s.coachId === currentCoach.id);
       if (!sheet) return showToast("Access denied for this squad sheet");
-      const url = sheet.url || sheet.dataUrl || "";
-      if (!url) return showToast("No PDF file attached");
+      const url = normalizePdfUrl(sheet.url);
+      if (!url) return showToast("PDF is not hosted for mobile access — re-upload in Manage Hub");
       document.getElementById("pdfModalTitle").textContent = `${sheet.team} — ${sheet.label || "Squad List"}`;
       document.getElementById("pdfModalMeta").textContent = sheet.fileName || "PDF Document";
       document.getElementById("pdfModalFrame").src = url;
       const ext = document.getElementById("pdfModalExternal");
       ext.href = url;
-      ext.classList.toggle("hidden", url.startsWith("data:"));
+      ext.classList.remove("hidden");
       document.getElementById("pdfViewerModal").classList.remove("hidden");
       lucide.createIcons();
     };
@@ -1142,10 +1182,7 @@
 
     function renderCoachList() {
       const container = document.getElementById("coachListContainer");
-      // Hide Super Admin from regular Admins so they cannot see, alter, or remove you
-      const visibleCoaches = isSuperAdmin()
-        ? coaches
-        : coaches.filter(c => c.role !== "Super Admin");
+      const visibleCoaches = isSuperAdmin() ? coaches : coaches.filter(c => c.role !== "Super Admin");
 
       container.innerHTML = visibleCoaches.map(c => {
         const isCurrentUser = currentCoach && currentCoach.id === c.id;
@@ -1186,13 +1223,15 @@
 
       container.innerHTML = visibleSheets.length ? visibleSheets.map(s => {
         const owner = coaches.find(c => c.id === s.coachId);
+        const isHosted = Boolean(normalizePdfUrl(s.url));
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="min-w-0">
               <p class="text-[10px] font-bold text-indigo-700">${escapeHtml(owner ? owner.name : s.coachId)} &bull; ${escapeHtml(s.label || "Squad List")}</p>
               <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(s.team)}</p>
+              <p class="text-[10px] truncate ${isHosted ? "text-emerald-700" : "text-rose-600"}">${isHosted ? escapeHtml(s.url) : "Missing hosted URL (404 on phone)"}</p>
             </div>
-            <button type="button" onclick="deleteIdSheet('${escapeHtml(s.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            <button type="button" onclick="deleteIdSheet('${escapeHtml(s.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
         `;
       }).join("") : `<p class="text-xs text-slate-400 text-center py-2">No squad ID sheets assigned.</p>`;
@@ -1297,7 +1336,7 @@
       if (document.hidden) { try { sessionStorage.setItem(STORAGE_KEYS.LAST_ACTIVITY, String(Date.now())); } catch {} return; }
       const lastActivity = Number(sessionStorage.getItem(STORAGE_KEYS.LAST_ACTIVITY) || 0);
       if (lastActivity && Date.now() - lastActivity >= IDLE_TIMEOUT_MS) handleIdleLogout();
-      else recordActivity();
+      else { recordActivity(); syncFromSheets(); }
     });
 
     document.querySelectorAll("[data-open-view]").forEach(btn => btn.addEventListener("click", () => showView(btn.dataset.openView)));
@@ -1336,44 +1375,48 @@
       });
     }
 
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
     document.getElementById("addIdSheetForm").addEventListener("submit", async e => {
       e.preventDefault();
       const coachId = document.getElementById("idSheetCoachSelect").value;
       const team = document.getElementById("idSheetTeam").value.trim();
       const label = document.getElementById("idSheetLabel").value.trim() || "Squad List";
-      let url = document.getElementById("idSheetPdfUrl").value.trim();
+      let rawUrl = document.getElementById("idSheetPdfUrl").value.trim();
       const file = document.getElementById("idSheetPdfFile").files[0];
 
       if (!coachId || !team) return showToast("Select a coach and team");
-      if (!file && !url) return showToast("Upload a PDF or enter a PDF URL");
+      if (!file && !rawUrl) return showToast("Upload a PDF or enter a hosted PDF URL");
 
       const btn = document.getElementById("saveIdSheetBtn");
-      btn.disabled = true; btn.textContent = "Saving...";
+      btn.disabled = true; btn.textContent = "Uploading...";
       try {
-        let fileName = url.split("/").pop() || "squad-list.pdf";
+        let fileName = rawUrl.split("/").pop() || "squad-list.pdf";
         if (file) {
           fileName = file.name;
-          if (APP_CONFIG.apiUrl) {
-            const base64 = await readFileAsBase64(file);
-            const up = await apiPost({ action: "uploadIdSheet", coachId, team, fileName: file.name, mimeType: "application/pdf", base64 });
-            if (up && up.ok && up.url) url = up.url;
+          if (!APP_CONFIG.apiUrl) {
+            showToast("Apps Script URL missing — cannot share PDF with phone");
+            return;
           }
-          if (!url) {
-            if (file.size > 4 * 1024 * 1024) {
-              showToast("PDF too large for offline storage; host it and paste URL");
-              return;
-            }
-            url = await readFileAsDataUrl(file);
+          const base64 = await readFileAsBase64(file);
+          const up = await apiPost({
+            action: "uploadIdSheet",
+            coachId,
+            team,
+            fileName: file.name,
+            mimeType: "application/pdf",
+            base64
+          });
+          const uploadedUrl = (up && (up.url || up.fileUrl || up.previewUrl)) || "";
+          if (!up || !up.ok || !uploadedUrl) {
+            showToast("PDF upload failed — check Apps Script uploadIdSheet");
+            return;
           }
+          rawUrl = uploadedUrl;
+        }
+
+        const shareableUrl = normalizePdfUrl(rawUrl);
+        if (!shareableUrl) {
+          showToast("Enter a valid hosted PDF URL (not a local file)");
+          return;
         }
 
         idSheetsList = idSheetsList.filter(s => !(s.coachId === coachId && s.team.toLowerCase() === team.toLowerCase()));
@@ -1383,7 +1426,7 @@
           team,
           label,
           fileName,
-          url,
+          url: shareableUrl,
           exportedMeta: `Assigned ${new Date().toLocaleDateString("en-GB")}`
         });
         saveIdSheets();
@@ -1391,7 +1434,7 @@
         updateBadges();
         e.target.reset();
         document.getElementById("idSheetLabel").value = "Squad List";
-        showToast("Squad List PDF assigned!");
+        showToast("Squad List PDF assigned & synced!");
       } catch {
         showToast("Failed to assign Squad PDF");
       } finally {
