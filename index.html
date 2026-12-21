@@ -204,7 +204,7 @@
               </div>
             </button>
 
-            <!-- NEW: VENUES TILE -->
+            <!-- VENUES TILE -->
             <button type="button" data-open-view="viewVenues" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
               <div class="flex items-start justify-between">
                 <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white transition">
@@ -214,7 +214,7 @@
               </div>
               <div class="mt-3">
                 <h4 class="font-bold text-slate-900 text-sm">Venues</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">Pitch maps &amp; PDFs</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Pitch maps &amp; PNGs</p>
               </div>
             </button>
 
@@ -267,7 +267,7 @@
             </button>
             <div>
               <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Venues</h3>
-              <p class="text-xs text-slate-500">Tap any venue to view PDF map &amp; directions</p>
+              <p class="text-xs text-slate-500">Tap any venue to view PNG map &amp; directions</p>
             </div>
           </div>
           <div id="venuesBoardList" class="space-y-2.5"></div>
@@ -458,7 +458,7 @@
               </div>
             </button>
 
-            <!-- NEW: ADMIN VENUES TILE -->
+            <!-- ADMIN VENUES TILE -->
             <button type="button" data-open-view="viewAdminVenues" class="col-span-2 group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-300 active:scale-[0.98] transition text-left flex items-center justify-between">
               <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white transition">
@@ -466,7 +466,7 @@
                 </div>
                 <div>
                   <h4 class="font-bold text-slate-900 text-sm">Venues</h4>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Upload &amp; edit venue PDF maps</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Upload &amp; edit venue PNG maps</p>
                 </div>
               </div>
               <span id="adminCountVenues" class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 text-[10px] font-bold">0</span>
@@ -586,20 +586,20 @@
             </button>
             <div>
               <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Venues</h3>
-              <p class="text-xs text-slate-500">Upload venue PDF maps or tap any venue to edit</p>
+              <p class="text-xs text-slate-500">Upload venue PNG maps or tap any venue to edit</p>
             </div>
           </div>
 
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-4 h-4 text-teal-600"></i> Add / Edit Venue PDF
+              <i data-lucide="map-pin" class="w-4 h-4 text-teal-600"></i> Add / Edit Venue PNG
             </h4>
-            <p class="text-[11px] text-slate-500 leading-snug">Upload a PDF map directly to Google Drive, or paste a hosted Google Drive <code>/preview</code> PDF URL.</p>
+            <p class="text-[11px] text-slate-500 leading-snug">Upload a PNG map directly to Google Drive, or paste a hosted PNG / Google Drive <code>/preview</code> URL.</p>
             <form id="addVenueForm" class="space-y-2.5">
               <input id="newVenueTitle" type="text" placeholder="Venue Name (e.g. The Oaks)" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
               <input id="newVenueLocation" type="text" placeholder="Location / Postcode (optional)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <input id="newVenuePdfUrl" type="text" placeholder="Hosted PDF URL (optional if uploading file)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <input id="newVenuePdfFile" type="file" accept="application/pdf,.pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
+              <input id="newVenuePdfUrl" type="text" placeholder="Hosted PNG URL (optional if uploading file)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <input id="newVenuePdfFile" type="file" accept="image/png,.png,image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
               <div class="flex items-center gap-2">
                 <button type="submit" id="saveVenueBtn" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Venue</button>
                 <button type="button" id="cancelVenueEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Cancel</button>
@@ -728,7 +728,7 @@
               <textarea id="newNewsBody" rows="2" placeholder="Write announcement details..." required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"></textarea>
               <div>
                 <label for="newNewsImage" class="block text-[11px] font-semibold text-slate-600 mb-1">Optional Photo</label>
-                <input id="newNewsImage" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs font-bold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100">
+                <input id="newNewsImage" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100">
               </div>
               <div class="flex items-center gap-2">
                 <button type="submit" id="addNewsBtn" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Post Announcement</button>
@@ -810,7 +810,7 @@
       </div>
     </div>
 
-    <!-- FULL PDF SQUAD LIST, VENUE & DOCUMENT MODAL -->
+    <!-- FULL SQUAD LIST, VENUE MAP & DOCUMENT MODAL -->
     <div id="pdfViewerModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-3 sm:p-6">
       <div class="bg-white rounded-3xl w-full max-w-4xl h-[90dvh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
         <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
@@ -819,13 +819,16 @@
             <p id="pdfModalMeta" class="text-[11px] text-slate-400 truncate"></p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <a id="pdfModalExternal" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold">Open PDF</a>
-            <button type="button" id="closePdfModalBtn" class="p-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700" aria-label="Close PDF viewer">
+            <a id="pdfModalExternal" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold">Open File</a>
+            <button type="button" id="closePdfModalBtn" class="p-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700" aria-label="Close viewer">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
-        <iframe id="pdfModalFrame" src="" class="flex-1 w-full border-0 bg-slate-100" title="Document PDF Viewer"></iframe>
+        <div class="flex-1 w-full overflow-auto bg-slate-100 flex items-center justify-center p-3">
+          <img id="venueImageFrame" src="" alt="" class="hidden max-w-full max-h-full object-contain rounded-2xl shadow-sm bg-white">
+          <iframe id="pdfModalFrame" src="" class="hidden w-full h-full border-0 bg-slate-100" title="Document Viewer"></iframe>
+        </div>
       </div>
     </div>
 
@@ -857,7 +860,6 @@
       LAST_ACTIVITY: "matthiola_last_activity_v1"
     };
 
-    // Changed from 1 minute to 3 minutes
     const IDLE_TIMEOUT_MS = 3 * 60 * 1000;
 
     const DEFAULT_COACHES = [
@@ -992,7 +994,7 @@
       lucide.createIcons();
     }
 
-    function normalizePdfUrl(rawUrl) {
+    function normalizeMediaUrl(rawUrl) {
       const clean = String(rawUrl || "").trim();
       if (!clean || clean.startsWith("data:") || clean.startsWith("blob:")) return "";
 
@@ -1010,6 +1012,27 @@
       } catch {
         return "";
       }
+    }
+
+    const normalizePdfUrl = normalizeMediaUrl;
+
+    function isImageVenue(venueOrUrl) {
+      const raw = typeof venueOrUrl === "string"
+        ? venueOrUrl
+        : `${venueOrUrl?.fileName || ""} ${venueOrUrl?.url || ""}`;
+      if (/\.(png|jpe?g|webp|gif)(\?|#|$)/i.test(raw)) return true;
+      if (typeof venueOrUrl === "object" && /^image\//i.test(venueOrUrl?.mimeType || "")) return true;
+      return false;
+    }
+
+    function closeMediaModal() {
+      document.getElementById("pdfViewerModal").classList.add("hidden");
+      const frame = document.getElementById("pdfModalFrame");
+      const img = document.getElementById("venueImageFrame");
+      frame.removeAttribute("src");
+      frame.classList.add("hidden");
+      img.removeAttribute("src");
+      img.classList.add("hidden");
     }
 
     let toastTimeout;
@@ -1061,12 +1084,12 @@
           if (Array.isArray(data.documents)) docsList = data.documents;
           if (Array.isArray(data.venues)) {
             venuesList = data.venues
-              .map(v => ({ ...v, url: normalizePdfUrl(v.url) || String(v.url || "").trim() }))
+              .map(v => ({ ...v, url: normalizeMediaUrl(v.url) || String(v.url || "").trim() }))
               .filter(v => v.title);
           }
           if (Array.isArray(data.idSheets)) {
             idSheetsList = data.idSheets
-              .map(s => ({ ...s, url: normalizePdfUrl(s.url) || String(s.url || "").trim() }))
+              .map(s => ({ ...s, url: normalizeMediaUrl(s.url) || String(s.url || "").trim() }))
               .filter(s => s.coachId && s.team);
           }
           if (data.urls) appUrls = { ...APP_CONFIG, ...data.urls };
@@ -1397,7 +1420,7 @@
     function renderIdSheetsBoard() {
       updateBadges();
       const list = document.getElementById("idSheetsList");
-      const mine = getMyIdSheets().filter(s => Boolean(normalizePdfUrl(s.url)));
+      const mine = getMyIdSheets().filter(s => Boolean(normalizeMediaUrl(s.url)));
       if (!mine.length) {
         list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No shared Squad List PDF assigned</p><p class="text-xs text-slate-500 mt-1">Upload a PDF via Manage Hub so it is saved to Google Drive for your phone.</p></div>`;
         return;
@@ -1424,9 +1447,9 @@
     function renderVenuesBoard() {
       updateBadges();
       const list = document.getElementById("venuesBoardList");
-      const validVenues = venuesList.filter(v => Boolean(normalizePdfUrl(v.url)));
+      const validVenues = venuesList.filter(v => Boolean(normalizeMediaUrl(v.url)));
       if (!validVenues.length) {
-        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No venue PDFs added yet</p><p class="text-xs text-slate-500 mt-1">Admins can upload venue PDF maps inside Manage Hub &rarr; Venues.</p></div>`;
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No venue PNGs added yet</p><p class="text-xs text-slate-500 mt-1">Admins can upload venue PNG maps inside Manage Hub &rarr; Venues.</p></div>`;
         return;
       }
       list.innerHTML = validVenues.map(v => `
@@ -1437,7 +1460,7 @@
             </div>
             <div class="min-w-0">
               <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(v.title)}</h4>
-              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PDF")}</p>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PNG")}</p>
             </div>
           </div>
           <button type="button" onclick="openVenueViewer('${escapeHtml(v.id)}')" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0 transition">Open</button>
@@ -1449,13 +1472,19 @@
     window.openIdSheetPdf = id => {
       const sheet = idSheetsList.find(s => s.id === id && currentCoach && s.coachId === currentCoach.id);
       if (!sheet) return showToast("Access denied for this squad sheet");
-      const url = normalizePdfUrl(sheet.url);
+      const url = normalizeMediaUrl(sheet.url);
       if (!url) return showToast("PDF is not hosted for mobile access — re-upload in Manage Hub");
       document.getElementById("pdfModalTitle").textContent = `${sheet.team} — ${sheet.label || "Squad List"}`;
       document.getElementById("pdfModalMeta").textContent = sheet.fileName || "PDF Document";
-      document.getElementById("pdfModalFrame").src = url;
+      const frame = document.getElementById("pdfModalFrame");
+      const img = document.getElementById("venueImageFrame");
+      img.classList.add("hidden");
+      img.removeAttribute("src");
+      frame.classList.remove("hidden");
+      frame.src = url;
       const ext = document.getElementById("pdfModalExternal");
       ext.href = url;
+      ext.textContent = "Open PDF";
       ext.classList.remove("hidden");
       document.getElementById("pdfViewerModal").classList.remove("hidden");
       lucide.createIcons();
@@ -1464,13 +1493,28 @@
     window.openVenueViewer = id => {
       const venue = venuesList.find(v => v.id === id);
       if (!venue) return showToast("Venue not found");
-      const url = normalizePdfUrl(venue.url) || String(venue.url || "").trim();
-      if (!url) return showToast("Venue PDF URL is missing");
+      const url = normalizeMediaUrl(venue.url) || String(venue.url || "").trim();
+      if (!url) return showToast("Venue PNG URL is missing");
       document.getElementById("pdfModalTitle").textContent = venue.title || "Venue Map";
-      document.getElementById("pdfModalMeta").textContent = venue.location || venue.fileName || "PDF Document";
-      document.getElementById("pdfModalFrame").src = url;
+      document.getElementById("pdfModalMeta").textContent = venue.location || venue.fileName || "Venue PNG";
+      const frame = document.getElementById("pdfModalFrame");
+      const img = document.getElementById("venueImageFrame");
+      const showAsImage = isImageVenue(venue) && !url.includes("/preview");
+      if (showAsImage) {
+        frame.classList.add("hidden");
+        frame.removeAttribute("src");
+        img.src = url;
+        img.alt = venue.title || "Venue map";
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+        img.removeAttribute("src");
+        frame.classList.remove("hidden");
+        frame.src = url;
+      }
       const ext = document.getElementById("pdfModalExternal");
       ext.href = venue.url || url;
+      ext.textContent = "Open PNG";
       ext.classList.remove("hidden");
       document.getElementById("pdfViewerModal").classList.remove("hidden");
       lucide.createIcons();
@@ -1479,27 +1523,27 @@
     window.openDocViewer = id => {
       const doc = docsList.find(d => d.id === id);
       if (!doc) return showToast("Document not found");
-      const url = normalizePdfUrl(doc.url) || String(doc.url || "").trim();
+      const url = normalizeMediaUrl(doc.url) || String(doc.url || "").trim();
       if (!url) return showToast("Document URL is missing");
       document.getElementById("pdfModalTitle").textContent = doc.title || "Document";
       document.getElementById("pdfModalMeta").textContent = `${doc.category || "Document"}${doc.date ? " • " + doc.date : ""}`;
-      document.getElementById("pdfModalFrame").src = url;
+      const frame = document.getElementById("pdfModalFrame");
+      const img = document.getElementById("venueImageFrame");
+      img.classList.add("hidden");
+      img.removeAttribute("src");
+      frame.classList.remove("hidden");
+      frame.src = url;
       const ext = document.getElementById("pdfModalExternal");
       ext.href = doc.url || url;
+      ext.textContent = "Open File";
       ext.classList.remove("hidden");
       document.getElementById("pdfViewerModal").classList.remove("hidden");
       lucide.createIcons();
     };
 
-    document.getElementById("closePdfModalBtn").addEventListener("click", () => {
-      document.getElementById("pdfViewerModal").classList.add("hidden");
-      document.getElementById("pdfModalFrame").removeAttribute("src");
-    });
+    document.getElementById("closePdfModalBtn").addEventListener("click", closeMediaModal);
     document.getElementById("pdfViewerModal").addEventListener("click", e => {
-      if (e.target.id === "pdfViewerModal") {
-        e.currentTarget.classList.add("hidden");
-        document.getElementById("pdfModalFrame").removeAttribute("src");
-      }
+      if (e.target.id === "pdfViewerModal") closeMediaModal();
     });
 
     function renderNewsFilterBar() {
@@ -1726,7 +1770,7 @@
 
       container.innerHTML = visibleSheets.length ? visibleSheets.map(s => {
         const owner = coaches.find(c => c.id === s.coachId);
-        const isHosted = Boolean(normalizePdfUrl(s.url));
+        const isHosted = Boolean(normalizeMediaUrl(s.url));
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="min-w-0">
@@ -1744,12 +1788,12 @@
     function renderAdminVenuesList() {
       const container = document.getElementById("adminVenuesList");
       container.innerHTML = venuesList.length ? venuesList.map(v => {
-        const isHosted = Boolean(normalizePdfUrl(v.url));
+        const isHosted = Boolean(normalizeMediaUrl(v.url));
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <button type="button" onclick="editVenueItem('${escapeHtml(v.id)}')" class="min-w-0 text-left flex-1">
               <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(v.title)}</p>
-              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PDF")}</p>
+              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PNG")}</p>
               <p class="text-[10px] truncate ${isHosted ? "text-teal-700" : "text-rose-600"}">${isHosted ? escapeHtml(v.url) : "Missing hosted URL"}</p>
             </button>
             <div class="flex items-center gap-1 shrink-0">
@@ -2124,7 +2168,7 @@
           rawUrl = uploadedUrl;
         }
 
-        const shareableUrl = normalizePdfUrl(rawUrl);
+        const shareableUrl = normalizeMediaUrl(rawUrl);
         if (!shareableUrl) {
           showToast("Enter a valid hosted PDF URL (not a local file)");
           return;
@@ -2161,49 +2205,54 @@
       const file = document.getElementById("newVenuePdfFile").files[0];
 
       if (!title) return showToast("Enter a venue name");
-      if (!file && !rawUrl) return showToast("Upload a PDF or enter a hosted PDF URL");
+      if (!file && !rawUrl) return showToast("Upload a PNG or enter a hosted PNG URL");
 
       const btn = document.getElementById("saveVenueBtn");
       btn.disabled = true; btn.textContent = file ? "Uploading..." : "Saving...";
       try {
-        let fileName = rawUrl.split("/").pop() || "venue-map.pdf";
+        let fileName = rawUrl.split("/").pop() || "venue-map.png";
+        let mimeType = file ? (file.type || "image/png") : "image/png";
         if (editingVenueId && !file) {
           const existing = venuesList.find(v => v.id === editingVenueId);
-          if (existing && existing.fileName) fileName = existing.fileName;
+          if (existing) {
+            if (existing.fileName) fileName = existing.fileName;
+            if (existing.mimeType) mimeType = existing.mimeType;
+          }
         }
         if (file) {
           fileName = file.name;
+          mimeType = file.type || "image/png";
           if (!APP_CONFIG.apiUrl) {
-            showToast("Apps Script URL missing — cannot share PDF with phone");
+            showToast("Apps Script URL missing — cannot share PNG with phone");
             return;
           }
           const base64 = await readFileAsBase64(file);
           const up = await apiPost({
-            action: "uploadVenuePdf",
+            action: "uploadVenuePng",
             title,
             location,
             fileName: file.name,
-            mimeType: "application/pdf",
+            mimeType,
             base64
           });
-          const uploadedUrl = (up && (up.url || up.fileUrl || up.previewUrl)) || "";
+          const uploadedUrl = (up && (up.url || up.fileUrl || up.previewUrl || up.imageUrl)) || "";
           if (!up || !up.ok || !uploadedUrl) {
-            showToast("PDF upload failed — update Apps Script with uploadVenuePdf or paste Drive URL");
+            showToast("PNG upload failed — update Apps Script with uploadVenuePng or paste URL");
             return;
           }
           rawUrl = uploadedUrl;
         }
 
-        const shareableUrl = normalizePdfUrl(rawUrl);
+        const shareableUrl = normalizeMediaUrl(rawUrl);
         if (!shareableUrl) {
-          showToast("Enter a valid hosted PDF URL (not a local file)");
+          showToast("Enter a valid hosted PNG URL (not a local file)");
           return;
         }
 
         if (editingVenueId) {
           const idx = venuesList.findIndex(v => v.id === editingVenueId);
           if (idx !== -1) {
-            venuesList[idx] = { ...venuesList[idx], title, location, fileName, url: shareableUrl };
+            venuesList[idx] = { ...venuesList[idx], title, location, fileName, mimeType, url: shareableUrl };
           }
           showToast("Venue updated!");
         } else {
@@ -2212,6 +2261,7 @@
             title,
             location,
             fileName,
+            mimeType,
             url: shareableUrl
           });
           showToast("Venue added!");
