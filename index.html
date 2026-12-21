@@ -204,17 +204,28 @@
               </div>
             </button>
 
-            <button type="button" data-open-view="viewSocial" class="col-span-2 tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex items-center justify-between">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:bg-pink-500 group-hover:text-white transition">
-                  <i data-lucide="share-2" class="w-6 h-6"></i>
+            <!-- NEW: VENUES TILE -->
+            <button type="button" data-open-view="viewVenues" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white transition">
+                  <i data-lucide="map-pin" class="w-6 h-6"></i>
                 </div>
-                <div>
-                  <h4 class="font-bold text-slate-900 text-sm">Social &amp; Store</h4>
-                  <p class="text-[11px] text-slate-500 mt-0.5">Web, socials &amp; kit</p>
-                </div>
+                <span id="venuesCountBadge" class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-700 text-[10px] font-bold">0</span>
               </div>
-              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Venues</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Pitch maps &amp; PDFs</p>
+              </div>
+            </button>
+
+            <button type="button" data-open-view="viewSocial" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:bg-pink-500 group-hover:text-white transition">
+                <i data-lucide="share-2" class="w-6 h-6"></i>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Social &amp; Store</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Web, socials &amp; kit</p>
+              </div>
             </button>
 
             <button type="button" id="adminTileBtn" data-open-view="viewAdmin" class="hidden col-span-2 tile-btn group bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 shadow-sm hover:bg-slate-800 active:scale-[0.98] transition text-left flex items-center justify-between">
@@ -224,14 +235,14 @@
                 </div>
                 <div>
                   <h4 class="font-bold text-white text-sm">Manage Hub (Admin)</h4>
-                  <p id="adminTileSubtitle" class="text-[11px] text-slate-400 mt-0.5">Coaches, ID sheets, news, events &amp; docs</p>
+                  <p id="adminTileSubtitle" class="text-[11px] text-slate-400 mt-0.5">Coaches, ID sheets, venues, news, events &amp; docs</p>
                 </div>
               </div>
               <span id="adminTileBadge" class="px-2.5 py-1 rounded-full bg-orange-500 text-white text-[10px] font-bold">Admin</span>
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v2.3</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v2.4</p>
         </div>
 
         <!-- VIEW: DIGITAL ID SHEETS (PER COACH) -->
@@ -246,6 +257,20 @@
             </div>
           </div>
           <div id="idSheetsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- VIEW: VENUES -->
+        <div id="viewVenues" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Venues</h3>
+              <p class="text-xs text-slate-500">Tap any venue to view PDF map &amp; directions</p>
+            </div>
+          </div>
+          <div id="venuesBoardList" class="space-y-2.5"></div>
         </div>
 
         <!-- VIEW: MATCH SHEETS -->
@@ -390,7 +415,7 @@
               </div>
               <div class="mt-3">
                 <h4 class="font-bold text-slate-900 text-sm">Coaches</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">PINs, roles &amp; access</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">PINs, teams &amp; access</p>
               </div>
             </button>
 
@@ -433,6 +458,20 @@
               </div>
             </button>
 
+            <!-- NEW: ADMIN VENUES TILE -->
+            <button type="button" data-open-view="viewAdminVenues" class="col-span-2 group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-300 active:scale-[0.98] transition text-left flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white transition">
+                  <i data-lucide="map-pin" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">Venues</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Upload &amp; edit venue PDF maps</p>
+                </div>
+              </div>
+              <span id="adminCountVenues" class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 text-[10px] font-bold">0</span>
+            </button>
+
             <button type="button" data-open-view="viewAdminNews" class="col-span-2 group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 active:scale-[0.98] transition text-left flex items-center justify-between">
               <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition">
@@ -469,13 +508,13 @@
             </button>
             <div>
               <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Coaches</h3>
-              <p class="text-xs text-slate-500">Add coaches, edit PINs &amp; toggle access</p>
+              <p class="text-xs text-slate-500">Add coaches, edit teams/PINs &amp; toggle access</p>
             </div>
           </div>
 
           <form id="addCoachForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
             <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="user-plus" class="w-4 h-4 text-orange-500"></i> Add New Coach
+              <i data-lucide="user-plus" class="w-4 h-4 text-orange-500"></i> <span id="coachFormHeading">Add New Coach</span>
             </h4>
             <div class="grid grid-cols-3 gap-2">
               <input id="newCoachName" type="text" placeholder="Coach Name" required class="col-span-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
@@ -484,9 +523,12 @@
             <input id="newCoachTeam" type="text" placeholder="Team (e.g. Matthiola U16 Rangers)" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
             <select id="newCoachRole" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
               <option value="Coach">Coach</option>
-              <option value="Admin">Admin (can manage coaches, ID sheets, news, events &amp; docs)</option>
+              <option value="Admin">Admin (can manage coaches, ID sheets, venues, news, events &amp; docs)</option>
             </select>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Coach</button>
+            <div class="flex items-center gap-2">
+              <button type="submit" id="saveCoachBtn" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Coach</button>
+              <button type="button" id="cancelCoachEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Cancel</button>
+            </div>
           </form>
 
           <div class="space-y-2.5">
@@ -533,6 +575,37 @@
               <button type="submit" id="saveIdSheetBtn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Assign Squad PDF</button>
             </form>
             <div id="adminIdSheetsList" class="space-y-2 pt-2 border-t border-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN SUB-VIEW: VENUES -->
+        <div id="viewAdminVenues" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-admin class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Manage Venues</h3>
+              <p class="text-xs text-slate-500">Upload venue PDF maps or tap any venue to edit</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teal-600"></i> Add / Edit Venue PDF
+            </h4>
+            <p class="text-[11px] text-slate-500 leading-snug">Upload a PDF map directly to Google Drive, or paste a hosted Google Drive <code>/preview</code> PDF URL.</p>
+            <form id="addVenueForm" class="space-y-2.5">
+              <input id="newVenueTitle" type="text" placeholder="Venue Name (e.g. The Oaks)" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <input id="newVenueLocation" type="text" placeholder="Location / Postcode (optional)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <input id="newVenuePdfUrl" type="text" placeholder="Hosted PDF URL (optional if uploading file)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <input id="newVenuePdfFile" type="file" accept="application/pdf,.pdf" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100">
+              <div class="flex items-center gap-2">
+                <button type="submit" id="saveVenueBtn" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Venue</button>
+                <button type="button" id="cancelVenueEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Cancel</button>
+              </div>
+            </form>
+            <div id="adminVenuesList" class="space-y-2 pt-2 border-t border-slate-100"></div>
           </div>
         </div>
 
@@ -737,7 +810,7 @@
       </div>
     </div>
 
-    <!-- FULL PDF SQUAD LIST & DOCUMENT MODAL -->
+    <!-- FULL PDF SQUAD LIST, VENUE & DOCUMENT MODAL -->
     <div id="pdfViewerModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-3 sm:p-6">
       <div class="bg-white rounded-3xl w-full max-w-4xl h-[90dvh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
         <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
@@ -777,13 +850,15 @@
       NEWS: "matthiola_news_v2",
       EVENTS: "matthiola_events_v1",
       DOCS: "matthiola_docs_v1",
+      VENUES: "matthiola_venues_v1",
       ID_SHEETS: "matthiola_id_sheets_v1",
       DOC_CATEGORIES: "matthiola_doc_categories_v1",
       SESSION: "matthiola_session_v2",
       LAST_ACTIVITY: "matthiola_last_activity_v1"
     };
 
-    const IDLE_TIMEOUT_MS = 60 * 1000;
+    // Changed from 1 minute to 3 minutes
+    const IDLE_TIMEOUT_MS = 3 * 60 * 1000;
 
     const DEFAULT_COACHES = [
       { id: "c1", name: "Ian Hudson", team: "Matthiola U16 Rangers", pin: "123456", role: "Super Admin", active: true }
@@ -797,6 +872,7 @@
     let newsItems = [];
     let eventsList = [];
     let docsList = [];
+    let venuesList = [];
     let idSheetsList = [];
     let customDocCategories = [];
     let activeDocCategory = "All";
@@ -814,6 +890,8 @@
     let editingEventId = null;
     let editingNewsId = null;
     let editingDocId = null;
+    let editingVenueId = null;
+    let editingCoachId = null;
 
     const isSuperAdmin = () => Boolean(currentCoach && currentCoach.role === "Super Admin");
     const isAdminOrAbove = () => Boolean(currentCoach && (currentCoach.role === "Super Admin" || currentCoach.role === "Admin"));
@@ -828,6 +906,7 @@
       "viewAdmin",
       "viewAdminCoaches",
       "viewAdminIdSheets",
+      "viewAdminVenues",
       "viewAdminDocs",
       "viewAdminEvents",
       "viewAdminNews",
@@ -837,6 +916,7 @@
     const views = [
       "viewDashboard",
       "viewIdSheets",
+      "viewVenues",
       "viewMatchSheets",
       "viewExpenses",
       "viewNews",
@@ -948,7 +1028,7 @@
     function handleIdleLogout() {
       if (!currentCoach) return;
       logout();
-      loginError.textContent = "Logged out after 1 minute of inactivity.";
+      loginError.textContent = "Logged out after 3 minutes of inactivity.";
       showToast("Session timed out");
     }
 
@@ -979,6 +1059,11 @@
           if (Array.isArray(data.news)) newsItems = data.news;
           if (Array.isArray(data.events)) eventsList = data.events;
           if (Array.isArray(data.documents)) docsList = data.documents;
+          if (Array.isArray(data.venues)) {
+            venuesList = data.venues
+              .map(v => ({ ...v, url: normalizePdfUrl(v.url) || String(v.url || "").trim() }))
+              .filter(v => v.title);
+          }
           if (Array.isArray(data.idSheets)) {
             idSheetsList = data.idSheets
               .map(s => ({ ...s, url: normalizePdfUrl(s.url) || String(s.url || "").trim() }))
@@ -991,11 +1076,13 @@
           refreshIdSheetCoachOptions();
           if (currentCoach) {
             if (!document.getElementById("viewIdSheets").classList.contains("hidden")) renderIdSheetsBoard();
+            if (!document.getElementById("viewVenues").classList.contains("hidden")) renderVenuesBoard();
             if (!document.getElementById("viewEvents").classList.contains("hidden")) renderEventsBoard();
             if (!document.getElementById("viewNews").classList.contains("hidden")) renderNewsBoard();
             if (!document.getElementById("viewDocs").classList.contains("hidden")) renderDocsBoard();
             if (!document.getElementById("viewAdminCoaches").classList.contains("hidden")) renderCoachList();
             if (!document.getElementById("viewAdminIdSheets").classList.contains("hidden")) renderAdminIdSheetsList();
+            if (!document.getElementById("viewAdminVenues").classList.contains("hidden")) renderAdminVenuesList();
             if (!document.getElementById("viewAdminNews").classList.contains("hidden")) renderAdminNewsList();
             if (!document.getElementById("viewAdminEvents").classList.contains("hidden")) renderAdminEventsList();
             if (!document.getElementById("viewAdminDocs").classList.contains("hidden")) renderAdminDocsList();
@@ -1010,6 +1097,8 @@
         localStorage.setItem(STORAGE_KEYS.NEWS, JSON.stringify(newsItems));
         localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(eventsList));
         localStorage.setItem(STORAGE_KEYS.DOCS, JSON.stringify(docsList));
+        const shareableVenues = venuesList.filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"));
+        localStorage.setItem(STORAGE_KEYS.VENUES, JSON.stringify(shareableVenues));
         const shareableSheets = idSheetsList.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"));
         localStorage.setItem(STORAGE_KEYS.ID_SHEETS, JSON.stringify(shareableSheets));
         localStorage.setItem(STORAGE_KEYS.DOC_CATEGORIES, JSON.stringify(customDocCategories));
@@ -1023,6 +1112,10 @@
         newsItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.NEWS)) || [...DEFAULT_NEWS];
         eventsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.EVENTS)) || [];
         docsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOCS)) || [];
+        const cachedVenues = JSON.parse(localStorage.getItem(STORAGE_KEYS.VENUES));
+        venuesList = Array.isArray(cachedVenues)
+          ? cachedVenues.filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"))
+          : [];
         const cachedSheets = JSON.parse(localStorage.getItem(STORAGE_KEYS.ID_SHEETS));
         idSheetsList = Array.isArray(cachedSheets)
           ? cachedSheets.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"))
@@ -1038,7 +1131,7 @@
           if (lastActivity && Date.now() - lastActivity >= IDLE_TIMEOUT_MS) {
             sessionStorage.removeItem(STORAGE_KEYS.SESSION);
             sessionStorage.removeItem(STORAGE_KEYS.LAST_ACTIVITY);
-            loginError.textContent = "Logged out after 1 minute of inactivity.";
+            loginError.textContent = "Logged out after 3 minutes of inactivity.";
           } else if (valid) {
             currentCoach = valid;
             enterApp();
@@ -1047,6 +1140,7 @@
       } catch {
         coaches = [...DEFAULT_COACHES];
         newsItems = [...DEFAULT_NEWS];
+        venuesList = [];
         idSheetsList = [...DEFAULT_ID_SHEETS];
       }
       refreshDocCategoryOptions();
@@ -1108,12 +1202,16 @@
       if (eb) eb.textContent = String(eventsList.length);
       const ib = document.getElementById("idSheetsCountBadge");
       if (ib) ib.textContent = String(getMyIdSheets().length);
+      const vb = document.getElementById("venuesCountBadge");
+      if (vb) vb.textContent = String(venuesList.length);
 
       const visibleCoaches = isSuperAdmin() ? coaches : coaches.filter(c => c.role !== "Super Admin");
       const ac = document.getElementById("adminCountCoaches");
       if (ac) ac.textContent = String(visibleCoaches.length);
       const ai = document.getElementById("adminCountIdSheets");
       if (ai) ai.textContent = String(idSheetsList.length);
+      const av = document.getElementById("adminCountVenues");
+      if (av) av.textContent = String(venuesList.length);
       const ad = document.getElementById("adminCountDocs");
       if (ad) ad.textContent = String(docsList.length);
       const ae = document.getElementById("adminCountEvents");
@@ -1130,6 +1228,11 @@
       persistLocalCache();
       const shareableSheets = idSheetsList.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"));
       apiPost({ action: "saveIdSheets", idSheets: shareableSheets }).catch(() => showToast("Sync error saving ID sheets"));
+    }
+    function saveVenues() {
+      persistLocalCache();
+      const shareableVenues = venuesList.filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"));
+      apiPost({ action: "saveVenues", venues: shareableVenues }).catch(() => showToast("Sync error saving venues"));
     }
     function saveNews() {
       persistLocalCache();
@@ -1267,6 +1370,7 @@
       });
 
       if (viewId === "viewIdSheets") { renderIdSheetsBoard(); syncFromSheets(); }
+      if (viewId === "viewVenues") { renderVenuesBoard(); syncFromSheets(); }
       if (viewId === "viewNews") renderNewsBoard();
       if (viewId === "viewEvents") renderEventsBoard();
       if (viewId === "viewDocs") renderDocsBoard();
@@ -1279,6 +1383,7 @@
       }
       if (viewId === "viewAdminCoaches") { renderCoachList(); syncFromSheets(); }
       if (viewId === "viewAdminIdSheets") { refreshIdSheetCoachOptions(); renderAdminIdSheetsList(); syncFromSheets(); }
+      if (viewId === "viewAdminVenues") { renderAdminVenuesList(); syncFromSheets(); }
       if (viewId === "viewAdminDocs") { refreshDocCategoryOptions(); renderAdminDocsList(); syncFromSheets(); }
       if (viewId === "viewAdminEvents") { renderAdminEventsList(); syncFromSheets(); }
       if (viewId === "viewAdminNews") { renderAdminNewsList(); syncFromSheets(); }
@@ -1316,6 +1421,31 @@
       lucide.createIcons();
     }
 
+    function renderVenuesBoard() {
+      updateBadges();
+      const list = document.getElementById("venuesBoardList");
+      const validVenues = venuesList.filter(v => Boolean(normalizePdfUrl(v.url)));
+      if (!validVenues.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No venue PDFs added yet</p><p class="text-xs text-slate-500 mt-1">Admins can upload venue PDF maps inside Manage Hub &rarr; Venues.</p></div>`;
+        return;
+      }
+      list.innerHTML = validVenues.map(v => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(v.title)}</h4>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PDF")}</p>
+            </div>
+          </div>
+          <button type="button" onclick="openVenueViewer('${escapeHtml(v.id)}')" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0 transition">Open</button>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
     window.openIdSheetPdf = id => {
       const sheet = idSheetsList.find(s => s.id === id && currentCoach && s.coachId === currentCoach.id);
       if (!sheet) return showToast("Access denied for this squad sheet");
@@ -1326,6 +1456,21 @@
       document.getElementById("pdfModalFrame").src = url;
       const ext = document.getElementById("pdfModalExternal");
       ext.href = url;
+      ext.classList.remove("hidden");
+      document.getElementById("pdfViewerModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.openVenueViewer = id => {
+      const venue = venuesList.find(v => v.id === id);
+      if (!venue) return showToast("Venue not found");
+      const url = normalizePdfUrl(venue.url) || String(venue.url || "").trim();
+      if (!url) return showToast("Venue PDF URL is missing");
+      document.getElementById("pdfModalTitle").textContent = venue.title || "Venue Map";
+      document.getElementById("pdfModalMeta").textContent = venue.location || venue.fileName || "PDF Document";
+      document.getElementById("pdfModalFrame").src = url;
+      const ext = document.getElementById("pdfModalExternal");
+      ext.href = venue.url || url;
       ext.classList.remove("hidden");
       document.getElementById("pdfViewerModal").classList.remove("hidden");
       lucide.createIcons();
@@ -1556,6 +1701,9 @@
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editCoach('${escapeHtml(c.id)}')" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700" aria-label="Edit coach">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
               ${!isTargetSuperAdmin ? `<button type="button" onclick="toggleCoachRole('${escapeHtml(c.id)}')" class="px-2 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10px] font-bold">${c.role === "Admin" ? "Coach" : "Admin"}</button>` : ""}
               <button type="button" onclick="promptEditPin('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">PIN</button>
               <button type="button" onclick="toggleCoachActive('${escapeHtml(c.id)}')" ${isCurrentUser || isTargetSuperAdmin ? "disabled" : ""} class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${c.active ? "bg-emerald-50 text-emerald-700" : "bg-slate-200 text-slate-700"} ${isCurrentUser || isTargetSuperAdmin ? "opacity-50" : ""}">${c.active ? "On" : "Off"}</button>
@@ -1590,6 +1738,27 @@
           </div>
         `;
       }).join("") : `<p class="text-xs text-slate-400 text-center py-2">No squad ID sheets assigned.</p>`;
+      lucide.createIcons();
+    }
+
+    function renderAdminVenuesList() {
+      const container = document.getElementById("adminVenuesList");
+      container.innerHTML = venuesList.length ? venuesList.map(v => {
+        const isHosted = Boolean(normalizePdfUrl(v.url));
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <button type="button" onclick="editVenueItem('${escapeHtml(v.id)}')" class="min-w-0 text-left flex-1">
+              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(v.title)}</p>
+              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PDF")}</p>
+              <p class="text-[10px] truncate ${isHosted ? "text-teal-700" : "text-rose-600"}">${isHosted ? escapeHtml(v.url) : "Missing hosted URL"}</p>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editVenueItem('${escapeHtml(v.id)}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200" aria-label="Edit venue"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+              <button type="button" onclick="deleteVenueItem('${escapeHtml(v.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" aria-label="Delete venue"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        `;
+      }).join("") : `<p class="text-xs text-slate-400 text-center py-2">No venues added yet.</p>`;
       lucide.createIcons();
     }
 
@@ -1645,6 +1814,22 @@
       lucide.createIcons();
     }
 
+    function resetCoachForm() {
+      editingCoachId = null;
+      document.getElementById("addCoachForm").reset();
+      document.getElementById("coachFormHeading").textContent = "Add New Coach";
+      document.getElementById("saveCoachBtn").textContent = "Add Coach";
+      document.getElementById("cancelCoachEditBtn").classList.add("hidden");
+      document.getElementById("newCoachRole").disabled = false;
+    }
+
+    function resetVenueForm() {
+      editingVenueId = null;
+      document.getElementById("addVenueForm").reset();
+      document.getElementById("saveVenueBtn").textContent = "Add Venue";
+      document.getElementById("cancelVenueEditBtn").classList.add("hidden");
+    }
+
     function resetEventForm() {
       editingEventId = null;
       document.getElementById("addEventForm").reset();
@@ -1668,6 +1853,40 @@
       document.getElementById("cancelDocEditBtn").classList.add("hidden");
       refreshDocCategoryOptions();
     }
+
+    window.editCoach = id => {
+      const c = coaches.find(x => x.id === id);
+      if (!c) return;
+      if (!isSuperAdmin() && c.role === "Super Admin") return showToast("Action not permitted");
+      editingCoachId = id;
+      document.getElementById("newCoachName").value = c.name || "";
+      document.getElementById("newCoachPin").value = c.pin || "";
+      document.getElementById("newCoachTeam").value = c.team || "";
+      const roleSelect = document.getElementById("newCoachRole");
+      if (c.role === "Super Admin") {
+        roleSelect.value = "Admin";
+        roleSelect.disabled = true;
+      } else {
+        roleSelect.disabled = false;
+        roleSelect.value = c.role === "Admin" ? "Admin" : "Coach";
+      }
+      document.getElementById("coachFormHeading").textContent = `Edit Coach: ${c.name}`;
+      document.getElementById("saveCoachBtn").textContent = "Save Coach Changes";
+      document.getElementById("cancelCoachEditBtn").classList.remove("hidden");
+      document.getElementById("addCoachForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.editVenueItem = id => {
+      const v = venuesList.find(x => x.id === id);
+      if (!v) return;
+      editingVenueId = id;
+      document.getElementById("newVenueTitle").value = v.title || "";
+      document.getElementById("newVenueLocation").value = v.location || "";
+      document.getElementById("newVenuePdfUrl").value = v.url || "";
+      document.getElementById("saveVenueBtn").textContent = "Save Venue Changes";
+      document.getElementById("cancelVenueEditBtn").classList.remove("hidden");
+      document.getElementById("addVenueForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
 
     window.editEventItem = id => {
       const ev = eventsList.find(x => x.id === id);
@@ -1720,6 +1939,8 @@
     };
 
     document.getElementById("addExtraEventDateBtn").addEventListener("click", () => addExtraDateInput(""));
+    document.getElementById("cancelCoachEditBtn").addEventListener("click", resetCoachForm);
+    document.getElementById("cancelVenueEditBtn").addEventListener("click", resetVenueForm);
     document.getElementById("cancelEventEditBtn").addEventListener("click", resetEventForm);
     document.getElementById("cancelNewsEditBtn").addEventListener("click", resetNewsForm);
     document.getElementById("cancelDocEditBtn").addEventListener("click", resetDocForm);
@@ -1734,6 +1955,7 @@
     };
     window.deleteCoach = id => {
       const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return;
+      if (editingCoachId === id) resetCoachForm();
       coaches = coaches.filter(c => c.id !== id); saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); updateBadges(); showToast(`${t.name} removed`);
     };
     window.promptEditPin = id => {
@@ -1751,6 +1973,11 @@
       if (!isSuperAdmin() && owner && owner.role === "Super Admin") return showToast("Action not permitted");
       idSheetsList = idSheetsList.filter(x => x.id !== id);
       saveIdSheets(); renderAdminIdSheetsList(); updateBadges(); showToast("Squad PDF removed");
+    };
+    window.deleteVenueItem = id => {
+      if (editingVenueId === id) resetVenueForm();
+      venuesList = venuesList.filter(v => v.id !== id);
+      saveVenues(); renderVenuesBoard(); renderAdminVenuesList(); updateBadges(); showToast("Venue removed");
     };
     window.deleteNewsItem = id => {
       if (editingNewsId === id) resetNewsForm();
@@ -1825,11 +2052,29 @@
       const name = document.getElementById("newCoachName").value.trim();
       const pin = document.getElementById("newCoachPin").value.trim();
       const team = document.getElementById("newCoachTeam").value.trim();
-      const role = document.getElementById("newCoachRole").value;
+      const roleSelectVal = document.getElementById("newCoachRole").value;
       if (!name || !/^\d{6}$/.test(pin)) return showToast("Enter name and 6-digit PIN");
+
+      if (editingCoachId) {
+        if (coaches.some(c => String(c.pin) === pin && c.id !== editingCoachId)) return showToast("PIN already assigned");
+        const idx = coaches.findIndex(c => c.id === editingCoachId);
+        if (idx !== -1) {
+          const existing = coaches[idx];
+          const updatedRole = existing.role === "Super Admin" ? "Super Admin" : roleSelectVal;
+          coaches[idx] = { ...existing, name, pin, team, role: updatedRole };
+          if (currentCoach && currentCoach.id === editingCoachId) {
+            currentCoach = coaches[idx];
+            sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentCoach));
+            document.getElementById("headerCoachName").textContent = currentCoach.name;
+          }
+        }
+        saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); updateBadges(); resetCoachForm(); showToast(`${name} updated!`);
+        return;
+      }
+
       if (coaches.some(c => String(c.pin) === pin)) return showToast("PIN already assigned");
-      coaches.push({ id: "c_" + Date.now(), name, team, pin, role, active: true });
-      saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); updateBadges(); e.target.reset(); showToast(`${name} added!`);
+      coaches.push({ id: "c_" + Date.now(), name, team, pin, role: roleSelectVal, active: true });
+      saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); updateBadges(); resetCoachForm(); showToast(`${name} added!`);
     });
 
     function readFileAsBase64(file) {
@@ -1905,6 +2150,81 @@
         showToast("Failed to assign Squad PDF");
       } finally {
         btn.disabled = false; btn.textContent = "Assign Squad PDF";
+      }
+    });
+
+    document.getElementById("addVenueForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const title = document.getElementById("newVenueTitle").value.trim();
+      const location = document.getElementById("newVenueLocation").value.trim();
+      let rawUrl = document.getElementById("newVenuePdfUrl").value.trim();
+      const file = document.getElementById("newVenuePdfFile").files[0];
+
+      if (!title) return showToast("Enter a venue name");
+      if (!file && !rawUrl) return showToast("Upload a PDF or enter a hosted PDF URL");
+
+      const btn = document.getElementById("saveVenueBtn");
+      btn.disabled = true; btn.textContent = file ? "Uploading..." : "Saving...";
+      try {
+        let fileName = rawUrl.split("/").pop() || "venue-map.pdf";
+        if (editingVenueId && !file) {
+          const existing = venuesList.find(v => v.id === editingVenueId);
+          if (existing && existing.fileName) fileName = existing.fileName;
+        }
+        if (file) {
+          fileName = file.name;
+          if (!APP_CONFIG.apiUrl) {
+            showToast("Apps Script URL missing — cannot share PDF with phone");
+            return;
+          }
+          const base64 = await readFileAsBase64(file);
+          const up = await apiPost({
+            action: "uploadVenuePdf",
+            title,
+            location,
+            fileName: file.name,
+            mimeType: "application/pdf",
+            base64
+          });
+          const uploadedUrl = (up && (up.url || up.fileUrl || up.previewUrl)) || "";
+          if (!up || !up.ok || !uploadedUrl) {
+            showToast("PDF upload failed — update Apps Script with uploadVenuePdf or paste Drive URL");
+            return;
+          }
+          rawUrl = uploadedUrl;
+        }
+
+        const shareableUrl = normalizePdfUrl(rawUrl);
+        if (!shareableUrl) {
+          showToast("Enter a valid hosted PDF URL (not a local file)");
+          return;
+        }
+
+        if (editingVenueId) {
+          const idx = venuesList.findIndex(v => v.id === editingVenueId);
+          if (idx !== -1) {
+            venuesList[idx] = { ...venuesList[idx], title, location, fileName, url: shareableUrl };
+          }
+          showToast("Venue updated!");
+        } else {
+          venuesList.unshift({
+            id: "ven_" + Date.now(),
+            title,
+            location,
+            fileName,
+            url: shareableUrl
+          });
+          showToast("Venue added!");
+        }
+        saveVenues();
+        renderVenuesBoard();
+        renderAdminVenuesList();
+        updateBadges();
+        resetVenueForm();
+      } catch {
+        showToast("Failed to save venue");
+      } finally {
+        btn.disabled = false; btn.textContent = editingVenueId ? "Save Venue Changes" : "Add Venue";
       }
     });
 
