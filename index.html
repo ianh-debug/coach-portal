@@ -655,7 +655,7 @@
               <textarea id="newNewsBody" rows="2" placeholder="Write announcement details..." required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"></textarea>
               <div>
                 <label for="newNewsImage" class="block text-[11px] font-semibold text-slate-600 mb-1">Optional Photo</label>
-                <input id="newNewsImage" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100">
+                <input id="newNewsImage" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs font-bold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100">
               </div>
               <div class="flex items-center gap-2">
                 <button type="submit" id="addNewsBtn" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Post Announcement</button>
@@ -737,7 +737,7 @@
       </div>
     </div>
 
-    <!-- FULL PDF SQUAD LIST MODAL -->
+    <!-- FULL PDF SQUAD LIST & DOCUMENT MODAL -->
     <div id="pdfViewerModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-3 sm:p-6">
       <div class="bg-white rounded-3xl w-full max-w-4xl h-[90dvh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
         <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
@@ -752,7 +752,7 @@
             </button>
           </div>
         </div>
-        <iframe id="pdfModalFrame" src="" class="flex-1 w-full border-0 bg-slate-100" title="Squad List PDF"></iframe>
+        <iframe id="pdfModalFrame" src="" class="flex-1 w-full border-0 bg-slate-100" title="Document PDF Viewer"></iframe>
       </div>
     </div>
 
@@ -1331,6 +1331,21 @@
       lucide.createIcons();
     };
 
+    window.openDocViewer = id => {
+      const doc = docsList.find(d => d.id === id);
+      if (!doc) return showToast("Document not found");
+      const url = normalizePdfUrl(doc.url) || String(doc.url || "").trim();
+      if (!url) return showToast("Document URL is missing");
+      document.getElementById("pdfModalTitle").textContent = doc.title || "Document";
+      document.getElementById("pdfModalMeta").textContent = `${doc.category || "Document"}${doc.date ? " • " + doc.date : ""}`;
+      document.getElementById("pdfModalFrame").src = url;
+      const ext = document.getElementById("pdfModalExternal");
+      ext.href = doc.url || url;
+      ext.classList.remove("hidden");
+      document.getElementById("pdfViewerModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
     document.getElementById("closePdfModalBtn").addEventListener("click", () => {
       document.getElementById("pdfViewerModal").classList.add("hidden");
       document.getElementById("pdfModalFrame").removeAttribute("src");
@@ -1482,7 +1497,7 @@
               <p class="text-[11px] text-slate-500 truncate">${escapeHtml(d.category || "Document")}${d.date ? " &bull; " + escapeHtml(d.date) : ""}</p>
             </div>
           </div>
-          <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-purple-600 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</a>
+          <button type="button" onclick="openDocViewer('${escapeHtml(d.id)}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-purple-600 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
         </div>
       `).join("");
       lucide.createIcons();
