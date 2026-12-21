@@ -214,7 +214,7 @@
               </div>
               <div class="mt-3">
                 <h4 class="font-bold text-slate-900 text-sm">Venues</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">Pitch maps &amp; PNGs</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Pitch maps</p>
               </div>
             </button>
 
@@ -1021,6 +1021,7 @@
         ? venueOrUrl
         : `${venueOrUrl?.fileName || ""} ${venueOrUrl?.url || ""}`;
       if (/\.(png|jpe?g|webp|gif)(\?|#|$)/i.test(raw)) return true;
+      if (/drive\.google\.com\/thumbnail\?/i.test(raw)) return true;
       if (typeof venueOrUrl === "object" && /^image\//i.test(venueOrUrl?.mimeType || "")) return true;
       return false;
     }
@@ -1084,7 +1085,11 @@
           if (Array.isArray(data.documents)) docsList = data.documents;
           if (Array.isArray(data.venues)) {
             venuesList = data.venues
-              .map(v => ({ ...v, url: normalizeMediaUrl(v.url) || String(v.url || "").trim() }))
+              .map(v => {
+                const title = String(v.title || v.name || "").trim();
+                const url = normalizeMediaUrl(v.url) || String(v.url || "").trim();
+                return { ...v, title, name: title, url };
+              })
               .filter(v => v.title);
           }
           if (Array.isArray(data.idSheets)) {
@@ -1137,7 +1142,9 @@
         docsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOCS)) || [];
         const cachedVenues = JSON.parse(localStorage.getItem(STORAGE_KEYS.VENUES));
         venuesList = Array.isArray(cachedVenues)
-          ? cachedVenues.filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"))
+          ? cachedVenues
+              .map(v => ({ ...v, title: String(v.title || v.name || "").trim(), name: String(v.name || v.title || "").trim() }))
+              .filter(v => v.title && v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"))
           : [];
         const cachedSheets = JSON.parse(localStorage.getItem(STORAGE_KEYS.ID_SHEETS));
         idSheetsList = Array.isArray(cachedSheets)
@@ -1254,7 +1261,9 @@
     }
     function saveVenues() {
       persistLocalCache();
-      const shareableVenues = venuesList.filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"));
+      const shareableVenues = venuesList
+        .filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"))
+        .map(v => ({ ...v, name: v.name || v.title || "", title: v.title || v.name || "" }));
       apiPost({ action: "saveVenues", venues: shareableVenues }).catch(() => showToast("Sync error saving venues"));
     }
     function saveNews() {
@@ -1459,7 +1468,7 @@
               <i data-lucide="map-pin" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
-              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(v.title)}</h4>
+              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(v.title || v.name)}</h4>
               <p class="text-[11px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PNG")}</p>
             </div>
           </div>
@@ -1495,7 +1504,8 @@
       if (!venue) return showToast("Venue not found");
       const url = normalizeMediaUrl(venue.url) || String(venue.url || "").trim();
       if (!url) return showToast("Venue PNG URL is missing");
-      document.getElementById("pdfModalTitle").textContent = venue.title || "Venue Map";
+      const title = venue.title || venue.name || "Venue Map";
+      document.getElementById("pdfModalTitle").textContent = title;
       document.getElementById("pdfModalMeta").textContent = venue.location || venue.fileName || "Venue PNG";
       const frame = document.getElementById("pdfModalFrame");
       const img = document.getElementById("venueImageFrame");
@@ -1504,7 +1514,7 @@
         frame.classList.add("hidden");
         frame.removeAttribute("src");
         img.src = url;
-        img.alt = venue.title || "Venue map";
+        img.alt = title;
         img.classList.remove("hidden");
       } else {
         img.classList.add("hidden");
@@ -1792,7 +1802,7 @@
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <button type="button" onclick="editVenueItem('${escapeHtml(v.id)}')" class="min-w-0 text-left flex-1">
-              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(v.title)}</p>
+              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(v.title || v.name)}</p>
               <p class="text-[10px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PNG")}</p>
               <p class="text-[10px] truncate ${isHosted ? "text-teal-700" : "text-rose-600"}">${isHosted ? escapeHtml(v.url) : "Missing hosted URL"}</p>
             </button>
@@ -1924,7 +1934,7 @@
       const v = venuesList.find(x => x.id === id);
       if (!v) return;
       editingVenueId = id;
-      document.getElementById("newVenueTitle").value = v.title || "";
+      document.getElementById("newVenueTitle").value = v.title || v.name || "";
       document.getElementById("newVenueLocation").value = v.location || "";
       document.getElementById("newVenuePdfUrl").value = v.url || "";
       document.getElementById("saveVenueBtn").textContent = "Save Venue Changes";
@@ -2230,12 +2240,13 @@
           const up = await apiPost({
             action: "uploadVenuePng",
             title,
+            name: title,
             location,
             fileName: file.name,
             mimeType,
             base64
           });
-          const uploadedUrl = (up && (up.url || up.fileUrl || up.previewUrl || up.imageUrl)) || "";
+          const uploadedUrl = (up && (up.imageUrl || up.url || up.fileUrl || up.previewUrl)) || "";
           if (!up || !up.ok || !uploadedUrl) {
             showToast("PNG upload failed — update Apps Script with uploadVenuePng or paste URL");
             return;
@@ -2252,13 +2263,14 @@
         if (editingVenueId) {
           const idx = venuesList.findIndex(v => v.id === editingVenueId);
           if (idx !== -1) {
-            venuesList[idx] = { ...venuesList[idx], title, location, fileName, mimeType, url: shareableUrl };
+            venuesList[idx] = { ...venuesList[idx], title, name: title, location, fileName, mimeType, url: shareableUrl };
           }
           showToast("Venue updated!");
         } else {
           venuesList.unshift({
             id: "ven_" + Date.now(),
             title,
+            name: title,
             location,
             fileName,
             mimeType,
