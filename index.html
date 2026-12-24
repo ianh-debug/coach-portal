@@ -135,37 +135,9 @@
           </div>
 
           <div class="grid grid-cols-2 gap-3.5">
-            <button type="button" data-open-view="viewMatchTracker" data-feature="matchTracker" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
-              <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center group-hover:bg-rose-500 group-hover:text-white transition">
-                  <i data-lucide="timer" class="w-6 h-6"></i>
-                </div>
-                <span id="matchTrackerBadge" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">0-0</span>
-              </div>
-              <div class="mt-3">
-                <h4 class="font-bold text-slate-900 text-sm">Match Scorer</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">Clock, goals &amp; WhatsApp</p>
-              </div>
-            </button>
-
-            <button type="button" data-open-view="viewSquad" data-feature="squad" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
-              <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center group-hover:bg-cyan-500 group-hover:text-white transition">
-                  <i data-lucide="shirt" class="w-6 h-6"></i>
-                </div>
-                <span id="squadCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-700 text-[10px] font-bold">0</span>
-              </div>
-              <div class="mt-3">
-                <h4 class="font-bold text-slate-900 text-sm">Squad Players</h4>
-                <p class="text-[11px] text-slate-500 mt-0.5">Names &amp; squad numbers</p>
-              </div>
-            </button>
-
             <button type="button" data-open-view="viewMatchSheets" data-feature="matchSheets" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
-              <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition">
-                  <i data-lucide="clipboard-list" class="w-6 h-6"></i>
-                </div>
+              <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition">
+                <i data-lucide="clipboard-list" class="w-6 h-6"></i>
               </div>
               <div class="mt-3">
                 <h4 class="font-bold text-slate-900 text-sm">Match Sheets</h4>
@@ -187,10 +159,8 @@
             </button>
 
             <button type="button" data-open-view="viewDocs" data-feature="docs" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
-              <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-500 group-hover:text-white transition">
-                  <i data-lucide="file-text" class="w-6 h-6"></i>
-                </div>
+              <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-500 group-hover:text-white transition">
+                <i data-lucide="file-text" class="w-6 h-6"></i>
               </div>
               <div class="mt-3">
                 <h4 class="font-bold text-slate-900 text-sm">Documents</h4>
@@ -199,10 +169,8 @@
             </button>
 
             <button type="button" data-open-view="viewExpenses" data-feature="expenses" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
-              <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition">
-                  <i data-lucide="receipt" class="w-6 h-6"></i>
-                </div>
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition">
+                <i data-lucide="receipt" class="w-6 h-6"></i>
               </div>
               <div class="mt-3">
                 <h4 class="font-bold text-slate-900 text-sm">Expenses</h4>
@@ -236,6 +204,7 @@
               </div>
             </button>
 
+            <!-- VENUES TILE -->
             <button type="button" data-open-view="viewVenues" data-feature="venues" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
               <div class="flex items-start justify-between">
                 <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white transition">
@@ -250,10 +219,8 @@
             </button>
 
             <button type="button" data-open-view="viewSocial" data-feature="social" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
-              <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:bg-pink-500 group-hover:text-white transition">
-                  <i data-lucide="share-2" class="w-6 h-6"></i>
-                </div>
+              <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center group-hover:bg-pink-500 group-hover:text-white transition">
+                <i data-lucide="share-2" class="w-6 h-6"></i>
               </div>
               <div class="mt-3">
                 <h4 class="font-bold text-slate-900 text-sm">Social &amp; Store</h4>
@@ -280,167 +247,10 @@
             </button>
           </div>
 
-          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v2.8</p>
+          <p class="text-center text-[11px] text-slate-400 pt-2">Matthiola JFC &bull; Coach Hub v2.5</p>
         </div>
 
-        <!-- VIEW: SQUAD PLAYERS -->
-        <div id="viewSquad" class="hidden animate-fade-up space-y-4">
-          <div class="flex items-center gap-3">
-            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
-              <i data-lucide="arrow-left" class="w-5 h-5"></i>
-            </button>
-            <div class="min-w-0">
-              <h3 class="font-extrabold text-slate-900 text-lg leading-tight truncate">Squad Players</h3>
-              <p id="squadContextSubtitle" class="text-xs text-slate-500 truncate">Save player names &amp; shirt numbers</p>
-            </div>
-          </div>
-
-          <div id="squadOwnerPickerWrap" class="hidden bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-1.5">
-            <label for="squadCoachSelect" class="block text-[11px] font-bold text-slate-700">Viewing Squad For Coach</label>
-            <select id="squadCoachSelect" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
-          </div>
-
-          <form id="addPlayerForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
-            <h4 id="playerFormHeading" class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <i data-lucide="user-plus" class="w-4 h-4 text-cyan-600"></i> Add Player
-            </h4>
-            <div class="grid grid-cols-4 gap-2">
-              <input id="playerNumberInput" type="number" min="0" max="99" placeholder="#" required class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-center focus:outline-none focus:ring-2 focus:ring-cyan-500">
-              <input id="playerNameInput" type="text" placeholder="Player Name" required class="col-span-3 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="submit" id="savePlayerBtn" class="flex-1 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Save Player</button>
-              <button type="button" id="cancelPlayerEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">Cancel</button>
-            </div>
-          </form>
-
-          <div id="squadListContainer" class="space-y-2"></div>
-        </div>
-
-        <!-- VIEW: MATCH SCORER (TOUCHLINE FRIENDLY) -->
-        <div id="viewMatchTracker" class="hidden animate-fade-up space-y-4">
-          <div class="flex items-center gap-3">
-            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
-              <i data-lucide="arrow-left" class="w-5 h-5"></i>
-            </button>
-            <div class="min-w-0">
-              <h3 class="font-extrabold text-slate-900 text-lg leading-tight truncate">Match Scorer</h3>
-              <p class="text-xs text-slate-500 truncate">Start clock, log goals, HT/FT &amp; send WhatsApp</p>
-            </div>
-          </div>
-
-          <div id="matchOwnerPickerWrap" class="hidden bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-1.5">
-            <label for="matchSquadCoachSelect" class="block text-[11px] font-bold text-slate-700">Player List Source</label>
-            <select id="matchSquadCoachSelect" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
-          </div>
-
-          <!-- Match Setup -->
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-2">
-            <div class="grid grid-cols-2 gap-2">
-              <input id="matchOpponentInput" type="text" placeholder="Opponent name" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
-              <input id="matchDateInput" type="date" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
-            </div>
-            <input id="coachWhatsappInput" type="tel" inputmode="tel" placeholder="Coach WhatsApp number (optional, e.g. 447700900123)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-orange-500">
-          </div>
-
-          <!-- Scoreboard & Clock -->
-          <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-md space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span id="matchPeriodBadge" class="px-2.5 py-1 rounded-full bg-slate-800 text-orange-400 text-[11px] font-extrabold uppercase tracking-wider">Ready</span>
-              <span id="matchClockDisplay" class="font-mono text-2xl font-black text-white">00:00</span>
-              <span id="htScorePill" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">HT 0-0</span>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 py-1">
-              <div class="text-center flex-1 min-w-0">
-                <p id="matchHomeLabel" class="text-xs font-bold text-orange-400 uppercase truncate">Matthiola</p>
-                <p id="homeScoreDisplay" class="text-5xl font-black mt-1">0</p>
-              </div>
-              <div class="text-slate-500 font-black text-2xl px-1">-</div>
-              <div class="text-center flex-1 min-w-0">
-                <p id="matchAwayLabel" class="text-xs font-bold text-slate-300 uppercase truncate">Opponent</p>
-                <p id="awayScoreDisplay" class="text-5xl font-black mt-1">0</p>
-              </div>
-            </div>
-
-            <!-- Primary Clock Controls -->
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" id="clockStartBtn" class="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold active:scale-95 transition">Start</button>
-              <button type="button" id="clockHalfTimeBtn" class="py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold active:scale-95 transition disabled:opacity-40">Half Time</button>
-              <button type="button" id="clockFullTimeBtn" class="py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-extrabold active:scale-95 transition disabled:opacity-40">Full Time</button>
-            </div>
-          </div>
-
-          <!-- Big Goal Buttons -->
-          <div class="grid grid-cols-2 gap-3">
-            <button type="button" id="openMatthiolaGoalBtn" class="py-4 px-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm shadow-sm active:scale-95 transition flex flex-col items-center justify-center gap-1">
-              <i data-lucide="plus-circle" class="w-5 h-5"></i>
-              <span>Add Matthiola Goal</span>
-            </button>
-            <button type="button" id="addOppositionGoalBtn" class="py-4 px-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm shadow-sm active:scale-95 transition flex flex-col items-center justify-center gap-1">
-              <i data-lucide="plus-circle" class="w-5 h-5 text-rose-400"></i>
-              <span>Add Opposition Goal</span>
-            </button>
-          </div>
-
-          <!-- Inline Matthiola Goal Picker -->
-          <div id="matthiolaGoalPanel" class="hidden bg-white rounded-2xl p-4 border-2 border-orange-400 shadow-md space-y-3 animate-fade-up">
-            <div class="flex items-center justify-between">
-              <h4 class="font-extrabold text-slate-900 text-sm">Matthiola Goal Details</h4>
-              <button type="button" id="closeMatthiolaGoalBtn" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100" aria-label="Close goal picker">
-                <i data-lucide="x" class="w-4 h-4"></i>
-              </button>
-            </div>
-
-            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer">
-              <input id="ownGoalCheckbox" type="checkbox" class="w-4 h-4 rounded accent-orange-600">
-              <span class="text-xs font-bold text-amber-950">Own Goal (Opposition)</span>
-            </label>
-
-            <div id="scorerAssistFields" class="space-y-2.5">
-              <div>
-                <label for="goalScorerSelect" class="block text-[11px] font-bold text-slate-700 mb-1">Who scored?</label>
-                <select id="goalScorerSelect" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800"></select>
-              </div>
-              <div>
-                <label for="goalAssistSelect" class="block text-[11px] font-bold text-slate-700 mb-1">Who assisted? (optional)</label>
-                <select id="goalAssistSelect" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800"></select>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button type="button" id="confirmMatthiolaGoalBtn" class="flex-1 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-extrabold transition">Save Goal (+1)</button>
-              <button type="button" id="cancelMatthiolaGoalBtn" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Cancel</button>
-            </div>
-          </div>
-
-          <!-- Events Timeline -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
-            <div class="flex items-center justify-between">
-              <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">Match Timeline</h4>
-              <span id="matchEventsCount" class="text-[11px] text-slate-400">0</span>
-            </div>
-            <div id="matchEventsList" class="space-y-1.5"></div>
-          </div>
-
-          <!-- Send on WhatsApp & Wipe -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between">
-              <label for="matchSummaryPreview" class="text-xs font-bold text-slate-700">WhatsApp Summary</label>
-              <button type="button" id="wipeMatchBtn" class="text-xs font-bold text-rose-600 hover:underline">Wipe Match</button>
-            </div>
-            <textarea id="matchSummaryPreview" rows="12" readonly class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 resize-none"></textarea>
-            <div class="flex items-center gap-2">
-              <button type="button" id="sendWhatsappBtn" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                <span>Send WhatsApp &amp; Wipe</span>
-              </button>
-              <button type="button" id="copySummaryBtn" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Copy</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- VIEW: DIGITAL ID SHEETS -->
+        <!-- VIEW: DIGITAL ID SHEETS (PER COACH) -->
         <div id="viewIdSheets" class="hidden animate-fade-up space-y-4">
           <div class="flex items-center gap-3">
             <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
@@ -489,7 +299,7 @@
         </div>
 
         <!-- VIEW: EXPENSES -->
-        <div id="viewExpenses" class="hidden animate-fade-up flex flex-1 min-h-0 -m-5">
+        <div id="viewExpenses" class="hidden animate-fade-up flex flex-col flex-1 min-h-0 -m-5">
           <div class="flex items-center justify-between gap-3 px-4 py-3 bg-white border-b border-slate-200 shrink-0">
             <div class="flex items-center gap-3 min-w-0">
               <button type="button" data-back-home class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
@@ -657,6 +467,7 @@
               </div>
             </button>
 
+            <!-- ADMIN VENUES TILE -->
             <button type="button" data-open-view="viewAdminVenues" class="col-span-2 group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-300 active:scale-[0.98] transition text-left flex items-center justify-between">
               <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white transition">
@@ -715,16 +526,16 @@
               <i data-lucide="user-plus" class="w-4 h-4 text-orange-500"></i> <span id="coachFormHeading">Add New Coach</span>
             </h4>
             <div class="grid grid-cols-3 gap-2">
-              <input id="newCoachName" type="text" placeholder="Coach / Parent Name" required class="col-span-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <input id="newCoachName" type="text" placeholder="Coach Name" required class="col-span-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
               <input id="newCoachPin" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN" required class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-center focus:outline-none focus:ring-2 focus:ring-orange-500">
             </div>
             <input id="newCoachTeam" type="text" placeholder="Team (e.g. Matthiola U16 Rangers)" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
             <select id="newCoachRole" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
               <option value="Coach">Coach</option>
-              <option value="Parent">Parent / Scorer</option>
               <option value="Admin">Admin (can manage coaches, ID sheets, venues, news, events &amp; docs)</option>
             </select>
 
+            <!-- ASSIGNED SQUAD LISTS (SHOWN WHEN EDITING A COACH) -->
             <div id="coachAssignedSquadsPanel" class="hidden pt-2 border-t border-slate-100 space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-700">Assigned Squad Lists</span>
@@ -733,6 +544,7 @@
               <div id="coachAssignedSquadsList" class="space-y-1.5"></div>
             </div>
 
+            <!-- FEATURE-BASED TILE ACCESS CHECKBOXES -->
             <div class="pt-2 border-t border-slate-100 space-y-2">
               <div class="flex items-center justify-between">
                 <label class="text-xs font-bold text-slate-700">Tile &amp; Feature Access</label>
@@ -870,7 +682,7 @@
           </div>
         </div>
 
-        <!-- ADMIN SUB-VIEW: EVENTS -->
+        <!-- ADMIN SUB-VIEW: EVENTS (MULTI-DATE) -->
         <div id="viewAdminEvents" class="hidden animate-fade-up space-y-4">
           <div class="flex items-center gap-3">
             <button type="button" data-back-admin class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
@@ -959,7 +771,7 @@
           </div>
         </div>
 
-        <!-- ADMIN SUB-VIEW: APP URLS -->
+        <!-- ADMIN SUB-VIEW: APP URLS (SUPER ADMIN ONLY) -->
         <div id="viewAdminUrls" class="hidden animate-fade-up space-y-4">
           <div class="flex items-center gap-3">
             <button type="button" data-back-admin class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
@@ -993,11 +805,11 @@
         <button type="button" data-open-view="viewDashboard" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-orange-600 transition">
           <i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] font-bold">Home</span>
         </button>
-        <button type="button" data-open-view="viewMatchTracker" data-feature="matchTracker" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
-          <i data-lucide="timer" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Scorer</span>
+        <button type="button" data-open-view="viewMatchSheets" data-feature="matchSheets" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+          <i data-lucide="clipboard-list" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Sheets</span>
         </button>
-        <button type="button" data-open-view="viewSquad" data-feature="squad" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
-          <i data-lucide="shirt" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Squad</span>
+        <button type="button" data-open-view="viewIdSheets" data-feature="idSheets" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
+          <i data-lucide="id-card" class="w-5 h-5"></i><span class="text-[10px] font-semibold">ID Sheets</span>
         </button>
         <button type="button" data-open-view="viewExpenses" data-feature="expenses" class="bottom-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400 hover:text-slate-700 transition">
           <i data-lucide="receipt" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Expenses</span>
@@ -1066,8 +878,6 @@
     };
 
     const FEATURES = [
-      { key: "matchTracker", label: "Match Scorer", viewId: "viewMatchTracker" },
-      { key: "squad", label: "Squad Players", viewId: "viewSquad" },
       { key: "matchSheets", label: "Match Sheets", viewId: "viewMatchSheets" },
       { key: "idSheets", label: "Digital ID Sheets", viewId: "viewIdSheets" },
       { key: "docs", label: "Documents", viewId: "viewDocs" },
@@ -1090,8 +900,6 @@
       DOCS: "matthiola_docs_v1",
       VENUES: "matthiola_venues_v1",
       ID_SHEETS: "matthiola_id_sheets_v1",
-      SQUAD: "matthiola_squad_v1",
-      LIVE_MATCH: "matthiola_live_match_v2",
       DOC_CATEGORIES: "matthiola_doc_categories_v1",
       SESSION: "matthiola_session_v2",
       LAST_ACTIVITY: "matthiola_last_activity_v1"
@@ -1113,26 +921,6 @@
     let docsList = [];
     let venuesList = [];
     let idSheetsList = [];
-    let squadPlayers = [];
-    let selectedSquadCoachId = "";
-    let editingPlayerId = null;
-
-    // period: "ready" | "1h" | "ht" | "2h" | "ft"
-    let liveMatch = {
-      opponent: "",
-      date: new Date().toISOString().slice(0, 10),
-      coachPhone: "",
-      homeScore: 0,
-      awayScore: 0,
-      htHomeScore: null,
-      htAwayScore: null,
-      period: "ready",
-      elapsedSec: 0,
-      running: false,
-      events: []
-    };
-    let matchClockIntervalId = null;
-
     let customDocCategories = [];
     let activeDocCategory = "All";
     let activeNewsCategory = "All";
@@ -1204,7 +992,12 @@
       const list = document.getElementById("coachAssignedSquadsList");
       if (!panel || !list) return;
 
-      if (!coachId) { panel.classList.add("hidden"); list.innerHTML = ""; return; }
+      if (!coachId) {
+        panel.classList.add("hidden");
+        list.innerHTML = "";
+        return;
+      }
+
       const assigned = idSheetsList.filter(s => s.coachId === coachId);
       panel.classList.remove("hidden");
 
@@ -1249,8 +1042,6 @@
 
     const views = [
       "viewDashboard",
-      "viewMatchTracker",
-      "viewSquad",
       "viewIdSheets",
       "viewVenues",
       "viewMatchSheets",
@@ -1286,20 +1077,31 @@
     function parseEventDates(raw) {
       const s = String(raw || "").trim();
       if (!s) return [];
-      if (/\bGMT[+-]?\d{0,4}\b/i.test(s) && !s.includes(",")) return [toIsoDate(s)].filter(Boolean);
-      return Array.from(new Set(s.split(",").map(p => toIsoDate(p.trim())).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+      if (/\bGMT[+-]?\d{0,4}\b/i.test(s) && !s.includes(",")) {
+        return [toIsoDate(s)].filter(Boolean);
+      }
+      return Array.from(new Set(
+        s.split(",")
+          .map(part => toIsoDate(part.trim()))
+          .filter(Boolean)
+      )).sort((a, b) => a.localeCompare(b));
     }
 
     function formatDisplayDate(raw) {
       const iso = toIsoDate(raw);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return String(raw || "");
       const [y, m, d] = iso.split("-").map(Number);
-      return new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      return new Date(y, m - 1, d).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
     }
 
     function formatEventDates(raw) {
       const dates = parseEventDates(raw);
-      return dates.length ? dates.map(formatDisplayDate).join(" &bull; ") : String(raw || "");
+      if (!dates.length) return String(raw || "");
+      return dates.map(formatDisplayDate).join(" &bull; ");
     }
 
     function addExtraDateInput(value = "") {
@@ -1320,16 +1122,29 @@
     function normalizeMediaUrl(rawUrl) {
       const clean = String(rawUrl || "").trim();
       if (!clean || clean.startsWith("data:") || clean.startsWith("blob:")) return "";
-      const driveMatch = clean.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i) || clean.match(/[?&]id=([^&#]+)/i);
+
+      const driveMatch =
+        clean.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i) ||
+        clean.match(/[?&]id=([^&#]+)/i);
       if (clean.includes("drive.google.com") && driveMatch && driveMatch[1]) {
         return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
       }
+
       if (/^https?:\/\//i.test(clean)) return clean;
-      try { return new URL(encodeURI(clean), window.location.href).toString(); } catch { return ""; }
+
+      try {
+        return new URL(encodeURI(clean), window.location.href).toString();
+      } catch {
+        return "";
+      }
     }
 
+    const normalizePdfUrl = normalizeMediaUrl;
+
     function isImageVenue(venueOrUrl) {
-      const raw = typeof venueOrUrl === "string" ? venueOrUrl : `${venueOrUrl?.fileName || ""} ${venueOrUrl?.url || ""}`;
+      const raw = typeof venueOrUrl === "string"
+        ? venueOrUrl
+        : `${venueOrUrl?.fileName || ""} ${venueOrUrl?.url || ""}`;
       if (/\.(png|jpe?g|webp|gif)(\?|#|$)/i.test(raw)) return true;
       if (/drive\.google\.com\/thumbnail\?/i.test(raw)) return true;
       if (typeof venueOrUrl === "object" && /^image\//i.test(venueOrUrl?.mimeType || "")) return true;
@@ -1340,8 +1155,10 @@
       document.getElementById("pdfViewerModal").classList.add("hidden");
       const frame = document.getElementById("pdfModalFrame");
       const img = document.getElementById("venueImageFrame");
-      frame.removeAttribute("src"); frame.classList.add("hidden");
-      img.removeAttribute("src"); img.classList.add("hidden");
+      frame.removeAttribute("src");
+      frame.classList.add("hidden");
+      img.removeAttribute("src");
+      img.classList.add("hidden");
     }
 
     let toastTimeout;
@@ -1353,13 +1170,17 @@
       toastTimeout = setTimeout(() => toast.classList.add("opacity-0", "translate-y-3"), 2800);
     }
 
-    function clearIdleTimer() { if (idleTimerId) { clearTimeout(idleTimerId); idleTimerId = null; } }
+    function clearIdleTimer() {
+      if (idleTimerId) { clearTimeout(idleTimerId); idleTimerId = null; }
+    }
+
     function handleIdleLogout() {
       if (!currentCoach) return;
       logout();
       loginError.textContent = "Logged out after 3 minutes of inactivity.";
       showToast("Session timed out");
     }
+
     function recordActivity() {
       if (!currentCoach) return;
       try { sessionStorage.setItem(STORAGE_KEYS.LAST_ACTIVITY, String(Date.now())); } catch {}
@@ -1387,7 +1208,6 @@
           if (Array.isArray(data.news)) newsItems = data.news;
           if (Array.isArray(data.events)) eventsList = data.events;
           if (Array.isArray(data.documents)) docsList = data.documents;
-          if (Array.isArray(data.squad)) squadPlayers = data.squad;
           if (Array.isArray(data.venues)) {
             venuesList = data.venues
               .map(v => {
@@ -1407,7 +1227,6 @@
           updateBadges();
           refreshDocCategoryOptions();
           refreshIdSheetCoachOptions();
-          refreshSquadCoachPickers();
           if (editingCoachId) renderCoachAssignedSquads(editingCoachId);
           if (currentCoach) {
             const refreshedMe = coaches.find(c => c.id === currentCoach.id);
@@ -1416,8 +1235,6 @@
               sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentCoach));
               applyFeatureVisibility();
             }
-            if (!document.getElementById("viewSquad").classList.contains("hidden")) renderSquadList();
-            if (!document.getElementById("viewMatchTracker").classList.contains("hidden")) renderMatchTracker();
             if (!document.getElementById("viewIdSheets").classList.contains("hidden")) renderIdSheetsBoard();
             if (!document.getElementById("viewVenues").classList.contains("hidden")) renderVenuesBoard();
             if (!document.getElementById("viewEvents").classList.contains("hidden")) renderEventsBoard();
@@ -1440,16 +1257,13 @@
         localStorage.setItem(STORAGE_KEYS.NEWS, JSON.stringify(newsItems));
         localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(eventsList));
         localStorage.setItem(STORAGE_KEYS.DOCS, JSON.stringify(docsList));
-        localStorage.setItem(STORAGE_KEYS.SQUAD, JSON.stringify(squadPlayers));
-        localStorage.setItem(STORAGE_KEYS.VENUES, JSON.stringify(venuesList.filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"))));
-        localStorage.setItem(STORAGE_KEYS.ID_SHEETS, JSON.stringify(idSheetsList.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"))));
+        const shareableVenues = venuesList.filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"));
+        localStorage.setItem(STORAGE_KEYS.VENUES, JSON.stringify(shareableVenues));
+        const shareableSheets = idSheetsList.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"));
+        localStorage.setItem(STORAGE_KEYS.ID_SHEETS, JSON.stringify(shareableSheets));
         localStorage.setItem(STORAGE_KEYS.DOC_CATEGORIES, JSON.stringify(customDocCategories));
         localStorage.setItem(STORAGE_KEYS.URLS, JSON.stringify(appUrls));
       } catch {}
-    }
-
-    function persistLiveMatch() {
-      try { localStorage.setItem(STORAGE_KEYS.LIVE_MATCH, JSON.stringify(liveMatch)); } catch {}
     }
 
     function loadState() {
@@ -1458,17 +1272,16 @@
         newsItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.NEWS)) || [...DEFAULT_NEWS];
         eventsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.EVENTS)) || [];
         docsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOCS)) || [];
-        squadPlayers = JSON.parse(localStorage.getItem(STORAGE_KEYS.SQUAD)) || [];
-        const savedMatch = JSON.parse(localStorage.getItem(STORAGE_KEYS.LIVE_MATCH));
-        if (savedMatch && typeof savedMatch === "object") {
-          liveMatch = { ...liveMatch, ...savedMatch, events: Array.isArray(savedMatch.events) ? savedMatch.events : [], running: false };
-        }
         const cachedVenues = JSON.parse(localStorage.getItem(STORAGE_KEYS.VENUES));
         venuesList = Array.isArray(cachedVenues)
-          ? cachedVenues.map(v => ({ ...v, title: String(v.title || v.name || "").trim(), name: String(v.name || v.title || "").trim() })).filter(v => v.title && v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"))
+          ? cachedVenues
+              .map(v => ({ ...v, title: String(v.title || v.name || "").trim(), name: String(v.name || v.title || "").trim() }))
+              .filter(v => v.title && v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"))
           : [];
         const cachedSheets = JSON.parse(localStorage.getItem(STORAGE_KEYS.ID_SHEETS));
-        idSheetsList = Array.isArray(cachedSheets) ? cachedSheets.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:")) : [...DEFAULT_ID_SHEETS];
+        idSheetsList = Array.isArray(cachedSheets)
+          ? cachedSheets.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"))
+          : [...DEFAULT_ID_SHEETS];
         customDocCategories = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOC_CATEGORIES)) || [];
         appUrls = { ...APP_CONFIG, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.URLS)) || {}) };
 
@@ -1491,7 +1304,6 @@
         newsItems = [...DEFAULT_NEWS];
         venuesList = [];
         idSheetsList = [...DEFAULT_ID_SHEETS];
-        squadPlayers = [];
       }
       renderCoachFeatureCheckboxes(ALL_FEATURE_KEYS, false);
       renderCoachAssignedSquads(null);
@@ -1500,307 +1312,18 @@
       syncFromSheets();
     }
 
-    function getActiveSquadOwnerId() {
-      if (selectedSquadCoachId) return selectedSquadCoachId;
-      if (currentCoach) return currentCoach.id;
-      return "c1";
+    function getMyIdSheets() {
+      if (!currentCoach) return [];
+      return idSheetsList.filter(s => s.coachId === currentCoach.id);
     }
-
-    function getSquadForOwner(coachId) {
-      return squadPlayers
-        .filter(p => p.coachId === coachId)
-        .sort((a, b) => Number(a.number) - Number(b.number) || String(a.name).localeCompare(String(b.name)));
-    }
-
-    function refreshSquadCoachPickers() {
-      const wrapSquad = document.getElementById("squadOwnerPickerWrap");
-      const selSquad = document.getElementById("squadCoachSelect");
-      const wrapMatch = document.getElementById("matchOwnerPickerWrap");
-      const selMatch = document.getElementById("matchSquadCoachSelect");
-      if (!currentCoach) return;
-
-      const ownerCoaches = coaches.filter(c => c.active && c.role !== "Parent");
-      const fallbackId = ownerCoaches.some(c => c.id === currentCoach.id) ? currentCoach.id : (ownerCoaches[0]?.id || currentCoach.id);
-      if (!selectedSquadCoachId || !coaches.some(c => c.id === selectedSquadCoachId)) selectedSquadCoachId = fallbackId;
-
-      const showPicker = isAdminOrAbove() || currentCoach.role === "Parent";
-      const optionsHtml = ownerCoaches.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}${c.team ? " — " + escapeHtml(c.team) : ""}</option>`).join("");
-      if (wrapSquad && selSquad) { wrapSquad.classList.toggle("hidden", !showPicker || ownerCoaches.length <= 1); selSquad.innerHTML = optionsHtml; selSquad.value = selectedSquadCoachId; }
-      if (wrapMatch && selMatch) { wrapMatch.classList.toggle("hidden", !showPicker || ownerCoaches.length <= 1); selMatch.innerHTML = optionsHtml; selMatch.value = selectedSquadCoachId; }
-    }
-
-    function saveSquad() {
-      persistLocalCache();
-      apiPost({ action: "saveSquad", squad: squadPlayers }).catch(() => {});
-    }
-
-    function resetPlayerForm() {
-      editingPlayerId = null;
-      document.getElementById("addPlayerForm").reset();
-      document.getElementById("playerFormHeading").innerHTML = `<i data-lucide="user-plus" class="w-4 h-4 text-cyan-600"></i> Add Player`;
-      document.getElementById("savePlayerBtn").textContent = "Save Player";
-      document.getElementById("cancelPlayerEditBtn").classList.add("hidden");
-      lucide.createIcons();
-    }
-
-    function renderSquadList() {
-      refreshSquadCoachPickers();
-      const ownerId = getActiveSquadOwnerId();
-      const owner = coaches.find(c => c.id === ownerId);
-      const sub = document.getElementById("squadContextSubtitle");
-      if (sub) sub.textContent = owner ? `${owner.name}${owner.team ? " • " + owner.team : ""}` : "Save player names & shirt numbers";
-
-      const players = getSquadForOwner(ownerId);
-      const container = document.getElementById("squadListContainer");
-      if (!players.length) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No players saved yet</p><p class="text-xs text-slate-500 mt-1">Add squad numbers and names above so parents can pick scorers.</p></div>`;
-        return;
-      }
-
-      container.innerHTML = players.map(p => `
-        <div class="bg-white rounded-2xl px-4 py-3 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-800 font-mono font-black text-sm flex items-center justify-center shrink-0">#${escapeHtml(p.number)}</span>
-            <p class="font-bold text-slate-900 text-sm truncate">${escapeHtml(p.name)}</p>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="editPlayer('${escapeHtml(p.id)}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Edit player"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-            <button type="button" onclick="deletePlayer('${escapeHtml(p.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" aria-label="Delete player"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-          </div>
-        </div>
-      `).join("");
-      lucide.createIcons();
-    }
-
-    window.editPlayer = id => {
-      const p = squadPlayers.find(x => x.id === id);
-      if (!p) return;
-      editingPlayerId = id;
-      selectedSquadCoachId = p.coachId;
-      refreshSquadCoachPickers();
-      document.getElementById("playerNumberInput").value = p.number;
-      document.getElementById("playerNameInput").value = p.name;
-      document.getElementById("playerFormHeading").innerHTML = `<i data-lucide="pencil" class="w-4 h-4 text-cyan-600"></i> Edit Player`;
-      document.getElementById("savePlayerBtn").textContent = "Update Player";
-      document.getElementById("cancelPlayerEditBtn").classList.remove("hidden");
-      lucide.createIcons();
-    };
-
-    window.deletePlayer = id => {
-      if (editingPlayerId === id) resetPlayerForm();
-      squadPlayers = squadPlayers.filter(p => p.id !== id);
-      saveSquad(); updateBadges(); renderSquadList(); showToast("Player removed");
-    };
-
-    // Match Clock & Goal Helpers
-    function formatClock(sec) {
-      const mins = String(Math.floor(sec / 60)).padStart(2, "0");
-      const rem = String(sec % 60).padStart(2, "0");
-      return `${mins}:${rem}`;
-    }
-
-    function currentMinuteStamp() {
-      const mins = Math.floor(liveMatch.elapsedSec / 60);
-      if (mins <= 0) return liveMatch.period === "2h" ? "46'" : "";
-      return `${mins}'`;
-    }
-
-    function startClockInterval() {
-      if (matchClockIntervalId) clearInterval(matchClockIntervalId);
-      liveMatch.running = true;
-      matchClockIntervalId = setInterval(() => {
-        liveMatch.elapsedSec++;
-        document.getElementById("matchClockDisplay").textContent = formatClock(liveMatch.elapsedSec);
-        if (liveMatch.elapsedSec % 15 === 0) persistLiveMatch();
-      }, 1000);
-    }
-
-    function stopClockInterval() {
-      liveMatch.running = false;
-      if (matchClockIntervalId) { clearInterval(matchClockIntervalId); matchClockIntervalId = null; }
-    }
-
-    function buildWhatsappSummary() {
-      const ownerId = getActiveSquadOwnerId();
-      const owner = coaches.find(c => c.id === ownerId);
-      const teamName = owner?.team || "Matthiola JFC";
-      const opp = (liveMatch.opponent || "Opponent").trim();
-
-      const goalCounts = new Map();
-      const assistCounts = new Map();
-      const dataLines = [];
-
-      const tally = (map, rawName) => {
-        const name = String(rawName || "").trim();
-        if (!name) return;
-        map.set(name, (map.get(name) || 0) + 1);
-      };
-
-      const formatCounts = map => {
-        if (!map.size) return ["None"];
-        return Array.from(map.entries())
-          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-          .map(([name, count]) => `${name} x${count}`);
-      };
-
-      liveMatch.events.forEach(ev => {
-        const time = ev.minute || (typeof ev.elapsedSec === "number" ? formatClock(ev.elapsedSec) : "00:00");
-
-        if (ev.team === "away") {
-          dataLines.push(`${time} - ${opp} (${ev.scorerLabel || "Goal"})`);
-          return;
-        }
-
-        if (!ev.isOwnGoal && ev.scorerLabel !== "Own Goal") {
-          const fallbackName = ev.scorerName || (ev.scorerLabel || "").replace(/^#\d+\s*/, "").trim();
-          if (fallbackName && fallbackName !== "Goal") tally(goalCounts, fallbackName);
-        }
-
-        const fallbackAssist = ev.assistName || (ev.assistLabel || "").replace(/^#\d+\s*/, "").trim();
-        if (fallbackAssist) tally(assistCounts, fallbackAssist);
-
-        const assistText = ev.assistLabel ? ` | Assist: ${ev.assistLabel}` : "";
-        dataLines.push(`${time} - ${ev.scorerLabel}${assistText}`);
-      });
-
-      const lines = [
-        `FT: ${teamName} ${liveMatch.homeScore} - ${liveMatch.awayScore} ${opp}`,
-        "",
-        "Summary:",
-        "Goals:",
-        ...formatCounts(goalCounts),
-        "",
-        "Assists:",
-        ...formatCounts(assistCounts)
-      ];
-
-      if (dataLines.length) {
-        lines.push("", "Data:", ...dataLines);
-      }
-
-      return lines.join("\n");
-    }
-
-    function renderMatchTracker() {
-      refreshSquadCoachPickers();
-      const ownerId = getActiveSquadOwnerId();
-      const owner = coaches.find(c => c.id === ownerId);
-      const opp = (liveMatch.opponent || "Opponent").trim() || "Opponent";
-
-      document.getElementById("matchHomeLabel").textContent = owner?.team || "Matthiola";
-      document.getElementById("matchAwayLabel").textContent = opp;
-      document.getElementById("matchOpponentInput").value = liveMatch.opponent || "";
-      document.getElementById("matchDateInput").value = liveMatch.date || "";
-      document.getElementById("coachWhatsappInput").value = liveMatch.coachPhone || "";
-
-      document.getElementById("homeScoreDisplay").textContent = String(liveMatch.homeScore);
-      document.getElementById("awayScoreDisplay").textContent = String(liveMatch.awayScore);
-      document.getElementById("matchClockDisplay").textContent = formatClock(liveMatch.elapsedSec);
-
-      const periodBadge = document.getElementById("matchPeriodBadge");
-      const labels = { ready: "Ready", "1h": "1st Half", ht: "Half Time", "2h": "2nd Half", ft: "Full Time" };
-      periodBadge.textContent = labels[liveMatch.period] || "Ready";
-
-      const htPill = document.getElementById("htScorePill");
-      if (liveMatch.htHomeScore !== null) {
-        htPill.textContent = `HT ${liveMatch.htHomeScore}-${liveMatch.htAwayScore}`;
-        htPill.classList.remove("hidden");
-      } else {
-        htPill.classList.add("hidden");
-      }
-
-      const startBtn = document.getElementById("clockStartBtn");
-      const htBtn = document.getElementById("clockHalfTimeBtn");
-      const ftBtn = document.getElementById("clockFullTimeBtn");
-
-      if (liveMatch.period === "ready") {
-        startBtn.textContent = "Start";
-        htBtn.disabled = true;
-        ftBtn.disabled = true;
-      } else if (liveMatch.period === "1h") {
-        startBtn.textContent = liveMatch.running ? "Pause" : "Resume";
-        htBtn.disabled = false;
-        ftBtn.disabled = false;
-      } else if (liveMatch.period === "ht") {
-        startBtn.textContent = "Restart 2nd";
-        htBtn.disabled = true;
-        ftBtn.disabled = false;
-      } else if (liveMatch.period === "2h") {
-        startBtn.textContent = liveMatch.running ? "Pause" : "Resume";
-        htBtn.disabled = true;
-        ftBtn.disabled = false;
-      } else {
-        startBtn.textContent = "FT Done";
-        htBtn.disabled = true;
-        ftBtn.disabled = true;
-      }
-
-      const players = getSquadForOwner(ownerId);
-      const scorerSel = document.getElementById("goalScorerSelect");
-      const assistSel = document.getElementById("goalAssistSelect");
-      const opts = players.map(p => `<option value="${escapeHtml(p.id)}">#${escapeHtml(p.number)} ${escapeHtml(p.name)}</option>`).join("");
-      scorerSel.innerHTML = opts || `<option value="">No squad players saved</option>`;
-      assistSel.innerHTML = `<option value="">No assist</option>${opts}`;
-
-      const eventsList = document.getElementById("matchEventsList");
-      document.getElementById("matchEventsCount").textContent = String(liveMatch.events.length);
-      if (!liveMatch.events.length) {
-        eventsList.innerHTML = `<p class="text-xs text-slate-400 py-1">No goals logged yet.</p>`;
-      } else {
-        eventsList.innerHTML = liveMatch.events.map(ev => `
-          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-            <div class="min-w-0">
-              <span class="font-mono font-bold ${ev.team === "away" ? "text-slate-600" : "text-orange-600"} mr-1.5">${escapeHtml(ev.minute || "")}</span>
-              <span class="font-bold text-slate-900">${escapeHtml(ev.scorerLabel)}</span>
-              ${ev.assistLabel ? `<span class="text-slate-500"> (Assist: ${escapeHtml(ev.assistLabel)})</span>` : ""}
-            </div>
-            <button type="button" onclick="removeMatchEvent('${escapeHtml(ev.id)}')" class="p-1 rounded text-rose-500 hover:bg-rose-50 shrink-0" aria-label="Remove goal"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
-          </div>
-        `).join("");
-      }
-
-      document.getElementById("matchSummaryPreview").value = buildWhatsappSummary();
-      lucide.createIcons();
-    }
-
-    window.removeMatchEvent = id => {
-      const ev = liveMatch.events.find(e => e.id === id);
-      if (!ev) return;
-      if (ev.team === "away") liveMatch.awayScore = Math.max(0, liveMatch.awayScore - 1);
-      else liveMatch.homeScore = Math.max(0, liveMatch.homeScore - 1);
-      liveMatch.events = liveMatch.events.filter(e => e.id !== id);
-      persistLiveMatch(); updateBadges(); renderMatchTracker();
-    };
-
-    function wipeMatch() {
-      stopClockInterval();
-      liveMatch = {
-        opponent: "",
-        date: new Date().toISOString().slice(0, 10),
-        coachPhone: liveMatch.coachPhone || "",
-        homeScore: 0,
-        awayScore: 0,
-        htHomeScore: null,
-        htAwayScore: null,
-        period: "ready",
-        elapsedSec: 0,
-        running: false,
-        events: []
-      };
-      document.getElementById("matthiolaGoalPanel").classList.add("hidden");
-      document.getElementById("ownGoalCheckbox").checked = false;
-      document.getElementById("scorerAssistFields").classList.remove("hidden");
-      persistLiveMatch();
-      renderMatchTracker();
-    }
-
-    function getMyIdSheets() { return currentCoach ? idSheetsList.filter(s => s.coachId === currentCoach.id) : []; }
 
     function getAllDocCategories() {
       const seen = new Map();
       [...DEFAULT_DOC_CATEGORIES, ...customDocCategories, ...docsList.map(d => (d.category || "").trim())].forEach(cat => {
         const clean = (cat || "").trim();
-        if (clean && !seen.has(clean.toLowerCase())) seen.set(clean.toLowerCase(), clean);
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (!seen.has(key)) seen.set(key, clean);
       });
       return Array.from(seen.values());
     }
@@ -1818,8 +1341,10 @@
     function refreshIdSheetCoachOptions() {
       const select = document.getElementById("idSheetCoachSelect");
       if (!select) return;
-      const eligible = coaches.filter(c => c.active && (isSuperAdmin() || c.role !== "Super Admin"));
-      select.innerHTML = eligible.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}${c.team ? " — " + escapeHtml(c.team) : ""}</option>`).join("");
+      const eligibleCoaches = coaches.filter(c => c.active && (isSuperAdmin() || c.role !== "Super Admin"));
+      select.innerHTML = eligibleCoaches.map(c =>
+        `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}${c.team ? " — " + escapeHtml(c.team) : ""}</option>`
+      ).join("");
     }
 
     function addDocCategory(rawName) {
@@ -1843,10 +1368,6 @@
       if (ib) ib.textContent = String(getMyIdSheets().length);
       const vb = document.getElementById("venuesCountBadge");
       if (vb) vb.textContent = String(venuesList.length);
-      const sb = document.getElementById("squadCountBadge");
-      if (sb) sb.textContent = String(getSquadForOwner(getActiveSquadOwnerId()).length);
-      const mb = document.getElementById("matchTrackerBadge");
-      if (mb) mb.textContent = `${liveMatch.homeScore}-${liveMatch.awayScore}`;
 
       const visibleCoaches = isSuperAdmin() ? coaches : coaches.filter(c => c.role !== "Super Admin");
       const ac = document.getElementById("adminCountCoaches");
@@ -1863,17 +1384,41 @@
       if (an) an.textContent = String(newsItems.length);
     }
 
-    function saveCoaches() { persistLocalCache(); apiPost({ action: "saveCoaches", coaches }).catch(() => showToast("Sync error saving coaches")); }
-    function saveIdSheets() { persistLocalCache(); apiPost({ action: "saveIdSheets", idSheets: idSheetsList.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:")) }).catch(() => showToast("Sync error saving ID sheets")); }
-    function saveVenues() { persistLocalCache(); apiPost({ action: "saveVenues", venues: venuesList.filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:")).map(v => ({ ...v, name: v.name || v.title || "", title: v.title || v.name || "" })) }).catch(() => showToast("Sync error saving venues")); }
-    function saveNews() { persistLocalCache(); apiPost({ action: "saveNews", news: newsItems }).catch(() => showToast("Sync error saving news")); }
-    function saveEvents() { persistLocalCache(); apiPost({ action: "saveEvents", events: eventsList }).catch(() => showToast("Sync error saving events")); }
-    function saveUrls() { if (!isSuperAdmin()) return; persistLocalCache(); apiPost({ action: "saveUrls", urls: { matchSheetsUrl: appUrls.matchSheetsUrl, expensesUrl: appUrls.expensesUrl } }).catch(() => showToast("Sync error saving URLs")); }
+    function saveCoaches() {
+      persistLocalCache();
+      apiPost({ action: "saveCoaches", coaches }).catch(() => showToast("Sync error saving coaches"));
+    }
+    function saveIdSheets() {
+      persistLocalCache();
+      const shareableSheets = idSheetsList.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"));
+      apiPost({ action: "saveIdSheets", idSheets: shareableSheets }).catch(() => showToast("Sync error saving ID sheets"));
+    }
+    function saveVenues() {
+      persistLocalCache();
+      const shareableVenues = venuesList
+        .filter(v => v.url && !v.url.startsWith("data:") && !v.url.startsWith("blob:"))
+        .map(v => ({ ...v, name: v.name || v.title || "", title: v.title || v.name || "" }));
+      apiPost({ action: "saveVenues", venues: shareableVenues }).catch(() => showToast("Sync error saving venues"));
+    }
+    function saveNews() {
+      persistLocalCache();
+      apiPost({ action: "saveNews", news: newsItems }).catch(() => showToast("Sync error saving news"));
+    }
+    function saveEvents() {
+      persistLocalCache();
+      apiPost({ action: "saveEvents", events: eventsList }).catch(() => showToast("Sync error saving events"));
+    }
+    function saveUrls() {
+      if (!isSuperAdmin()) return;
+      persistLocalCache();
+      apiPost({ action: "saveUrls", urls: { matchSheetsUrl: appUrls.matchSheetsUrl, expensesUrl: appUrls.expensesUrl } }).catch(() => showToast("Sync error saving URLs"));
+    }
 
     function toEmbedUrl(rawUrl) {
       const clean = (rawUrl || "").trim();
       if (!clean) return "";
-      try { const u = new URL(clean); u.searchParams.set("embed", "1"); return u.toString(); } catch { return clean.includes("?") ? `${clean}&embed=1` : `${clean}?embed=1`; }
+      try { const u = new URL(clean); u.searchParams.set("embed", "1"); return u.toString(); }
+      catch { return clean.includes("?") ? `${clean}&embed=1` : `${clean}?embed=1`; }
     }
 
     function updatePinDots() {
@@ -1886,62 +1431,104 @@
     }
 
     function triggerPinError(message) {
-      loginError.classList.remove("text-orange-300"); loginError.classList.add("text-rose-400"); loginError.textContent = message;
-      enteredPin = ""; updatePinDots();
-      pinDotsContainer.classList.remove("animate-shake"); void pinDotsContainer.offsetWidth; pinDotsContainer.classList.add("animate-shake");
+      loginError.classList.remove("text-orange-300");
+      loginError.classList.add("text-rose-400");
+      loginError.textContent = message;
+      enteredPin = "";
+      updatePinDots();
+      pinDotsContainer.classList.remove("animate-shake");
+      void pinDotsContainer.offsetWidth;
+      pinDotsContainer.classList.add("animate-shake");
     }
 
     function handlePinDigit(digit) {
       if (isVerifyingPin || enteredPin.length >= 6) return;
       if (loginError.textContent) loginError.textContent = "";
-      enteredPin += digit; updatePinDots();
+      enteredPin += digit;
+      updatePinDots();
+
       if (enteredPin.length === 6) {
         const matched = coaches.find(c => String(c.pin) === enteredPin);
-        isVerifyingPin = true; loginError.textContent = "";
+        isVerifyingPin = true;
+        loginError.textContent = "";
+
         clearTimeout(pinLoginTimeoutId);
         pinLoginTimeoutId = setTimeout(() => {
           isVerifyingPin = false;
           if (!matched) return triggerPinError("Invalid PIN. Please try again.");
           if (!matched.active) return triggerPinError("Account disabled. Contact club admin.");
+
+          loginError.classList.remove("text-orange-300");
+          loginError.classList.add("text-rose-400");
+          loginError.textContent = "";
           currentCoach = matched;
-          selectedSquadCoachId = matched.role === "Parent" ? "" : matched.id;
           sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(matched));
-          enteredPin = ""; updatePinDots(); enterApp();
+          enteredPin = "";
+          updatePinDots();
+          enterApp();
         }, 500);
       }
     }
 
     function enterApp() {
       appEnteredAt = Date.now();
-      loginScreen.classList.add("hidden"); appScreen.classList.remove("hidden");
+      loginScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
       document.getElementById("headerCoachName").textContent = currentCoach.name;
       const roleBadge = document.getElementById("headerRoleBadge");
       roleBadge.textContent = currentCoach.role;
-      roleBadge.className = isSuperAdmin() ? "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white shrink-0" : currentCoach.role === "Admin" ? "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 shrink-0" : "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 shrink-0";
+      roleBadge.className = isSuperAdmin()
+        ? "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500 text-white shrink-0"
+        : currentCoach.role === "Admin"
+          ? "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 shrink-0"
+          : "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 shrink-0";
       document.getElementById("welcomeHeading").textContent = `Hi ${currentCoach.name.split(" ")[0]} — Up The Oranges!`;
       const canManage = isAdminOrAbove();
       document.getElementById("adminTileBtn").classList.toggle("hidden", !canManage);
       document.getElementById("bottomNavSettings").classList.toggle("hidden", !canManage);
       document.getElementById("adminTileBadge").textContent = isSuperAdmin() ? "Super Admin" : "Admin";
-      refreshSquadCoachPickers(); applyFeatureVisibility(); updateBadges(); showView("viewDashboard", true);
-      recordActivity(); syncFromSheets();
+      applyFeatureVisibility();
+      updateBadges();
+      showView("viewDashboard", true);
+      recordActivity();
+      syncFromSheets();
       if (!iconsRenderedInApp) { iconsRenderedInApp = true; requestAnimationFrame(() => lucide.createIcons()); }
     }
 
     function logout() {
-      clearIdleTimer(); stopClockInterval(); clearTimeout(pinLoginTimeoutId); pinLoginTimeoutId = null; isVerifyingPin = false;
+      clearIdleTimer();
+      clearTimeout(pinLoginTimeoutId);
+      pinLoginTimeoutId = null;
+      isVerifyingPin = false;
       try { sessionStorage.removeItem(STORAGE_KEYS.LAST_ACTIVITY); } catch {}
-      currentCoach = null; sessionStorage.removeItem(STORAGE_KEYS.SESSION);
-      appScreen.classList.add("hidden"); loginScreen.classList.remove("hidden");
-      loginError.textContent = ""; enteredPin = ""; updatePinDots();
+      currentCoach = null;
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      appScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      loginError.classList.remove("text-orange-300");
+      loginError.classList.add("text-rose-400");
+      loginError.textContent = "";
+      enteredPin = "";
+      updatePinDots();
     }
 
     function showView(viewId, bypassPassThroughGuard = false) {
-      if (!bypassPassThroughGuard && viewId === "viewAdmin" && Date.now() - appEnteredAt < 400) return;
-      if (ADMIN_VIEWS.includes(viewId) && !isAdminOrAbove()) { showToast("Admin access required"); viewId = "viewDashboard"; }
-      if (viewId === "viewAdminUrls" && !isSuperAdmin()) { showToast("Super Admin access required"); viewId = "viewAdmin"; }
+      if (!bypassPassThroughGuard && viewId === "viewAdmin" && Date.now() - appEnteredAt < 400) {
+        return;
+      }
+      if (ADMIN_VIEWS.includes(viewId) && !isAdminOrAbove()) {
+        showToast("Admin access required");
+        viewId = "viewDashboard";
+      }
+      if (viewId === "viewAdminUrls" && !isSuperAdmin()) {
+        showToast("Super Admin access required");
+        viewId = "viewAdmin";
+      }
       const requiredFeature = VIEW_TO_FEATURE[viewId];
-      if (requiredFeature && !coachHasFeature(requiredFeature)) { showToast("You don't have access to this feature"); viewId = "viewDashboard"; }
+      if (requiredFeature && !coachHasFeature(requiredFeature)) {
+        showToast("You don't have access to this feature");
+        viewId = "viewDashboard";
+      }
 
       views.forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById(viewId).classList.remove("hidden");
@@ -1950,233 +1537,734 @@
       const isAnyAdmin = ADMIN_VIEWS.includes(viewId);
       document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
         const active = btn.dataset.openView === viewId || (btn.dataset.openView === "viewAdmin" && isAnyAdmin);
-        btn.classList.toggle("text-orange-600", active); btn.classList.toggle("text-slate-400", !active);
+        btn.classList.toggle("text-orange-600", active);
+        btn.classList.toggle("text-slate-400", !active);
       });
 
-      if (viewId === "viewSquad") { renderSquadList(); syncFromSheets(); }
-      if (viewId === "viewMatchTracker") { renderMatchTracker(); syncFromSheets(); }
       if (viewId === "viewIdSheets") { renderIdSheetsBoard(); syncFromSheets(); }
       if (viewId === "viewVenues") { renderVenuesBoard(); syncFromSheets(); }
       if (viewId === "viewNews") renderNewsBoard();
       if (viewId === "viewEvents") renderEventsBoard();
       if (viewId === "viewDocs") renderDocsBoard();
       if (viewId === "viewMatchSheets" || viewId === "viewExpenses") renderExternalPageCards();
-      if (viewId === "viewAdmin") { document.getElementById("adminUrlsTileBtn").classList.toggle("hidden", !isSuperAdmin()); updateBadges(); syncFromSheets(); }
+
+      if (viewId === "viewAdmin") {
+        document.getElementById("adminUrlsTileBtn").classList.toggle("hidden", !isSuperAdmin());
+        updateBadges();
+        syncFromSheets();
+      }
       if (viewId === "viewAdminCoaches") { renderCoachList(); if (editingCoachId) renderCoachAssignedSquads(editingCoachId); syncFromSheets(); }
       if (viewId === "viewAdminIdSheets") { refreshIdSheetCoachOptions(); renderAdminIdSheetsList(); syncFromSheets(); }
       if (viewId === "viewAdminVenues") { renderAdminVenuesList(); syncFromSheets(); }
       if (viewId === "viewAdminDocs") { refreshDocCategoryOptions(); renderAdminDocsList(); syncFromSheets(); }
       if (viewId === "viewAdminEvents") { renderAdminEventsList(); syncFromSheets(); }
       if (viewId === "viewAdminNews") { renderAdminNewsList(); syncFromSheets(); }
-      if (viewId === "viewAdminUrls") { document.getElementById("inputMatchSheetUrl").value = appUrls.matchSheetsUrl || ""; document.getElementById("inputExpensesUrl").value = appUrls.expensesUrl || ""; }
+      if (viewId === "viewAdminUrls") {
+        document.getElementById("inputMatchSheetUrl").value = appUrls.matchSheetsUrl || "";
+        document.getElementById("inputExpensesUrl").value = appUrls.expensesUrl || "";
+      }
       lucide.createIcons();
     }
 
-    // Match Clock & Goal Event Listeners
-    document.getElementById("clockStartBtn").addEventListener("click", () => {
-      if (liveMatch.period === "ready") {
-        liveMatch.period = "1h";
-        startClockInterval();
-      } else if (liveMatch.period === "ht") {
-        liveMatch.period = "2h";
-        startClockInterval();
-      } else if (liveMatch.period === "1h" || liveMatch.period === "2h") {
-        if (liveMatch.running) stopClockInterval();
-        else startClockInterval();
-      }
-      persistLiveMatch();
-      renderMatchTracker();
-    });
-
-    document.getElementById("clockHalfTimeBtn").addEventListener("click", () => {
-      stopClockInterval();
-      liveMatch.period = "ht";
-      liveMatch.htHomeScore = liveMatch.homeScore;
-      liveMatch.htAwayScore = liveMatch.awayScore;
-      persistLiveMatch();
-      renderMatchTracker();
-      showToast(`Half Time recorded (${liveMatch.homeScore}-${liveMatch.awayScore})`);
-    });
-
-    document.getElementById("clockFullTimeBtn").addEventListener("click", () => {
-      stopClockInterval();
-      liveMatch.period = "ft";
-      persistLiveMatch();
-      renderMatchTracker();
-      showToast(`Full Time recorded (${liveMatch.homeScore}-${liveMatch.awayScore})`);
-    });
-
-    document.getElementById("openMatthiolaGoalBtn").addEventListener("click", () => {
-      document.getElementById("ownGoalCheckbox").checked = false;
-      document.getElementById("scorerAssistFields").classList.remove("hidden");
-      document.getElementById("matthiolaGoalPanel").classList.remove("hidden");
-    });
-
-    document.getElementById("closeMatthiolaGoalBtn").addEventListener("click", () => document.getElementById("matthiolaGoalPanel").classList.add("hidden"));
-    document.getElementById("cancelMatthiolaGoalBtn").addEventListener("click", () => document.getElementById("matthiolaGoalPanel").classList.add("hidden"));
-
-    document.getElementById("ownGoalCheckbox").addEventListener("change", e => {
-      document.getElementById("scorerAssistFields").classList.toggle("hidden", e.target.checked);
-    });
-
-    document.getElementById("confirmMatthiolaGoalBtn").addEventListener("click", () => {
-      const isOwnGoal = document.getElementById("ownGoalCheckbox").checked;
-      const players = getSquadForOwner(getActiveSquadOwnerId());
-      const scorer = players.find(p => p.id === document.getElementById("goalScorerSelect").value);
-      const assist = players.find(p => p.id === document.getElementById("goalAssistSelect").value);
-
-      liveMatch.events.push({
-        id: "ev_" + Date.now(),
-        team: "home",
-        isOwnGoal,
-        minute: currentMinuteStamp(),
-        elapsedSec: liveMatch.elapsedSec,
-        scorerName: !isOwnGoal && scorer ? scorer.name.trim() : "",
-        assistName: !isOwnGoal && assist ? assist.name.trim() : "",
-        scorerLabel: isOwnGoal ? "Own Goal" : (scorer ? `#${scorer.number} ${scorer.name}` : "Goal"),
-        assistLabel: !isOwnGoal && assist ? `#${assist.number} ${assist.name}` : ""
-      });
-      liveMatch.homeScore++;
-      document.getElementById("matthiolaGoalPanel").classList.add("hidden");
-      persistLiveMatch(); updateBadges(); renderMatchTracker();
-      showToast("Matthiola goal added");
-    });
-
-    document.getElementById("addOppositionGoalBtn").addEventListener("click", () => {
-      liveMatch.events.push({
-        id: "ev_" + Date.now(),
-        team: "away",
-        minute: currentMinuteStamp(),
-        elapsedSec: liveMatch.elapsedSec,
-        scorerLabel: "Goal",
-        assistLabel: ""
-      });
-      liveMatch.awayScore++;
-      persistLiveMatch(); updateBadges(); renderMatchTracker();
-      showToast("Opposition goal added");
-    });
-
-    document.getElementById("matchOpponentInput").addEventListener("input", e => {
-      liveMatch.opponent = e.target.value;
-      document.getElementById("matchAwayLabel").textContent = (liveMatch.opponent || "Opponent").trim() || "Opponent";
-      document.getElementById("matchSummaryPreview").value = buildWhatsappSummary();
-      persistLiveMatch();
-    });
-    document.getElementById("matchDateInput").addEventListener("change", e => {
-      liveMatch.date = e.target.value;
-      document.getElementById("matchSummaryPreview").value = buildWhatsappSummary();
-      persistLiveMatch();
-    });
-    document.getElementById("coachWhatsappInput").addEventListener("input", e => {
-      liveMatch.coachPhone = e.target.value.replace(/[^\d]/g, "");
-      persistLiveMatch();
-    });
-
-    document.getElementById("wipeMatchBtn").addEventListener("click", () => {
-      if (!window.confirm("Wipe current match score, clock and goals?")) return;
-      wipeMatch(); updateBadges(); showToast("Match wiped");
-    });
-
-    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(buildWhatsappSummary()); showToast("Copied summary"); }
-      catch { showToast("Select preview text to copy"); }
-    });
-
-    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
-      const encoded = encodeURIComponent(buildWhatsappSummary());
-      const phone = (liveMatch.coachPhone || "").replace(/[^\d]/g, "");
-      const waUrl = phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-      wipeMatch(); updateBadges(); showToast("Opened WhatsApp & wiped match");
-    });
-
-    // Squad bindings
-    document.getElementById("squadCoachSelect").addEventListener("change", e => { selectedSquadCoachId = e.target.value; resetPlayerForm(); updateBadges(); renderSquadList(); });
-    document.getElementById("matchSquadCoachSelect").addEventListener("change", e => { selectedSquadCoachId = e.target.value; updateBadges(); renderMatchTracker(); });
-    document.getElementById("cancelPlayerEditBtn").addEventListener("click", resetPlayerForm);
-    document.getElementById("addPlayerForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const number = String(document.getElementById("playerNumberInput").value).trim();
-      const name = document.getElementById("playerNameInput").value.trim();
-      const ownerId = getActiveSquadOwnerId();
-      if (!name || number === "") return showToast("Enter number and name");
-      if (editingPlayerId) {
-        const idx = squadPlayers.findIndex(p => p.id === editingPlayerId);
-        if (idx !== -1) squadPlayers[idx] = { ...squadPlayers[idx], number, name };
-        showToast("Player updated");
-      } else {
-        squadPlayers.push({ id: "pl_" + Date.now(), coachId: ownerId, number, name });
-        showToast("Player saved");
-      }
-      saveSquad(); resetPlayerForm(); updateBadges(); renderSquadList();
-    });
-
-    // Remaining board & admin renderers
     function renderIdSheetsBoard() {
       updateBadges();
       const list = document.getElementById("idSheetsList");
       const mine = getMyIdSheets().filter(s => Boolean(normalizeMediaUrl(s.url)));
-      if (!mine.length) { list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No shared Squad List PDF assigned</p></div>`; return; }
-      list.innerHTML = mine.map(sheet => `<div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3"><div class="min-w-0"><h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(sheet.team)}</h4><p class="text-[11px] text-slate-500 truncate">${escapeHtml(sheet.exportedMeta || sheet.fileName || "PDF Document")}</p></div><button type="button" onclick="openIdSheetPdf('${escapeHtml(sheet.id)}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">${escapeHtml(sheet.label || "Squad List")}</button></div>`).join("");
+      if (!mine.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No shared Squad List PDF assigned</p><p class="text-xs text-slate-500 mt-1">Upload a PDF via Manage Hub so it is saved to Google Drive for your phone.</p></div>`;
+        return;
+      }
+      list.innerHTML = mine.map(sheet => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+              <i data-lucide="file-check-2" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(sheet.team)}</h4>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(sheet.exportedMeta || sheet.fileName || "PDF Document")}</p>
+            </div>
+          </div>
+          <button type="button" onclick="openIdSheetPdf('${escapeHtml(sheet.id)}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 transition">
+            ${escapeHtml(sheet.label || "Squad List")}
+          </button>
+        </div>
+      `).join("");
+      lucide.createIcons();
     }
+
     function renderVenuesBoard() {
       updateBadges();
       const list = document.getElementById("venuesBoardList");
-      const valid = venuesList.filter(v => Boolean(normalizeMediaUrl(v.url)));
-      if (!valid.length) { list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No venue PNGs added yet</p></div>`; return; }
-      list.innerHTML = valid.map(v => `<div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3"><div class="min-w-0"><h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(v.title || v.name)}</h4><p class="text-[11px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PNG")}</p></div><button type="button" onclick="openVenueViewer('${escapeHtml(v.id)}')" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0">Open</button></div>`).join("");
+      const validVenues = venuesList.filter(v => Boolean(normalizeMediaUrl(v.url)));
+      if (!validVenues.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No venue PNGs added yet</p><p class="text-xs text-slate-500 mt-1">Admins can upload venue PNG maps inside Manage Hub &rarr; Venues.</p></div>`;
+        return;
+      }
+      list.innerHTML = validVenues.map(v => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(v.title || v.name)}</h4>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PNG")}</p>
+            </div>
+          </div>
+          <button type="button" onclick="openVenueViewer('${escapeHtml(v.id)}')" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0 transition">Open</button>
+        </div>
+      `).join("");
+      lucide.createIcons();
     }
-    window.openIdSheetPdf = id => { const s = idSheetsList.find(x => x.id === id && currentCoach && x.coachId === currentCoach.id); if (!s) return; const url = normalizeMediaUrl(s.url); if (!url) return; document.getElementById("pdfModalTitle").textContent = `${s.team} — ${s.label || "Squad List"}`; document.getElementById("pdfModalMeta").textContent = s.fileName || "PDF"; document.getElementById("venueImageFrame").classList.add("hidden"); const frame = document.getElementById("pdfModalFrame"); frame.classList.remove("hidden"); frame.src = url; document.getElementById("pdfModalExternal").href = url; document.getElementById("pdfViewerModal").classList.remove("hidden"); };
-    window.openVenueViewer = id => { const v = venuesList.find(x => x.id === id); if (!v) return; const url = normalizeMediaUrl(v.url) || v.url; document.getElementById("pdfModalTitle").textContent = v.title || v.name; document.getElementById("pdfModalMeta").textContent = v.location || "Venue PNG"; const frame = document.getElementById("pdfModalFrame"); const img = document.getElementById("venueImageFrame"); if (isImageVenue(v) && !url.includes("/preview")) { frame.classList.add("hidden"); img.src = url; img.classList.remove("hidden"); } else { img.classList.add("hidden"); frame.classList.remove("hidden"); frame.src = url; } document.getElementById("pdfModalExternal").href = url; document.getElementById("pdfViewerModal").classList.remove("hidden"); };
-    window.openDocViewer = id => { const d = docsList.find(x => x.id === id); if (!d) return; const url = normalizeMediaUrl(d.url) || d.url; document.getElementById("pdfModalTitle").textContent = d.title; document.getElementById("pdfModalMeta").textContent = d.category || "Document"; document.getElementById("venueImageFrame").classList.add("hidden"); const frame = document.getElementById("pdfModalFrame"); frame.classList.remove("hidden"); frame.src = url; document.getElementById("pdfModalExternal").href = url; document.getElementById("pdfViewerModal").classList.remove("hidden"); };
+
+    window.openIdSheetPdf = id => {
+      const sheet = idSheetsList.find(s => s.id === id && currentCoach && s.coachId === currentCoach.id);
+      if (!sheet) return showToast("Access denied for this squad sheet");
+      const url = normalizeMediaUrl(sheet.url);
+      if (!url) return showToast("PDF is not hosted for mobile access — re-upload in Manage Hub");
+      document.getElementById("pdfModalTitle").textContent = `${sheet.team} — ${sheet.label || "Squad List"}`;
+      document.getElementById("pdfModalMeta").textContent = sheet.fileName || "PDF Document";
+      const frame = document.getElementById("pdfModalFrame");
+      const img = document.getElementById("venueImageFrame");
+      img.classList.add("hidden");
+      img.removeAttribute("src");
+      frame.classList.remove("hidden");
+      frame.src = url;
+      const ext = document.getElementById("pdfModalExternal");
+      ext.href = url;
+      ext.textContent = "Open PDF";
+      ext.classList.remove("hidden");
+      document.getElementById("pdfViewerModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.openVenueViewer = id => {
+      const venue = venuesList.find(v => v.id === id);
+      if (!venue) return showToast("Venue not found");
+      const url = normalizeMediaUrl(venue.url) || String(venue.url || "").trim();
+      if (!url) return showToast("Venue PNG URL is missing");
+      const title = venue.title || venue.name || "Venue Map";
+      document.getElementById("pdfModalTitle").textContent = title;
+      document.getElementById("pdfModalMeta").textContent = venue.location || venue.fileName || "Venue PNG";
+      const frame = document.getElementById("pdfModalFrame");
+      const img = document.getElementById("venueImageFrame");
+      const showAsImage = isImageVenue(venue) && !url.includes("/preview");
+      if (showAsImage) {
+        frame.classList.add("hidden");
+        frame.removeAttribute("src");
+        img.src = url;
+        img.alt = title;
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+        img.removeAttribute("src");
+        frame.classList.remove("hidden");
+        frame.src = url;
+      }
+      const ext = document.getElementById("pdfModalExternal");
+      ext.href = venue.url || url;
+      ext.textContent = "Open PNG";
+      ext.classList.remove("hidden");
+      document.getElementById("pdfViewerModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.openDocViewer = id => {
+      const doc = docsList.find(d => d.id === id);
+      if (!doc) return showToast("Document not found");
+      const url = normalizeMediaUrl(doc.url) || String(doc.url || "").trim();
+      if (!url) return showToast("Document URL is missing");
+      document.getElementById("pdfModalTitle").textContent = doc.title || "Document";
+      document.getElementById("pdfModalMeta").textContent = `${doc.category || "Document"}${doc.date ? " • " + doc.date : ""}`;
+      const frame = document.getElementById("pdfModalFrame");
+      const img = document.getElementById("venueImageFrame");
+      img.classList.add("hidden");
+      img.removeAttribute("src");
+      frame.classList.remove("hidden");
+      frame.src = url;
+      const ext = document.getElementById("pdfModalExternal");
+      ext.href = doc.url || url;
+      ext.textContent = "Open File";
+      ext.classList.remove("hidden");
+      document.getElementById("pdfViewerModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
     document.getElementById("closePdfModalBtn").addEventListener("click", closeMediaModal);
-    document.getElementById("pdfViewerModal").addEventListener("click", e => { if (e.target.id === "pdfViewerModal") closeMediaModal(); });
+    document.getElementById("pdfViewerModal").addEventListener("click", e => {
+      if (e.target.id === "pdfViewerModal") closeMediaModal();
+    });
 
-    function renderNewsFilterBar() { const bar = document.getElementById("newsFilterBar"); const tags = Array.from(new Set(newsItems.map(n => (n.tag || "Update").trim()).filter(Boolean))); if (!tags.length) { bar.innerHTML = ""; return; } const tabs = ["All", ...tags]; if (!tabs.includes(activeNewsCategory)) activeNewsCategory = "All"; bar.innerHTML = tabs.map(t => `<button type="button" onclick="setNewsCategoryFilter('${escapeHtml(t)}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap ${t === activeNewsCategory ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200"}">${escapeHtml(t)}</button>`).join(""); }
-    window.setNewsCategoryFilter = t => { activeNewsCategory = t; renderNewsBoard(); };
-    function renderNewsBoard() { updateBadges(); renderNewsFilterBar(); const list = document.getElementById("newsBoardList"); const filtered = activeNewsCategory === "All" ? newsItems : newsItems.filter(n => (n.tag || "Update").toLowerCase() === activeNewsCategory.toLowerCase()); list.innerHTML = filtered.length ? filtered.map(item => { const idx = newsItems.indexOf(item); return `<button type="button" onclick="openNewsModal(${idx})" class="w-full text-left bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3"><div class="min-w-0"><span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase">${escapeHtml(item.tag)}</span><h4 class="font-bold text-slate-900 text-sm truncate mt-1">${escapeHtml(item.title)}</h4></div><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i></button>`; }).join("") : `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-500">No announcements</div>`; lucide.createIcons(); }
-    window.openNewsModal = idx => { const item = newsItems[idx]; if (!item) return; document.getElementById("newsModalTag").textContent = item.tag || "Update"; document.getElementById("newsModalDate").textContent = item.date || ""; document.getElementById("newsModalTitle").textContent = item.title || ""; document.getElementById("newsModalBody").textContent = item.body || ""; const img = document.getElementById("newsModalImage"); if (item.imageUrl) { img.src = item.imageUrl; img.classList.remove("hidden"); } else img.classList.add("hidden"); document.getElementById("newsDetailModal").classList.remove("hidden"); };
+    function renderNewsFilterBar() {
+      const bar = document.getElementById("newsFilterBar");
+      if (!bar) return;
+      const usedTags = Array.from(new Set(newsItems.map(n => (n.tag || "Update").trim()).filter(Boolean)));
+      if (!usedTags.length) { bar.innerHTML = ""; activeNewsCategory = "All"; return; }
+      const tabs = ["All", ...usedTags];
+      if (!tabs.includes(activeNewsCategory)) activeNewsCategory = "All";
+      bar.innerHTML = tabs.map(tag => {
+        const isActive = tag === activeNewsCategory;
+        return `<button type="button" onclick="setNewsCategoryFilter('${escapeHtml(tag)}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition ${isActive ? "bg-blue-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"}">${escapeHtml(tag)}</button>`;
+      }).join("");
+    }
+
+    window.setNewsCategoryFilter = tag => { activeNewsCategory = tag; renderNewsBoard(); };
+
+    function renderNewsBoard() {
+      updateBadges();
+      renderNewsFilterBar();
+      const list = document.getElementById("newsBoardList");
+      const filtered = activeNewsCategory === "All"
+        ? newsItems
+        : newsItems.filter(n => (n.tag || "Update").trim().toLowerCase() === activeNewsCategory.toLowerCase());
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No announcements in this category</p></div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(item => {
+        const realIdx = newsItems.indexOf(item);
+        return `
+          <button type="button" onclick="openNewsModal(${realIdx})" class="w-full text-left bg-white rounded-2xl p-4 ${item.tag === "Pinned" ? "border-l-4 border-l-orange-500" : ""} border border-slate-200 shadow-sm hover:border-orange-300 active:scale-[0.99] transition flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase">${escapeHtml(item.tag)}</span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
+                ${item.imageUrl ? `<span class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-slate-500"><i data-lucide="image" class="w-3 h-3"></i>Photo</span>` : ""}
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(item.title)}</h4>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          </button>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    window.openNewsModal = idx => {
+      const item = newsItems[idx];
+      if (!item) return;
+      document.getElementById("newsModalTag").textContent = item.tag || "Update";
+      document.getElementById("newsModalDate").textContent = item.date || "";
+      document.getElementById("newsModalTitle").textContent = item.title || "";
+      document.getElementById("newsModalBody").textContent = item.body || "";
+      const img = document.getElementById("newsModalImage");
+      if (item.imageUrl) {
+        img.src = item.imageUrl;
+        img.alt = item.title || "News image";
+        img.classList.remove("hidden");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hidden");
+      }
+      document.getElementById("newsDetailModal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
     document.getElementById("closeNewsModalBtn").addEventListener("click", () => document.getElementById("newsDetailModal").classList.add("hidden"));
+    document.getElementById("newsDetailModal").addEventListener("click", e => {
+      if (e.target.id === "newsDetailModal") e.currentTarget.classList.add("hidden");
+    });
 
-    function renderEventsBoard() { updateBadges(); const list = document.getElementById("eventsBoardList"); if (!eventsList.length) { list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-500">No upcoming events</div>`; return; } list.innerHTML = eventsList.map(ev => `<div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${formatEventDates(ev.date)}${ev.time ? " &bull; " + escapeHtml(ev.time) : ""}</span><h4 class="font-bold text-slate-900 text-sm">${escapeHtml(ev.title)}</h4>${ev.location ? `<p class="text-xs text-slate-500">${escapeHtml(ev.location)}</p>` : ""}</div>`).join(""); }
-    function renderDocsFilterBar() { const bar = document.getElementById("docsFilterBar"); const cats = Array.from(new Set(docsList.map(d => (d.category || "General").trim()).filter(Boolean))); if (!cats.length) { bar.innerHTML = ""; return; } const tabs = ["All", ...cats]; if (!tabs.includes(activeDocCategory)) activeDocCategory = "All"; bar.innerHTML = tabs.map(c => `<button type="button" onclick="setDocCategoryFilter('${escapeHtml(c)}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap ${c === activeDocCategory ? "bg-purple-600 text-white" : "bg-white text-slate-600 border border-slate-200"}">${escapeHtml(c)}</button>`).join(""); }
-    window.setDocCategoryFilter = c => { activeDocCategory = c; renderDocsBoard(); };
-    function renderDocsBoard() { refreshDocCategoryOptions(); renderDocsFilterBar(); const list = document.getElementById("docsBoardList"); const filtered = activeDocCategory === "All" ? docsList : docsList.filter(d => (d.category || "General").toLowerCase() === activeDocCategory.toLowerCase()); list.innerHTML = filtered.length ? filtered.map(d => `<div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3"><div class="min-w-0"><h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(d.title)}</h4><p class="text-[11px] text-slate-500">${escapeHtml(d.category || "Document")}</p></div><button type="button" onclick="openDocViewer('${escapeHtml(d.id)}')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-semibold">Open</button></div>`).join("") : `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-500">No documents</div>`; }
-    function renderExternalPageCards() { [{ containerId: "matchSheetsCard", linkId: "matchSheetsExternalLink", title: "Match Sheets", url: (appUrls.matchSheetsUrl || "").trim() }, { containerId: "expensesCard", linkId: "expensesExternalLink", title: "Expenses", url: (appUrls.expensesUrl || "").trim() }].forEach(cfg => { const el = document.getElementById(cfg.containerId); const pop = document.getElementById(cfg.linkId); if (pop) { pop.href = cfg.url || "#"; pop.classList.toggle("hidden", !cfg.url); } if (!cfg.url) { el.innerHTML = `<div class="text-center py-12 text-xs text-slate-500">${escapeHtml(cfg.title)} URL not set.</div>`; return; } const src = toEmbedUrl(cfg.url); if (!el.querySelector("iframe") || el.querySelector("iframe").dataset.src !== src) el.innerHTML = `<iframe data-src="${escapeHtml(src)}" src="${escapeHtml(src)}" class="w-full h-[calc(100dvh-132px)] border-0 block bg-slate-50"></iframe>`; }); }
+    function renderEventsBoard() {
+      updateBadges();
+      const list = document.getElementById("eventsBoardList");
+      if (!eventsList.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No upcoming events</p><p class="text-xs text-slate-500 mt-1">Admins can add events inside Manage Hub.</p></div>`;
+        return;
+      }
+      const sorted = [...eventsList].sort((a, b) => {
+        const da = parseEventDates(a.date)[0] || "";
+        const db = parseEventDates(b.date)[0] || "";
+        return da.localeCompare(db);
+      });
+      list.innerHTML = sorted.map(ev => {
+        const dates = parseEventDates(ev.date);
+        const dateLabel = dates.length
+          ? dates.map(d => escapeHtml(formatDisplayDate(d))).join(" &bull; ")
+          : escapeHtml(ev.date || "");
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1.5">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${dateLabel}${ev.time ? " &bull; " + escapeHtml(ev.time) : ""}</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(ev.title)}</h4>
+            ${ev.location ? `<p class="text-xs text-slate-500 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-500"></i>${escapeHtml(ev.location)}</p>` : ""}
+            ${ev.details ? `<p class="text-xs text-slate-600 pt-1 leading-relaxed">${escapeHtml(ev.details)}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
 
-    function renderCoachList() { const c = document.getElementById("coachListContainer"); const q = (document.getElementById("coachSearchInput").value || "").trim().toLowerCase(); const list = (isSuperAdmin() ? coaches : coaches.filter(x => x.role !== "Super Admin")).filter(x => !q || [x.name, x.team, x.role, x.pin].some(v => String(v || "").toLowerCase().includes(q))); c.innerHTML = list.length ? list.map(x => `<div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-2"><button type="button" onclick="editCoach('${escapeHtml(x.id)}')" class="min-w-0 text-left flex-1"><h5 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(x.name)} <span class="text-[10px] text-slate-500 font-normal">(${escapeHtml(x.role)})</span></h5><p class="text-[11px] text-slate-400 font-mono">PIN: ${escapeHtml(x.pin)} &bull; ${escapeHtml(x.team || "No team")}</p></button><div class="flex items-center gap-1">${x.role !== "Super Admin" ? `<button type="button" onclick="deleteCoach('${escapeHtml(x.id)}')" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ""}</div></div>`).join("") : `<div class="bg-white rounded-2xl p-5 border border-slate-200 text-center text-xs text-slate-500">No coaches</div>`; lucide.createIcons(); }
-    function renderAdminIdSheetsList() { const c = document.getElementById("adminIdSheetsList"); c.innerHTML = idSheetsList.length ? idSheetsList.map(s => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="min-w-0"><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(s.team)}</p><p class="text-[10px] text-slate-500 truncate">${escapeHtml(s.url)}</p></div><button type="button" onclick="deleteIdSheet('${escapeHtml(s.id)}')" class="p-1.5 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join("") : `<p class="text-xs text-slate-400 text-center">None</p>`; lucide.createIcons(); }
-    function renderAdminVenuesList() { const c = document.getElementById("adminVenuesList"); c.innerHTML = venuesList.length ? venuesList.map(v => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="min-w-0"><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(v.title || v.name)}</p><p class="text-[10px] text-slate-500 truncate">${escapeHtml(v.url)}</p></div><button type="button" onclick="deleteVenueItem('${escapeHtml(v.id)}')" class="p-1.5 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join("") : `<p class="text-xs text-slate-400 text-center">None</p>`; lucide.createIcons(); }
-    function renderAdminNewsList() { const c = document.getElementById("adminNewsList"); c.innerHTML = newsItems.length ? newsItems.map(i => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(i.title)}</p><button type="button" onclick="deleteNewsItem('${escapeHtml(i.id)}')" class="p-1.5 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join("") : `<p class="text-xs text-slate-400 text-center">None</p>`; lucide.createIcons(); }
-    function renderAdminEventsList() { const c = document.getElementById("adminEventsList"); c.innerHTML = eventsList.length ? eventsList.map(ev => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(ev.title)}</p><button type="button" onclick="deleteEventItem('${escapeHtml(ev.id)}')" class="p-1.5 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join("") : `<p class="text-xs text-slate-400 text-center">None</p>`; lucide.createIcons(); }
-    function renderAdminDocsList() { const c = document.getElementById("adminDocsList"); c.innerHTML = docsList.length ? docsList.map(d => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(d.title)}</p><button type="button" onclick="deleteDocItem('${escapeHtml(d.id)}')" class="p-1.5 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join("") : `<p class="text-xs text-slate-400 text-center">None</p>`; lucide.createIcons(); }
+    function renderDocsFilterBar() {
+      const bar = document.getElementById("docsFilterBar");
+      if (!bar) return;
+      const usedCategories = Array.from(new Set(docsList.map(d => (d.category || "General").trim()).filter(Boolean)));
+      if (!usedCategories.length) { bar.innerHTML = ""; activeDocCategory = "All"; return; }
+      const tabs = ["All", ...usedCategories];
+      if (!tabs.includes(activeDocCategory)) activeDocCategory = "All";
+      bar.innerHTML = tabs.map(cat => {
+        const isActive = cat === activeDocCategory;
+        return `<button type="button" onclick="setDocCategoryFilter('${escapeHtml(cat)}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition ${isActive ? "bg-purple-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"}">${escapeHtml(cat)}</button>`;
+      }).join("");
+    }
 
-    function resetCoachForm() { editingCoachId = null; document.getElementById("addCoachForm").reset(); document.getElementById("coachFormHeading").textContent = "Add New Coach"; document.getElementById("saveCoachBtn").textContent = "Add Coach"; document.getElementById("cancelCoachEditBtn").classList.add("hidden"); document.getElementById("newCoachRole").disabled = false; renderCoachFeatureCheckboxes(ALL_FEATURE_KEYS, false); renderCoachAssignedSquads(null); }
-    window.editCoach = id => { const c = coaches.find(x => x.id === id); if (!c) return; editingCoachId = id; document.getElementById("newCoachName").value = c.name || ""; document.getElementById("newCoachPin").value = c.pin || ""; document.getElementById("newCoachTeam").value = c.team || ""; const rs = document.getElementById("newCoachRole"); const isSA = c.role === "Super Admin"; rs.disabled = isSA; if (!isSA) rs.value = c.role === "Admin" ? "Admin" : (c.role === "Parent" ? "Parent" : "Coach"); renderCoachFeatureCheckboxes(getCoachAllowedFeatures(c), isSA); renderCoachAssignedSquads(id); document.getElementById("coachFormHeading").textContent = `Edit Coach: ${c.name}`; document.getElementById("saveCoachBtn").textContent = "Save Coach Changes"; document.getElementById("cancelCoachEditBtn").classList.remove("hidden"); };
-    window.deleteCoach = id => { const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return; coaches = coaches.filter(c => c.id !== id); saveCoaches(); renderCoachList(); updateBadges(); showToast("Coach removed"); };
-    window.deleteIdSheet = id => { idSheetsList = idSheetsList.filter(x => x.id !== id); saveIdSheets(); renderAdminIdSheetsList(); updateBadges(); };
-    window.deleteVenueItem = id => { venuesList = venuesList.filter(v => v.id !== id); saveVenues(); renderAdminVenuesList(); updateBadges(); };
-    window.deleteNewsItem = id => { newsItems = newsItems.filter(i => i.id !== id); saveNews(); renderAdminNewsList(); updateBadges(); };
-    window.deleteEventItem = id => { eventsList = eventsList.filter(i => i.id !== id); saveEvents(); renderAdminEventsList(); updateBadges(); };
-    window.deleteDocItem = id => { docsList = docsList.filter(d => d.id !== id); persistLocalCache(); apiPost({ action: "deleteDocument", id }).catch(() => {}); renderAdminDocsList(); updateBadges(); };
+    window.setDocCategoryFilter = cat => { activeDocCategory = cat; renderDocsBoard(); };
 
-    function bindFastPress(el, handler) { let touch = false; el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; e.preventDefault(); touch = true; handler(e); }, { passive: false }); el.addEventListener("click", e => { if (touch) { touch = false; return; } handler(e); }); }
+    function renderDocsBoard() {
+      refreshDocCategoryOptions();
+      renderDocsFilterBar();
+      const list = document.getElementById("docsBoardList");
+      const filtered = activeDocCategory === "All"
+        ? docsList
+        : docsList.filter(d => (d.category || "General").trim().toLowerCase() === activeDocCategory.toLowerCase());
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center"><p class="text-sm font-bold text-slate-800">No documents in this category</p><p class="text-xs text-slate-500 mt-1">Admins can upload PDFs inside Manage Hub &rarr; Documents.</p></div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(d => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(d.title)}</h4>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(d.category || "Document")}${d.date ? " &bull; " + escapeHtml(d.date) : ""}</p>
+            </div>
+          </div>
+          <button type="button" onclick="openDocViewer('${escapeHtml(d.id)}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-purple-600 hover:text-white text-xs font-semibold text-slate-700 transition shrink-0">Open</button>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function renderExternalPageCards() {
+      [
+        { containerId: "matchSheetsCard", linkId: "matchSheetsExternalLink", title: "Match Sheets", url: (appUrls.matchSheetsUrl || "").trim() },
+        { containerId: "expensesCard", linkId: "expensesExternalLink", title: "Expenses", url: (appUrls.expensesUrl || "").trim() }
+      ].forEach(cfg => {
+        const el = document.getElementById(cfg.containerId);
+        const popOut = document.getElementById(cfg.linkId);
+        if (popOut) { popOut.href = cfg.url || "#"; popOut.classList.toggle("hidden", !cfg.url); }
+        if (!cfg.url) { el.innerHTML = `<div class="text-center py-12 px-6 text-xs text-slate-500">${escapeHtml(cfg.title)} URL not set.</div>`; return; }
+        const embedSrc = toEmbedUrl(cfg.url);
+        const existing = el.querySelector("iframe");
+        if (!existing || existing.dataset.src !== embedSrc) {
+          el.innerHTML = `<iframe data-src="${escapeHtml(embedSrc)}" src="${escapeHtml(embedSrc)}" class="w-full h-[calc(100dvh-132px)] border-0 block bg-slate-50" title="${escapeHtml(cfg.title)}"></iframe>`;
+        }
+      });
+    }
+
+    function renderCoachList() {
+      const container = document.getElementById("coachListContainer");
+      const searchInput = document.getElementById("coachSearchInput");
+      const clearBtn = document.getElementById("clearCoachSearchBtn");
+      const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle("hidden", !query);
+
+      const visibleCoaches = (isSuperAdmin() ? coaches : coaches.filter(c => c.role !== "Super Admin"))
+        .filter(c => {
+          if (!query) return true;
+          return [c.name, c.team, c.role, c.pin]
+            .some(val => String(val || "").toLowerCase().includes(query));
+        });
+
+      if (!visibleCoaches.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-5 border border-slate-200 text-center text-xs text-slate-500">${query ? `No coaches matching "${escapeHtml(searchInput.value.trim())}"` : "No coaches registered."}</div>`;
+        return;
+      }
+
+      container.innerHTML = visibleCoaches.map(c => {
+        const isCurrentUser = currentCoach && currentCoach.id === c.id;
+        const isTargetSuperAdmin = c.role === "Super Admin";
+        const allowedCount = getCoachAllowedFeatures(c).length;
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+            <button type="button" onclick="editCoach('${escapeHtml(c.id)}')" class="min-w-0 text-left flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h5 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(c.name)}</h5>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${isTargetSuperAdmin ? "bg-slate-900 text-orange-400" : "bg-slate-100 text-slate-600"}">${escapeHtml(c.role)}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 truncate">${escapeHtml(c.team || "Unassigned team")}</p>
+              <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                <span class="text-[11px] text-slate-500 font-mono">PIN: ${escapeHtml(c.pin)}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${c.active ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${c.active ? "Active" : "Disabled"}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-orange-50 text-orange-700">${isTargetSuperAdmin ? "All" : `${allowedCount}/${FEATURES.length}`} tiles</span>
+              </div>
+            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editCoach('${escapeHtml(c.id)}')" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700" aria-label="Edit coach">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              ${!isTargetSuperAdmin ? `<button type="button" onclick="toggleCoachRole('${escapeHtml(c.id)}')" class="px-2 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10px] font-bold">${c.role === "Admin" ? "Coach" : "Admin"}</button>` : ""}
+              <button type="button" onclick="promptEditPin('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">PIN</button>
+              <button type="button" onclick="toggleCoachActive('${escapeHtml(c.id)}')" ${isCurrentUser || isTargetSuperAdmin ? "disabled" : ""} class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${c.active ? "bg-emerald-50 text-emerald-700" : "bg-slate-200 text-slate-700"} ${isCurrentUser || isTargetSuperAdmin ? "opacity-50" : ""}">${c.active ? "On" : "Off"}</button>
+              ${!isCurrentUser && !isTargetSuperAdmin ? `<button type="button" onclick="deleteCoach('${escapeHtml(c.id)}')" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function renderAdminIdSheetsList() {
+      const container = document.getElementById("adminIdSheetsList");
+      const visibleSheets = isSuperAdmin()
+        ? idSheetsList
+        : idSheetsList.filter(s => {
+            const owner = coaches.find(c => c.id === s.coachId);
+            return !owner || owner.role !== "Super Admin";
+          });
+
+      container.innerHTML = visibleSheets.length ? visibleSheets.map(s => {
+        const owner = coaches.find(c => c.id === s.coachId);
+        const isHosted = Boolean(normalizeMediaUrl(s.url));
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold text-indigo-700">${escapeHtml(owner ? owner.name : s.coachId)} &bull; ${escapeHtml(s.label || "Squad List")}</p>
+              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(s.team)}</p>
+              <p class="text-[10px] truncate ${isHosted ? "text-emerald-700" : "text-rose-600"}">${isHosted ? escapeHtml(s.url) : "Missing hosted URL (404 on phone)"}</p>
+            </div>
+            <button type="button" onclick="deleteIdSheet('${escapeHtml(s.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        `;
+      }).join("") : `<p class="text-xs text-slate-400 text-center py-2">No squad ID sheets assigned.</p>`;
+      lucide.createIcons();
+    }
+
+    function renderAdminVenuesList() {
+      const container = document.getElementById("adminVenuesList");
+      container.innerHTML = venuesList.length ? venuesList.map(v => {
+        const isHosted = Boolean(normalizeMediaUrl(v.url));
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <button type="button" onclick="editVenueItem('${escapeHtml(v.id)}')" class="min-w-0 text-left flex-1">
+              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(v.title || v.name)}</p>
+              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(v.location || v.fileName || "Venue PNG")}</p>
+              <p class="text-[10px] truncate ${isHosted ? "text-teal-700" : "text-rose-600"}">${isHosted ? escapeHtml(v.url) : "Missing hosted URL"}</p>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editVenueItem('${escapeHtml(v.id)}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200" aria-label="Edit venue"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+              <button type="button" onclick="deleteVenueItem('${escapeHtml(v.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" aria-label="Delete venue"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        `;
+      }).join("") : `<p class="text-xs text-slate-400 text-center py-2">No venues added yet.</p>`;
+      lucide.createIcons();
+    }
+
+    function renderAdminNewsList() {
+      const container = document.getElementById("adminNewsList");
+      container.innerHTML = newsItems.length ? newsItems.map(item => `
+        <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <button type="button" onclick="editNewsItem('${escapeHtml(item.id)}')" class="min-w-0 text-left flex-1">
+            <p class="text-[10px] font-bold uppercase text-orange-600">${escapeHtml(item.tag)} &bull; ${escapeHtml(item.date)}${item.imageUrl ? " &bull; Photo" : ""}</p>
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.title)}</p>
+          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editNewsItem('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200" aria-label="Edit news"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button type="button" onclick="deleteNewsItem('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" aria-label="Delete news"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No news items.</p>`;
+      lucide.createIcons();
+    }
+
+    function renderAdminEventsList() {
+      const container = document.getElementById("adminEventsList");
+      container.innerHTML = eventsList.length ? eventsList.map(ev => `
+        <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <button type="button" onclick="editEventItem('${escapeHtml(ev.id)}')" class="min-w-0 text-left flex-1">
+            <p class="text-[10px] font-bold text-amber-700">${formatEventDates(ev.date)}${ev.time ? " &bull; " + escapeHtml(ev.time) : ""}</p>
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(ev.title)}</p>
+          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editEventItem('${escapeHtml(ev.id)}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200" aria-label="Edit event"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button type="button" onclick="deleteEventItem('${escapeHtml(ev.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" aria-label="Delete event"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No events added.</p>`;
+      lucide.createIcons();
+    }
+
+    function renderAdminDocsList() {
+      refreshDocCategoryOptions();
+      const container = document.getElementById("adminDocsList");
+      container.innerHTML = docsList.length ? docsList.map(d => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <button type="button" onclick="editDocItem('${escapeHtml(d.id)}')" class="min-w-0 text-left flex-1">
+            <p class="text-[10px] font-bold text-purple-700">${escapeHtml(d.category || "Document")}</p>
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(d.title)}</p>
+          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editDocItem('${escapeHtml(d.id)}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200" aria-label="Edit document"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button type="button" onclick="deleteDocItem('${escapeHtml(d.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" aria-label="Delete document"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      `).join("") : `<p class="text-xs text-slate-400 text-center py-2">No documents uploaded.</p>`;
+      lucide.createIcons();
+    }
+
+    function resetCoachForm() {
+      editingCoachId = null;
+      document.getElementById("addCoachForm").reset();
+      document.getElementById("coachFormHeading").textContent = "Add New Coach";
+      document.getElementById("saveCoachBtn").textContent = "Add Coach";
+      document.getElementById("cancelCoachEditBtn").classList.add("hidden");
+      document.getElementById("newCoachRole").disabled = false;
+      document.getElementById("superAdminFeaturesNote").classList.add("hidden");
+      renderCoachFeatureCheckboxes(ALL_FEATURE_KEYS, false);
+      renderCoachAssignedSquads(null);
+    }
+
+    function resetVenueForm() {
+      editingVenueId = null;
+      document.getElementById("addVenueForm").reset();
+      document.getElementById("saveVenueBtn").textContent = "Add Venue";
+      document.getElementById("cancelVenueEditBtn").classList.add("hidden");
+    }
+
+    function resetEventForm() {
+      editingEventId = null;
+      document.getElementById("addEventForm").reset();
+      document.getElementById("extraEventDatesContainer").innerHTML = "";
+      document.getElementById("saveEventBtn").textContent = "Add Event";
+      document.getElementById("cancelEventEditBtn").classList.add("hidden");
+    }
+
+    function resetNewsForm() {
+      editingNewsId = null;
+      document.getElementById("addNewsForm").reset();
+      document.getElementById("addNewsBtn").textContent = "Post Announcement";
+      document.getElementById("cancelNewsEditBtn").classList.add("hidden");
+    }
+
+    function resetDocForm() {
+      editingDocId = null;
+      document.getElementById("uploadDocForm").reset();
+      document.getElementById("newDocFile").required = true;
+      document.getElementById("uploadDocBtn").textContent = "Upload Document";
+      document.getElementById("cancelDocEditBtn").classList.add("hidden");
+      refreshDocCategoryOptions();
+    }
+
+    window.editCoach = id => {
+      const c = coaches.find(x => x.id === id);
+      if (!c) return;
+      if (!isSuperAdmin() && c.role === "Super Admin") return showToast("Action not permitted");
+      editingCoachId = id;
+      document.getElementById("newCoachName").value = c.name || "";
+      document.getElementById("newCoachPin").value = c.pin || "";
+      document.getElementById("newCoachTeam").value = c.team || "";
+      const roleSelect = document.getElementById("newCoachRole");
+      const isTargetSuperAdmin = c.role === "Super Admin";
+      if (isTargetSuperAdmin) {
+        roleSelect.value = "Admin";
+        roleSelect.disabled = true;
+      } else {
+        roleSelect.disabled = false;
+        roleSelect.value = c.role === "Admin" ? "Admin" : "Coach";
+      }
+      document.getElementById("superAdminFeaturesNote").classList.toggle("hidden", !isTargetSuperAdmin);
+      renderCoachFeatureCheckboxes(getCoachAllowedFeatures(c), isTargetSuperAdmin);
+      renderCoachAssignedSquads(id);
+      document.getElementById("coachFormHeading").textContent = `Edit Coach: ${c.name}`;
+      document.getElementById("saveCoachBtn").textContent = "Save Coach Changes";
+      document.getElementById("cancelCoachEditBtn").classList.remove("hidden");
+      document.getElementById("addCoachForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.editVenueItem = id => {
+      const v = venuesList.find(x => x.id === id);
+      if (!v) return;
+      editingVenueId = id;
+      document.getElementById("newVenueTitle").value = v.title || v.name || "";
+      document.getElementById("newVenueLocation").value = v.location || "";
+      document.getElementById("newVenuePdfUrl").value = v.url || "";
+      document.getElementById("saveVenueBtn").textContent = "Save Venue Changes";
+      document.getElementById("cancelVenueEditBtn").classList.remove("hidden");
+      document.getElementById("addVenueForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.editEventItem = id => {
+      const ev = eventsList.find(x => x.id === id);
+      if (!ev) return;
+      editingEventId = id;
+      document.getElementById("newEventTitle").value = ev.title || "";
+      const dates = parseEventDates(ev.date);
+      document.getElementById("newEventDate").value = dates[0] || "";
+      const extraContainer = document.getElementById("extraEventDatesContainer");
+      extraContainer.innerHTML = "";
+      dates.slice(1).forEach(d => addExtraDateInput(d));
+      document.getElementById("newEventTime").value = ev.time || "";
+      document.getElementById("newEventLocation").value = ev.location || "";
+      document.getElementById("newEventDetails").value = ev.details || "";
+      document.getElementById("saveEventBtn").textContent = "Save Event Changes";
+      document.getElementById("cancelEventEditBtn").classList.remove("hidden");
+      document.getElementById("addEventForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.editNewsItem = id => {
+      const item = newsItems.find(x => x.id === id);
+      if (!item) return;
+      editingNewsId = id;
+      document.getElementById("newNewsTitle").value = item.title || "";
+      const tagSelect = document.getElementById("newNewsTag");
+      if (item.tag && !Array.from(tagSelect.options).some(o => o.value === item.tag)) {
+        const opt = document.createElement("option");
+        opt.value = item.tag;
+        opt.textContent = item.tag;
+        tagSelect.appendChild(opt);
+      }
+      tagSelect.value = item.tag || "Update";
+      document.getElementById("newNewsDate").value = item.date || "";
+      document.getElementById("newNewsBody").value = item.body || "";
+      document.getElementById("addNewsBtn").textContent = "Save News Changes";
+      document.getElementById("cancelNewsEditBtn").classList.remove("hidden");
+      document.getElementById("addNewsForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.editDocItem = id => {
+      const d = docsList.find(x => x.id === id);
+      if (!d) return;
+      editingDocId = id;
+      document.getElementById("newDocTitle").value = d.title || "";
+      refreshDocCategoryOptions(d.category || "General");
+      document.getElementById("newDocFile").required = false;
+      document.getElementById("uploadDocBtn").textContent = "Save Document Changes";
+      document.getElementById("cancelDocEditBtn").classList.remove("hidden");
+      document.getElementById("uploadDocForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    document.getElementById("goToIdSheetsBtn").addEventListener("click", () => {
+      const coachId = editingCoachId;
+      showView("viewAdminIdSheets");
+      if (coachId) {
+        const sel = document.getElementById("idSheetCoachSelect");
+        if (sel && Array.from(sel.options).some(o => o.value === coachId)) sel.value = coachId;
+      }
+    });
+
+    document.getElementById("selectAllFeaturesBtn").addEventListener("click", () => {
+      document.querySelectorAll('input[name="coachFeature"]:not(:disabled)').forEach(el => { el.checked = true; });
+    });
+    document.getElementById("clearAllFeaturesBtn").addEventListener("click", () => {
+      document.querySelectorAll('input[name="coachFeature"]:not(:disabled)').forEach(el => { el.checked = false; });
+    });
+
+    document.getElementById("addExtraEventDateBtn").addEventListener("click", () => addExtraDateInput(""));
+    document.getElementById("cancelCoachEditBtn").addEventListener("click", resetCoachForm);
+    document.getElementById("cancelVenueEditBtn").addEventListener("click", resetVenueForm);
+    document.getElementById("cancelEventEditBtn").addEventListener("click", resetEventForm);
+    document.getElementById("cancelNewsEditBtn").addEventListener("click", resetNewsForm);
+    document.getElementById("cancelDocEditBtn").addEventListener("click", resetDocForm);
+
+    window.toggleCoachRole = id => {
+      const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return;
+      t.role = t.role === "Admin" ? "Coach" : "Admin"; saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); showToast(`${t.name} is now ${t.role}`);
+    };
+    window.toggleCoachActive = id => {
+      const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return;
+      t.active = !t.active; saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); showToast(`${t.name} ${t.active ? "enabled" : "disabled"}`);
+    };
+    window.deleteCoach = id => {
+      const t = coaches.find(c => c.id === id); if (!t || t.role === "Super Admin") return;
+      if (editingCoachId === id) resetCoachForm();
+      coaches = coaches.filter(c => c.id !== id); saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); updateBadges(); showToast(`${t.name} removed`);
+    };
+    window.promptEditPin = id => {
+      const t = coaches.find(c => c.id === id); if (!t) return;
+      if (!isSuperAdmin() && t.role === "Super Admin") return showToast("Action not permitted");
+      const newPin = window.prompt(`New 6-digit PIN for ${t.name}:`, t.pin);
+      if (!newPin || !/^\d{6}$/.test(newPin.trim())) return;
+      if (coaches.some(c => String(c.pin) === newPin.trim() && c.id !== id)) return showToast("PIN already used");
+      t.pin = newPin.trim(); saveCoaches(); renderCoachList(); showToast(`PIN updated for ${t.name}`);
+    };
+    window.deleteIdSheet = id => {
+      const s = idSheetsList.find(x => x.id === id);
+      if (!s) return;
+      const owner = coaches.find(c => c.id === s.coachId);
+      if (!isSuperAdmin() && owner && owner.role === "Super Admin") return showToast("Action not permitted");
+      idSheetsList = idSheetsList.filter(x => x.id !== id);
+      saveIdSheets(); renderAdminIdSheetsList(); if (editingCoachId === s.coachId) renderCoachAssignedSquads(editingCoachId); updateBadges(); showToast("Squad PDF removed");
+    };
+    window.deleteVenueItem = id => {
+      if (editingVenueId === id) resetVenueForm();
+      venuesList = venuesList.filter(v => v.id !== id);
+      saveVenues(); renderVenuesBoard(); renderAdminVenuesList(); updateBadges(); showToast("Venue removed");
+    };
+    window.deleteNewsItem = id => {
+      if (editingNewsId === id) resetNewsForm();
+      newsItems = newsItems.filter(i => i.id !== id); saveNews(); renderNewsBoard(); renderAdminNewsList(); updateBadges(); showToast("Announcement deleted");
+    };
+    window.deleteEventItem = id => {
+      if (editingEventId === id) resetEventForm();
+      eventsList = eventsList.filter(i => i.id !== id); saveEvents(); renderEventsBoard(); renderAdminEventsList(); updateBadges(); showToast("Event deleted");
+    };
+    window.deleteDocItem = id => {
+      if (editingDocId === id) resetDocForm();
+      docsList = docsList.filter(d => d.id !== id);
+      persistLocalCache();
+      apiPost({ action: "deleteDocument", id }).catch(() => {});
+      renderDocsBoard(); renderAdminDocsList(); updateBadges(); showToast("Document removed");
+    };
+
+    function bindFastPress(el, handler) {
+      let touch = false;
+      el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; e.preventDefault(); touch = true; handler(e); }, { passive: false });
+      el.addEventListener("click", e => { if (touch) { touch = false; return; } handler(e); });
+    }
     document.querySelectorAll(".pin-key").forEach(btn => bindFastPress(btn, () => handlePinDigit(btn.dataset.key)));
-    bindFastPress(document.getElementById("pinClearBtn"), () => { if (!isVerifyingPin) { enteredPin = ""; loginError.textContent = ""; updatePinDots(); } });
-    bindFastPress(document.getElementById("pinBackBtn"), () => { if (!isVerifyingPin) { enteredPin = enteredPin.slice(0, -1); updatePinDots(); } });
-    document.addEventListener("keydown", e => { if (!loginScreen.classList.contains("hidden") && !isVerifyingPin) { if (/^\d$/.test(e.key)) handlePinDigit(e.key); if (e.key === "Backspace") { enteredPin = enteredPin.slice(0, -1); updatePinDots(); } } });
-    ["pointerdown", "keydown", "scroll", "touchstart"].forEach(evt => document.addEventListener(evt, () => { if (currentCoach) recordActivity(); }, { passive: true }));
+    bindFastPress(document.getElementById("pinClearBtn"), () => { if (isVerifyingPin) return; enteredPin = ""; loginError.textContent = ""; updatePinDots(); });
+    bindFastPress(document.getElementById("pinBackBtn"), () => { if (isVerifyingPin) return; enteredPin = enteredPin.slice(0, -1); loginError.textContent = ""; updatePinDots(); });
+    document.addEventListener("keydown", e => {
+      if (!loginScreen.classList.contains("hidden") && !isVerifyingPin) {
+        if (/^\d$/.test(e.key)) handlePinDigit(e.key);
+        if (e.key === "Backspace") { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
+      }
+    });
+
+    ["pointerdown", "keydown", "scroll", "touchstart"].forEach(evt => {
+      document.addEventListener(evt, () => { if (currentCoach) recordActivity(); }, { passive: true });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!currentCoach) return;
+      if (document.hidden) { try { sessionStorage.setItem(STORAGE_KEYS.LAST_ACTIVITY, String(Date.now())); } catch {} return; }
+      const lastActivity = Number(sessionStorage.getItem(STORAGE_KEYS.LAST_ACTIVITY) || 0);
+      if (lastActivity && Date.now() - lastActivity >= IDLE_TIMEOUT_MS) handleIdleLogout();
+      else { recordActivity(); syncFromSheets(); }
+    });
+
     document.querySelectorAll("[data-open-view]").forEach(btn => btn.addEventListener("click", () => showView(btn.dataset.openView)));
     document.querySelectorAll("[data-back-home]").forEach(btn => btn.addEventListener("click", () => showView("viewDashboard")));
     document.querySelectorAll("[data-back-admin]").forEach(btn => btn.addEventListener("click", () => showView("viewAdmin")));
     document.getElementById("logoutBtn").addEventListener("click", logout);
-    document.getElementById("coachSearchInput").addEventListener("input", renderCoachList);
-    document.getElementById("selectAllFeaturesBtn").addEventListener("click", () => document.querySelectorAll('input[name="coachFeature"]:not(:disabled)').forEach(el => { el.checked = true; }));
-    document.getElementById("clearAllFeaturesBtn").addEventListener("click", () => document.querySelectorAll('input[name="coachFeature"]:not(:disabled)').forEach(el => { el.checked = false; }));
-    document.getElementById("addExtraEventDateBtn").addEventListener("click", () => addExtraDateInput(""));
-    document.getElementById("cancelCoachEditBtn").addEventListener("click", resetCoachForm);
-    document.getElementById("toggleNewCategoryBtn").addEventListener("click", () => document.getElementById("newCategoryPanel").classList.toggle("hidden"));
+
+    const coachSearchInput = document.getElementById("coachSearchInput");
+    const clearCoachSearchBtn = document.getElementById("clearCoachSearchBtn");
+    coachSearchInput.addEventListener("input", renderCoachList);
+    clearCoachSearchBtn.addEventListener("click", () => {
+      coachSearchInput.value = "";
+      renderCoachList();
+      coachSearchInput.focus();
+    });
+
+    document.getElementById("toggleNewCategoryBtn").addEventListener("click", () => {
+      const panel = document.getElementById("newCategoryPanel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) document.getElementById("customCategoryInput").focus();
+    });
+
     document.getElementById("saveCategoryBtn").addEventListener("click", () => addDocCategory(document.getElementById("customCategoryInput").value));
+    document.getElementById("customCategoryInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); addDocCategory(e.target.value); }
+    });
 
     document.getElementById("addCoachForm").addEventListener("submit", e => {
       e.preventDefault();
@@ -2185,23 +2273,41 @@
       const team = document.getElementById("newCoachTeam").value.trim();
       const roleSelectVal = document.getElementById("newCoachRole").value;
       if (!name || !/^\d{6}$/.test(pin)) return showToast("Enter name and 6-digit PIN");
+
       const checkedFeatures = getCheckedFeaturesFromForm();
+
       if (editingCoachId) {
+        if (coaches.some(c => String(c.pin) === pin && c.id !== editingCoachId)) return showToast("PIN already assigned");
         const idx = coaches.findIndex(c => c.id === editingCoachId);
         if (idx !== -1) {
           const existing = coaches[idx];
           const updatedRole = existing.role === "Super Admin" ? "Super Admin" : roleSelectVal;
-          coaches[idx] = { ...existing, name, pin, team, role: updatedRole, allowedFeatures: updatedRole === "Super Admin" ? [...ALL_FEATURE_KEYS] : checkedFeatures };
+          const allowedFeatures = updatedRole === "Super Admin" ? [...ALL_FEATURE_KEYS] : checkedFeatures;
+          coaches[idx] = { ...existing, name, pin, team, role: updatedRole, allowedFeatures };
+          if (currentCoach && currentCoach.id === editingCoachId) {
+            currentCoach = coaches[idx];
+            sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentCoach));
+            document.getElementById("headerCoachName").textContent = currentCoach.name;
+            applyFeatureVisibility();
+          }
         }
-        saveCoaches(); renderCoachList(); refreshSquadCoachPickers(); updateBadges(); resetCoachForm(); showToast("Updated!");
+        saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); updateBadges(); resetCoachForm(); showToast(`${name} updated!`);
         return;
       }
+
       if (coaches.some(c => String(c.pin) === pin)) return showToast("PIN already assigned");
       coaches.push({ id: "c_" + Date.now(), name, team, pin, role: roleSelectVal, active: true, allowedFeatures: checkedFeatures });
-      saveCoaches(); renderCoachList(); refreshSquadCoachPickers(); updateBadges(); resetCoachForm(); showToast("Added!");
+      saveCoaches(); renderCoachList(); refreshIdSheetCoachOptions(); updateBadges(); resetCoachForm(); showToast(`${name} added!`);
     });
 
-    function readFileAsBase64(file) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result || "").split(",")[1] || ""); r.onerror = reject; r.readAsDataURL(file); }); }
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
     document.getElementById("addIdSheetForm").addEventListener("submit", async e => {
       e.preventDefault();
@@ -2210,14 +2316,65 @@
       const label = document.getElementById("idSheetLabel").value.trim() || "Squad List";
       let rawUrl = document.getElementById("idSheetPdfUrl").value.trim();
       const file = document.getElementById("idSheetPdfFile").files[0];
-      if (file && APP_CONFIG.apiUrl) {
-        const up = await apiPost({ action: "uploadIdSheet", coachId, team, fileName: file.name, mimeType: "application/pdf", base64: await readFileAsBase64(file) });
-        if (up && up.ok && up.url) rawUrl = up.url;
+
+      if (!coachId || !team) return showToast("Select a coach and team");
+      if (!file && !rawUrl) return showToast("Upload a PDF or enter a hosted PDF URL");
+
+      const btn = document.getElementById("saveIdSheetBtn");
+      btn.disabled = true; btn.textContent = "Uploading...";
+      try {
+        let fileName = rawUrl.split("/").pop() || "squad-list.pdf";
+        if (file) {
+          fileName = file.name;
+          if (!APP_CONFIG.apiUrl) {
+            showToast("Apps Script URL missing — cannot share PDF with phone");
+            return;
+          }
+          const base64 = await readFileAsBase64(file);
+          const up = await apiPost({
+            action: "uploadIdSheet",
+            coachId,
+            team,
+            fileName: file.name,
+            mimeType: "application/pdf",
+            base64
+          });
+          const uploadedUrl = (up && (up.url || up.fileUrl || up.previewUrl)) || "";
+          if (!up || !up.ok || !uploadedUrl) {
+            showToast("PDF upload failed — check Apps Script uploadIdSheet");
+            return;
+          }
+          rawUrl = uploadedUrl;
+        }
+
+        const shareableUrl = normalizeMediaUrl(rawUrl);
+        if (!shareableUrl) {
+          showToast("Enter a valid hosted PDF URL (not a local file)");
+          return;
+        }
+
+        idSheetsList = idSheetsList.filter(s => !(s.coachId === coachId && s.team.toLowerCase() === team.toLowerCase()));
+        idSheetsList.unshift({
+          id: "ids_" + Date.now(),
+          coachId,
+          team,
+          label,
+          fileName,
+          url: shareableUrl,
+          exportedMeta: `Assigned ${new Date().toLocaleDateString("en-GB")}`
+        });
+        saveIdSheets();
+        renderAdminIdSheetsList();
+        if (editingCoachId === coachId) renderCoachAssignedSquads(editingCoachId);
+        updateBadges();
+        e.target.reset();
+        document.getElementById("idSheetLabel").value = "Squad List";
+        showToast("Squad List PDF assigned & synced!");
+      } catch {
+        showToast("Failed to assign Squad PDF");
+      } finally {
+        btn.disabled = false; btn.textContent = "Assign Squad PDF";
       }
-      const shareableUrl = normalizeMediaUrl(rawUrl);
-      if (!shareableUrl) return showToast("Enter a valid hosted PDF URL");
-      idSheetsList.unshift({ id: "ids_" + Date.now(), coachId, team, label, url: shareableUrl, exportedMeta: new Date().toLocaleDateString("en-GB") });
-      saveIdSheets(); renderAdminIdSheetsList(); updateBadges(); e.target.reset(); showToast("Assigned!");
     });
 
     document.getElementById("addVenueForm").addEventListener("submit", async e => {
@@ -2226,14 +2383,81 @@
       const location = document.getElementById("newVenueLocation").value.trim();
       let rawUrl = document.getElementById("newVenuePdfUrl").value.trim();
       const file = document.getElementById("newVenuePdfFile").files[0];
-      if (file && APP_CONFIG.apiUrl) {
-        const up = await apiPost({ action: "uploadVenuePng", title, name: title, location, fileName: file.name, mimeType: file.type || "image/png", base64: await readFileAsBase64(file) });
-        if (up && up.ok && (up.imageUrl || up.url)) rawUrl = up.imageUrl || up.url;
+
+      if (!title) return showToast("Enter a venue name");
+      if (!file && !rawUrl) return showToast("Upload a PNG or enter a hosted PNG URL");
+
+      const btn = document.getElementById("saveVenueBtn");
+      btn.disabled = true; btn.textContent = file ? "Uploading..." : "Saving...";
+      try {
+        let fileName = rawUrl.split("/").pop() || "venue-map.png";
+        let mimeType = file ? (file.type || "image/png") : "image/png";
+        if (editingVenueId && !file) {
+          const existing = venuesList.find(v => v.id === editingVenueId);
+          if (existing) {
+            if (existing.fileName) fileName = existing.fileName;
+            if (existing.mimeType) mimeType = existing.mimeType;
+          }
+        }
+        if (file) {
+          fileName = file.name;
+          mimeType = file.type || "image/png";
+          if (!APP_CONFIG.apiUrl) {
+            showToast("Apps Script URL missing — cannot share PNG with phone");
+            return;
+          }
+          const base64 = await readFileAsBase64(file);
+          const up = await apiPost({
+            action: "uploadVenuePng",
+            title,
+            name: title,
+            location,
+            fileName: file.name,
+            mimeType,
+            base64
+          });
+          const uploadedUrl = (up && (up.imageUrl || up.url || up.fileUrl || up.previewUrl)) || "";
+          if (!up || !up.ok || !uploadedUrl) {
+            showToast("PNG upload failed — update Apps Script with uploadVenuePng or paste URL");
+            return;
+          }
+          rawUrl = uploadedUrl;
+        }
+
+        const shareableUrl = normalizeMediaUrl(rawUrl);
+        if (!shareableUrl) {
+          showToast("Enter a valid hosted PNG URL (not a local file)");
+          return;
+        }
+
+        if (editingVenueId) {
+          const idx = venuesList.findIndex(v => v.id === editingVenueId);
+          if (idx !== -1) {
+            venuesList[idx] = { ...venuesList[idx], title, name: title, location, fileName, mimeType, url: shareableUrl };
+          }
+          showToast("Venue updated!");
+        } else {
+          venuesList.unshift({
+            id: "ven_" + Date.now(),
+            title,
+            name: title,
+            location,
+            fileName,
+            mimeType,
+            url: shareableUrl
+          });
+          showToast("Venue added!");
+        }
+        saveVenues();
+        renderVenuesBoard();
+        renderAdminVenuesList();
+        updateBadges();
+        resetVenueForm();
+      } catch {
+        showToast("Failed to save venue");
+      } finally {
+        btn.disabled = false; btn.textContent = editingVenueId ? "Save Venue Changes" : "Add Venue";
       }
-      const shareableUrl = normalizeMediaUrl(rawUrl);
-      if (!shareableUrl) return showToast("Enter a valid hosted PNG URL");
-      venuesList.unshift({ id: "ven_" + Date.now(), title, name: title, location, url: shareableUrl });
-      saveVenues(); renderAdminVenuesList(); updateBadges(); e.target.reset(); showToast("Venue added!");
     });
 
     document.getElementById("addNewsForm").addEventListener("submit", async e => {
@@ -2242,28 +2466,106 @@
       const tag = document.getElementById("newNewsTag").value;
       const date = document.getElementById("newNewsDate").value.trim() || "Just now";
       const body = document.getElementById("newNewsBody").value.trim();
-      newsItems.unshift({ id: "n_" + Date.now(), tag, date, title, body, imageUrl: "" });
-      saveNews(); renderAdminNewsList(); updateBadges(); e.target.reset(); showToast("Posted!");
+      const imageFile = document.getElementById("newNewsImage").files?.[0];
+
+      const btn = document.getElementById("addNewsBtn");
+      btn.disabled = true; btn.textContent = imageFile ? "Uploading photo..." : "Saving...";
+
+      try {
+        let imageUrl = "";
+        if (editingNewsId) {
+          const existing = newsItems.find(x => x.id === editingNewsId);
+          imageUrl = existing ? (existing.imageUrl || "") : "";
+        }
+        if (imageFile && APP_CONFIG.apiUrl) {
+          const base64 = await readFileAsBase64(imageFile);
+          const up = await apiPost({ action: "uploadNewsImage", fileName: imageFile.name, mimeType: imageFile.type || "image/jpeg", base64 });
+          if (up && up.ok && up.imageUrl) imageUrl = up.imageUrl;
+          else showToast("Photo upload failed — saved without new photo");
+        }
+        if (editingNewsId) {
+          const idx = newsItems.findIndex(x => x.id === editingNewsId);
+          if (idx !== -1) newsItems[idx] = { ...newsItems[idx], tag, date, title, body, imageUrl };
+          showToast("Announcement updated!");
+        } else {
+          newsItems.unshift({ id: "n_" + Date.now(), tag, date, title, body, imageUrl });
+          showToast("Announcement posted!");
+        }
+        saveNews(); renderNewsBoard(); renderAdminNewsList(); updateBadges(); resetNewsForm();
+      } catch { showToast("Error saving announcement"); }
+      finally { btn.disabled = false; btn.textContent = editingNewsId ? "Save News Changes" : "Post Announcement"; }
     });
 
     document.getElementById("addEventForm").addEventListener("submit", e => {
       e.preventDefault();
       const primaryDate = document.getElementById("newEventDate").value;
-      const extraDates = Array.from(document.querySelectorAll(".extra-event-date")).map(el => el.value.trim()).filter(Boolean);
-      const allDates = Array.from(new Set([primaryDate, ...extraDates].filter(Boolean))).sort();
-      eventsList.push({ id: "e_" + Date.now(), title: document.getElementById("newEventTitle").value.trim(), date: allDates.join(", "), time: document.getElementById("newEventTime").value, location: document.getElementById("newEventLocation").value.trim(), details: document.getElementById("newEventDetails").value.trim() });
-      saveEvents(); renderAdminEventsList(); updateBadges(); e.target.reset(); document.getElementById("extraEventDatesContainer").innerHTML = ""; showToast("Event added!");
+      const extraDates = Array.from(document.querySelectorAll(".extra-event-date"))
+        .map(el => el.value.trim())
+        .filter(Boolean);
+      const allDates = Array.from(new Set([primaryDate, ...extraDates].filter(Boolean))).sort((a, b) => a.localeCompare(b));
+      const payload = {
+        title: document.getElementById("newEventTitle").value.trim(),
+        date: allDates.join(", "),
+        time: document.getElementById("newEventTime").value,
+        location: document.getElementById("newEventLocation").value.trim(),
+        details: document.getElementById("newEventDetails").value.trim()
+      };
+      if (editingEventId) {
+        const idx = eventsList.findIndex(x => x.id === editingEventId);
+        if (idx !== -1) eventsList[idx] = { ...eventsList[idx], ...payload };
+        showToast("Event updated!");
+      } else {
+        eventsList.push({ id: "e_" + Date.now(), ...payload });
+        showToast("Event added!");
+      }
+      saveEvents(); renderEventsBoard(); renderAdminEventsList(); updateBadges(); resetEventForm();
     });
 
     document.getElementById("uploadDocForm").addEventListener("submit", async e => {
       e.preventDefault();
+      if (!APP_CONFIG.apiUrl) return showToast("Paste your Google Apps Script URL first");
+      const title = document.getElementById("newDocTitle").value.trim();
+      const category = document.getElementById("newDocCategory").value.trim() || "General";
       const file = document.getElementById("newDocFile").files[0];
-      if (!file || !APP_CONFIG.apiUrl) return;
-      const res = await apiPost({ action: "uploadDocument", title: document.getElementById("newDocTitle").value.trim(), category: document.getElementById("newDocCategory").value.trim(), fileName: file.name, mimeType: file.type || "application/pdf", base64: await readFileAsBase64(file) });
-      if (res && res.ok && res.document) { docsList.unshift(res.document); persistLocalCache(); renderAdminDocsList(); updateBadges(); e.target.reset(); showToast("Uploaded!"); }
+      const btn = document.getElementById("uploadDocBtn");
+
+      if (editingDocId && !file) {
+        btn.disabled = true; btn.textContent = "Saving...";
+        try {
+          const idx = docsList.findIndex(x => x.id === editingDocId);
+          if (idx !== -1) docsList[idx] = { ...docsList[idx], title, category };
+          persistLocalCache();
+          await apiPost({ action: "updateDocument", id: editingDocId, title, category });
+          renderDocsBoard(); renderAdminDocsList(); updateBadges(); resetDocForm(); refreshDocCategoryOptions(category);
+          showToast("Document updated!");
+        } catch { showToast("Update failed"); }
+        finally { btn.disabled = false; btn.textContent = "Upload Document"; }
+        return;
+      }
+
+      if (!file) return;
+      btn.disabled = true; btn.textContent = "Uploading...";
+      try {
+        const base64 = await readFileAsBase64(file);
+        const res = await apiPost({ action: "uploadDocument", title, category, fileName: file.name, mimeType: file.type || "application/pdf", base64 });
+        if (res && res.ok && res.document) {
+          if (editingDocId) {
+            docsList = docsList.filter(d => d.id !== editingDocId);
+            apiPost({ action: "deleteDocument", id: editingDocId }).catch(() => {});
+          }
+          docsList.unshift(res.document); persistLocalCache(); renderDocsBoard(); renderAdminDocsList(); updateBadges();
+          resetDocForm(); refreshDocCategoryOptions(category); showToast("Document uploaded!");
+        } else showToast("Upload failed");
+      } catch { showToast("Upload failed"); }
+      finally { btn.disabled = false; btn.textContent = "Upload Document"; }
     });
 
-    document.getElementById("appUrlsForm").addEventListener("submit", e => { e.preventDefault(); appUrls.matchSheetsUrl = document.getElementById("inputMatchSheetUrl").value.trim(); appUrls.expensesUrl = document.getElementById("inputExpensesUrl").value.trim(); saveUrls(); renderExternalPageCards(); showToast("Saved!"); });
+    document.getElementById("appUrlsForm").addEventListener("submit", e => {
+      e.preventDefault();
+      appUrls.matchSheetsUrl = document.getElementById("inputMatchSheetUrl").value.trim();
+      appUrls.expensesUrl = document.getElementById("inputExpensesUrl").value.trim();
+      saveUrls(); renderExternalPageCards(); showToast("App URLs saved!");
+    });
 
     loadState();
     if (loginScreen && !loginScreen.classList.contains("hidden")) lucide.createIcons({ attrs: { class: "w-6 h-6" } });
