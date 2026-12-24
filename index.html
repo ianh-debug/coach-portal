@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Matthiola JFC — Coach Portal</title>
+  <title>Matthiola JFC - Coach Portal</title>
   <meta name="theme-color" content="#000000">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1049,7 +1049,6 @@
       VENUES: "matthiola_venues_v1",
       ID_SHEETS: "matthiola_id_sheets_v1",
       PLAYERS: "matthiola_players_v1",
-      MATCH_LOGS: "matthiola_match_logs_v1",
       DOC_CATEGORIES: "matthiola_doc_categories_v1",
       SESSION: "matthiola_session_v2",
       LAST_ACTIVITY: "matthiola_last_activity_v1"
@@ -1375,12 +1374,13 @@
               .filter(s => s.coachId && s.team);
           }
           if (Array.isArray(data.players)) {
-            playersList = data.players;
+            const byId = new Map();
+            data.players.forEach(p => { if (p && p.id) byId.set(p.id, p); });
+            playersList.forEach(p => {
+              if (p && p.id && p._pendingSync && !byId.has(p.id)) byId.set(p.id, p);
+            });
+            playersList = Array.from(byId.values());
             try { localStorage.setItem(STORAGE_KEYS.PLAYERS, JSON.stringify(playersList)); } catch {}
-          }
-          if (Array.isArray(data.matchLogs)) {
-            matchLogsList = data.matchLogs;
-            try { localStorage.setItem(STORAGE_KEYS.MATCH_LOGS, JSON.stringify(matchLogsList)); } catch {}
           }
           if (data.urls) appUrls = { ...APP_CONFIG, ...data.urls };
           persistLocalCache();
@@ -1444,7 +1444,6 @@
           : [...DEFAULT_ID_SHEETS];
         customDocCategories = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOC_CATEGORIES)) || [];
         playersList = JSON.parse(localStorage.getItem(STORAGE_KEYS.PLAYERS)) || [];
-        matchLogsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.MATCH_LOGS)) || [];
         appUrls = { ...APP_CONFIG, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.URLS)) || {}) };
 
         const savedSession = sessionStorage.getItem(STORAGE_KEYS.SESSION);
@@ -1530,6 +1529,8 @@
       if (ib) ib.textContent = String(getMyIdSheets().length);
       const vb = document.getElementById("venuesCountBadge");
       if (vb) vb.textContent = String(venuesList.length);
+      const spb = document.getElementById("squadPlayersCountBadge");
+      if (spb) spb.textContent = String(typeof getMyPlayers === "function" ? getMyPlayers().length : 0);
 
       const visibleCoaches = isSuperAdmin() ? coaches : coaches.filter(c => c.role !== "Super Admin");
       const ac = document.getElementById("adminCountCoaches");
@@ -2732,7 +2733,6 @@
     });
 
     let playersList = [];
-    let matchLogsList = [];
 
     let matchState = {
       running: false,
@@ -2757,12 +2757,15 @@
 
     function savePlayers() {
       try { localStorage.setItem(STORAGE_KEYS.PLAYERS, JSON.stringify(playersList)); } catch {}
-      apiPost({ action: "savePlayers", players: playersList }).catch(() => showToast("Sync error saving players"));
-    }
-
-    function saveMatchLogs() {
-      try { localStorage.setItem(STORAGE_KEYS.MATCH_LOGS, JSON.stringify(matchLogsList)); } catch {}
-      apiPost({ action: "saveMatchLogs", matchLogs: matchLogsList }).catch(() => showToast("Sync error saving match log"));
+      const payloadPlayers = playersList.map(({ _pendingSync, ...rest }) => rest);
+      apiPost({ action: "savePlayers", players: payloadPlayers })
+        .then(res => {
+          if (res && res.ok) {
+            playersList = playersList.map(p => ({ ...p, _pendingSync: false }));
+            try { localStorage.setItem(STORAGE_KEYS.PLAYERS, JSON.stringify(playersList)); } catch {}
+          }
+        })
+        .catch(() => showToast("Sync error saving players"));
     }
 
     function renderSquadPlayers() {
@@ -2807,7 +2810,8 @@
         team: currentCoach.team || "",
         name,
         number,
-        active: true
+        active: true,
+        _pendingSync: true
       });
       savePlayers();
       e.target.reset();
@@ -2911,20 +2915,7 @@
       matchState.phase = "Full Time";
       matchState.events.push({ type: "ft", minute: currentMatchMinute(), text: `Full Time (${matchState.ourGoals}-${matchState.oppGoals})` });
       updateScorerUI();
-      matchLogsList.unshift({
-        id: "ml_" + Date.now(),
-        scorerId: currentCoach ? currentCoach.id : "",
-        team: (currentCoach && currentCoach.team) || "Matthiola JFC",
-        opponent: document.getElementById("scorerOpponent").value.trim() || "Opposition",
-        date: new Date().toLocaleDateString("en-GB"),
-        ourGoals: matchState.ourGoals,
-        oppGoals: matchState.oppGoals,
-        status: "Full Time",
-        eventsJson: JSON.stringify(matchState.events),
-        summaryText: buildMatchSummary()
-      });
-      saveMatchLogs();
-      showToast("Full Time recorded & saved!");
+      showToast("Full Time recorded!");
     });
 
     const ourGoalModal = document.getElementById("ourGoalModal");
