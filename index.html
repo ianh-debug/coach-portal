@@ -228,6 +228,32 @@
               </div>
             </button>
 
+            <button type="button" data-open-view="viewSquadPlayers" data-feature="squadPlayers" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-cyan-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center group-hover:bg-cyan-500 group-hover:text-white transition">
+                  <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <span id="squadPlayersCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-700 text-[10px] font-bold">0</span>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Squad Players</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Private team list</p>
+              </div>
+            </button>
+
+            <button type="button" data-open-view="viewMatchScorer" data-feature="matchScorer" class="tile-btn group bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-rose-300 active:scale-[0.98] transition text-left flex flex-col justify-between min-h-[132px]">
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center group-hover:bg-rose-500 group-hover:text-white transition">
+                  <i data-lucide="timer" class="w-6 h-6"></i>
+                </div>
+                <span id="matchScorerStatusBadge" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Live</span>
+              </div>
+              <div class="mt-3">
+                <h4 class="font-bold text-slate-900 text-sm">Match Scorer</h4>
+                <p class="text-[11px] text-slate-500 mt-0.5">Goals, assists &amp; timer</p>
+              </div>
+            </button>
+
             <div id="noFeaturesBanner" class="hidden col-span-2 bg-white rounded-2xl p-6 border border-slate-200 text-center">
               <p class="text-sm font-bold text-slate-800">No tiles enabled</p>
               <p class="text-xs text-slate-500 mt-1">Contact a club admin to enable access to portal features.</p>
@@ -402,7 +428,101 @@
           </div>
         </div>
 
-        <!-- VIEW: ADMIN TILE HUB -->
+        <!-- VIEW: SQUAD PLAYERS (PRIVATE TO COACH) -->
+        <div id="viewSquadPlayers" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight">Squad Players</h3>
+              <p class="text-xs text-slate-500">Only visible to you &bull; Used by your team&apos;s Parent Scorer</p>
+            </div>
+          </div>
+
+          <form id="addPlayerForm" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <div class="grid grid-cols-4 gap-2">
+              <input id="newPlayerName" type="text" placeholder="Player Name" required class="col-span-3 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <input id="newPlayerNumber" type="text" inputmode="numeric" maxlength="2" placeholder="#" class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-center focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold shadow-sm active:scale-[0.98] transition">Add Player</button>
+          </form>
+
+          <div id="squadPlayersList" class="space-y-2"></div>
+        </div>
+
+        <!-- VIEW: PARENT LIVE MATCH SCORER -->
+        <div id="viewMatchScorer" class="hidden animate-fade-up space-y-4">
+          <div class="flex items-center gap-3">
+            <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <div class="min-w-0">
+              <h3 class="font-extrabold text-slate-900 text-lg leading-tight truncate">Live Match Scorer</h3>
+              <p id="scorerTeamSubtitle" class="text-xs text-slate-500 truncate">Team</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-3">
+            <input id="scorerOpponent" type="text" placeholder="Opposition Team Name" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500">
+
+            <div class="grid grid-cols-3 items-center text-center py-2">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-orange-400 font-bold">Us</p>
+                <p id="scoreUs" class="text-4xl font-black">0</p>
+              </div>
+              <div>
+                <p id="matchTimerDisplay" class="text-2xl font-mono font-extrabold text-white">00:00</p>
+                <p id="matchPhaseLabel" class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mt-0.5">Not Started</p>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Opp</p>
+                <p id="scoreOpp" class="text-4xl font-black">0</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" id="btnStartPauseTimer" class="py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition">Start</button>
+              <button type="button" id="btnHalfTime" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold transition">Half Time</button>
+              <button type="button" id="btnFullTime" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold transition">Full Time</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+            <h4 class="font-bold text-slate-900 text-sm">Record Goal</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="scorerGoalPlayer" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+                <option value="">Goalscorer...</option>
+              </select>
+              <select id="scorerAssistPlayer" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+                <option value="">Assist (optional)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnAddOurGoal" class="py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition">+ Our Goal</button>
+              <button type="button" id="btnAddOppGoal" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">+ Opposition Goal</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-900 text-sm">Match Events</h4>
+              <button type="button" id="btnResetMatch" class="text-[11px] font-bold text-rose-600 hover:underline">Reset Match</button>
+            </div>
+            <div id="scorerTimeline" class="space-y-1.5 text-xs text-slate-600"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
+            <h4 class="font-bold text-slate-900 text-sm">Match Summary</h4>
+            <textarea id="scorerSummaryText" rows="6" readonly class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 resize-none"></textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnCopySummary" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">Copy Text</button>
+              <button type="button" id="btnShareWhatsApp" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Send to Coach (WhatsApp)</button>
+            </div>
+          </div>
+        </div>
+
+                <!-- VIEW: ADMIN TILE HUB -->
         <div id="viewAdmin" class="hidden animate-fade-up space-y-5">
           <div class="flex items-center gap-3">
             <button type="button" data-back-home class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95 transition">
@@ -533,6 +653,7 @@
             <select id="newCoachRole" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
               <option value="Coach">Coach</option>
               <option value="Admin">Admin (can manage coaches, ID sheets, venues, news, events &amp; docs)</option>
+              <option value="Parent Scorer">Parent Scorer (live scoring for assigned team only)</option>
             </select>
 
             <!-- ASSIGNED SQUAD LISTS (SHOWN WHEN EDITING A COACH) -->
@@ -885,7 +1006,9 @@
       { key: "events", label: "Events", viewId: "viewEvents" },
       { key: "news", label: "News Board", viewId: "viewNews" },
       { key: "venues", label: "Venues", viewId: "viewVenues" },
-      { key: "social", label: "Social & Store", viewId: "viewSocial" }
+      { key: "social", label: "Social & Store", viewId: "viewSocial" },
+      { key: "squadPlayers", label: "Squad Players", viewId: "viewSquadPlayers" },
+      { key: "matchScorer", label: "Match Scorer", viewId: "viewMatchScorer" }
     ];
     const ALL_FEATURE_KEYS = FEATURES.map(f => f.key);
     const VIEW_TO_FEATURE = Object.fromEntries(FEATURES.map(f => [f.viewId, f.key]));
@@ -900,6 +1023,8 @@
       DOCS: "matthiola_docs_v1",
       VENUES: "matthiola_venues_v1",
       ID_SHEETS: "matthiola_id_sheets_v1",
+      PLAYERS: "matthiola_players_v1",
+      MATCH_LOGS: "matthiola_match_logs_v1",
       DOC_CATEGORIES: "matthiola_doc_categories_v1",
       SESSION: "matthiola_session_v2",
       LAST_ACTIVITY: "matthiola_last_activity_v1"
@@ -1050,6 +1175,8 @@
       "viewEvents",
       "viewDocs",
       "viewSocial",
+      "viewSquadPlayers",
+      "viewMatchScorer",
       ...ADMIN_VIEWS
     ];
 
@@ -1222,6 +1349,14 @@
               .map(s => ({ ...s, url: normalizeMediaUrl(s.url) || String(s.url || "").trim() }))
               .filter(s => s.coachId && s.team);
           }
+          if (Array.isArray(data.players)) {
+            playersList = data.players;
+            try { localStorage.setItem(STORAGE_KEYS.PLAYERS, JSON.stringify(playersList)); } catch {}
+          }
+          if (Array.isArray(data.matchLogs)) {
+            matchLogsList = data.matchLogs;
+            try { localStorage.setItem(STORAGE_KEYS.MATCH_LOGS, JSON.stringify(matchLogsList)); } catch {}
+          }
           if (data.urls) appUrls = { ...APP_CONFIG, ...data.urls };
           persistLocalCache();
           updateBadges();
@@ -1283,6 +1418,8 @@
           ? cachedSheets.filter(s => s.url && !s.url.startsWith("data:") && !s.url.startsWith("blob:"))
           : [...DEFAULT_ID_SHEETS];
         customDocCategories = JSON.parse(localStorage.getItem(STORAGE_KEYS.DOC_CATEGORIES)) || [];
+        playersList = JSON.parse(localStorage.getItem(STORAGE_KEYS.PLAYERS)) || [];
+        matchLogsList = JSON.parse(localStorage.getItem(STORAGE_KEYS.MATCH_LOGS)) || [];
         appUrls = { ...APP_CONFIG, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.URLS)) || {}) };
 
         const savedSession = sessionStorage.getItem(STORAGE_KEYS.SESSION);
@@ -1543,6 +1680,8 @@
 
       if (viewId === "viewIdSheets") { renderIdSheetsBoard(); syncFromSheets(); }
       if (viewId === "viewVenues") { renderVenuesBoard(); syncFromSheets(); }
+      if (viewId === "viewSquadPlayers") { renderSquadPlayers(); syncFromSheets(); }
+      if (viewId === "viewMatchScorer") { renderMatchScorer(); syncFromSheets(); }
       if (viewId === "viewNews") renderNewsBoard();
       if (viewId === "viewEvents") renderEventsBoard();
       if (viewId === "viewDocs") renderDocsBoard();
@@ -2567,7 +2706,249 @@
       saveUrls(); renderExternalPageCards(); showToast("App URLs saved!");
     });
 
-    loadState();
+    let playersList = [];
+    let matchLogsList = [];
+
+    let matchState = {
+      running: false,
+      phase: "Not Started",
+      elapsedSeconds: 0,
+      intervalId: null,
+      ourGoals: 0,
+      oppGoals: 0,
+      events: []
+    };
+
+    function getMyPlayers() {
+      if (!currentCoach) return [];
+      return playersList.filter(p => p.coachId === currentCoach.id && p.active !== false);
+    }
+
+    function getScorerTeamPlayers() {
+      if (!currentCoach || !currentCoach.team) return [];
+      const teamLower = currentCoach.team.trim().toLowerCase();
+      return playersList.filter(p => String(p.team || "").trim().toLowerCase() === teamLower && p.active !== false);
+    }
+
+    function savePlayers() {
+      try { localStorage.setItem(STORAGE_KEYS.PLAYERS, JSON.stringify(playersList)); } catch {}
+      apiPost({ action: "savePlayers", players: playersList }).catch(() => showToast("Sync error saving players"));
+    }
+
+    function saveMatchLogs() {
+      try { localStorage.setItem(STORAGE_KEYS.MATCH_LOGS, JSON.stringify(matchLogsList)); } catch {}
+      apiPost({ action: "saveMatchLogs", matchLogs: matchLogsList }).catch(() => showToast("Sync error saving match log"));
+    }
+
+    function renderSquadPlayers() {
+      const list = document.getElementById("squadPlayersList");
+      const badge = document.getElementById("squadPlayersCountBadge");
+      const mine = getMyPlayers();
+      if (badge) badge.textContent = String(mine.length);
+      if (!list) return;
+
+      if (!mine.length) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-500">No players added yet. Only you can see this list.</div>`;
+        return;
+      }
+      list.innerHTML = mine.map(p => `
+        <div class="bg-white rounded-2xl px-4 py-3 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-700 text-xs font-extrabold flex items-center justify-center shrink-0">${escapeHtml(p.number || "-")}</span>
+            <span class="font-bold text-slate-900 text-sm truncate">${escapeHtml(p.name)}</span>
+          </div>
+          <button type="button" onclick="deletePlayer('${escapeHtml(p.id)}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    window.deletePlayer = id => {
+      playersList = playersList.filter(p => p.id !== id);
+      savePlayers();
+      renderSquadPlayers();
+      showToast("Player removed");
+    };
+
+    document.getElementById("addPlayerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!currentCoach) return;
+      const name = document.getElementById("newPlayerName").value.trim();
+      const number = document.getElementById("newPlayerNumber").value.trim();
+      if (!name) return;
+      playersList.push({
+        id: "p_" + Date.now(),
+        coachId: currentCoach.id,
+        team: currentCoach.team || "",
+        name,
+        number,
+        active: true
+      });
+      savePlayers();
+      e.target.reset();
+      renderSquadPlayers();
+      showToast(`${name} added!`);
+    });
+
+    function formatMatchTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function currentMatchMinute() {
+      return Math.floor(matchState.elapsedSeconds / 60) + 1;
+    }
+
+    function buildMatchSummary() {
+      const team = (currentCoach && currentCoach.team) || "Matthiola JFC";
+      const opp = document.getElementById("scorerOpponent").value.trim() || "Opposition";
+      const lines = [
+        `*${team} vs ${opp}*`,
+        `Score: *${matchState.ourGoals} - ${matchState.oppGoals}* (${matchState.phase})`,
+        `Date: ${new Date().toLocaleDateString("en-GB")}`,
+        ""
+      ];
+      if (!matchState.events.length) {
+        lines.push("No goals recorded.");
+      } else {
+        matchState.events.forEach(ev => lines.push(`• ${ev.minute}&apos; ${ev.text}`));
+      }
+      return lines.join("\n");
+    }
+
+    function updateScorerUI() {
+      document.getElementById("scoreUs").textContent = String(matchState.ourGoals);
+      document.getElementById("scoreOpp").textContent = String(matchState.oppGoals);
+      document.getElementById("matchTimerDisplay").textContent = formatMatchTime(matchState.elapsedSeconds);
+      document.getElementById("matchPhaseLabel").textContent = matchState.phase;
+      document.getElementById("btnStartPauseTimer").textContent = matchState.running ? "Pause" : (matchState.elapsedSeconds > 0 ? "Resume" : "Start");
+
+      const timeline = document.getElementById("scorerTimeline");
+      timeline.innerHTML = matchState.events.length
+        ? matchState.events.map((ev, i) => `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+              <span><strong>${ev.minute}&apos;</strong> ${escapeHtml(ev.text)}</span>
+              <button type="button" onclick="removeMatchEvent(${i})" class="text-rose-500 font-bold text-[11px]">Undo</button>
+            </div>
+          `).join("")
+        : `<p class="text-slate-400 text-center py-2">No events logged yet.</p>`;
+
+      document.getElementById("scorerSummaryText").value = buildMatchSummary();
+    }
+
+    window.removeMatchEvent = idx => {
+      const ev = matchState.events[idx];
+      if (!ev) return;
+      if (ev.type === "ourGoal") matchState.ourGoals = Math.max(0, matchState.ourGoals - 1);
+      if (ev.type === "oppGoal") matchState.oppGoals = Math.max(0, matchState.oppGoals - 1);
+      matchState.events.splice(idx, 1);
+      updateScorerUI();
+    };
+
+    function renderMatchScorer() {
+      const teamName = (currentCoach && currentCoach.team) || "Unassigned Team";
+      document.getElementById("scorerTeamSubtitle").textContent = `Scoring for: ${teamName}`;
+      const teamPlayers = getScorerTeamPlayers();
+      const opts = teamPlayers.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.number ? "#" + p.number + " " : "")}${escapeHtml(p.name)}</option>`).join("");
+      document.getElementById("scorerGoalPlayer").innerHTML = `<option value="">Goalscorer...</option>${opts}`;
+      document.getElementById("scorerAssistPlayer").innerHTML = `<option value="">Assist (optional)</option>${opts}`;
+      updateScorerUI();
+    }
+
+    document.getElementById("btnStartPauseTimer").addEventListener("click", () => {
+      if (matchState.running) {
+        clearInterval(matchState.intervalId);
+        matchState.running = false;
+      } else {
+        matchState.running = true;
+        if (matchState.phase === "Not Started") matchState.phase = "1st Half";
+        if (matchState.phase === "Half Time") matchState.phase = "2nd Half";
+        matchState.intervalId = setInterval(() => {
+          matchState.elapsedSeconds++;
+          document.getElementById("matchTimerDisplay").textContent = formatMatchTime(matchState.elapsedSeconds);
+        }, 1000);
+      }
+      updateScorerUI();
+    });
+
+    document.getElementById("btnHalfTime").addEventListener("click", () => {
+      clearInterval(matchState.intervalId);
+      matchState.running = false;
+      matchState.phase = "Half Time";
+      matchState.events.push({ type: "ht", minute: currentMatchMinute(), text: `Half Time (${matchState.ourGoals}-${matchState.oppGoals})` });
+      updateScorerUI();
+    });
+
+    document.getElementById("btnFullTime").addEventListener("click", () => {
+      clearInterval(matchState.intervalId);
+      matchState.running = false;
+      matchState.phase = "Full Time";
+      matchState.events.push({ type: "ft", minute: currentMatchMinute(), text: `Full Time (${matchState.ourGoals}-${matchState.oppGoals})` });
+      updateScorerUI();
+      matchLogsList.unshift({
+        id: "ml_" + Date.now(),
+        scorerId: currentCoach ? currentCoach.id : "",
+        team: (currentCoach && currentCoach.team) || "Matthiola JFC",
+        opponent: document.getElementById("scorerOpponent").value.trim() || "Opposition",
+        date: new Date().toLocaleDateString("en-GB"),
+        ourGoals: matchState.ourGoals,
+        oppGoals: matchState.oppGoals,
+        status: "Full Time",
+        eventsJson: JSON.stringify(matchState.events),
+        summaryText: buildMatchSummary()
+      });
+      saveMatchLogs();
+      showToast("Full Time recorded & saved!");
+    });
+
+    document.getElementById("btnAddOurGoal").addEventListener("click", () => {
+      const scorer = document.getElementById("scorerGoalPlayer").value || "Goal";
+      const assist = document.getElementById("scorerAssistPlayer").value;
+      matchState.ourGoals++;
+      matchState.events.push({
+        type: "ourGoal",
+        minute: currentMatchMinute(),
+        text: `GOAL! ${scorer}${assist ? ` (Assist: ${assist})` : ""}`
+      });
+      document.getElementById("scorerGoalPlayer").value = "";
+      document.getElementById("scorerAssistPlayer").value = "";
+      updateScorerUI();
+    });
+
+    document.getElementById("btnAddOppGoal").addEventListener("click", () => {
+      matchState.oppGoals++;
+      matchState.events.push({
+        type: "oppGoal",
+        minute: currentMatchMinute(),
+        text: "Opposition Goal"
+      });
+      updateScorerUI();
+    });
+
+    document.getElementById("scorerOpponent").addEventListener("input", () => {
+      document.getElementById("scorerSummaryText").value = buildMatchSummary();
+    });
+
+    document.getElementById("btnResetMatch").addEventListener("click", () => {
+      if (!window.confirm("Reset the current match score and timer?")) return;
+      clearInterval(matchState.intervalId);
+      matchState = { running: false, phase: "Not Started", elapsedSeconds: 0, intervalId: null, ourGoals: 0, oppGoals: 0, events: [] };
+      document.getElementById("scorerOpponent").value = "";
+      updateScorerUI();
+    });
+
+    document.getElementById("btnCopySummary").addEventListener("click", () => {
+      navigator.clipboard?.writeText(buildMatchSummary());
+      showToast("Summary copied!");
+    });
+
+    document.getElementById("btnShareWhatsApp").addEventListener("click", () => {
+      const text = encodeURIComponent(buildMatchSummary());
+      window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
+    });
+
+        loadState();
     if (loginScreen && !loginScreen.classList.contains("hidden")) lucide.createIcons({ attrs: { class: "w-6 h-6" } });
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   </script>
